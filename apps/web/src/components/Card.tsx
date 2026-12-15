@@ -24,6 +24,8 @@ const PORTRAITS: Record<string, string> = {
   skullking: 'cartas/skullking.webp',
   tigress: 'cartas/tigresa.webp',
   escape: 'cartas/huida.webp',
+  kraken: 'cartas/kraken.webp',
+  whale: 'cartas/ballena.webp',
 };
 
 /** Emblem drawn in the centre of a number card. */
@@ -39,6 +41,8 @@ function portraitOf(card: CardData): string | undefined {
   // The two mermaids have their own art.
   if (card.kind === 'mermaid')
     return card.id.endsWith('-2') ? 'cartas/sirena-b.webp' : 'cartas/sirena-a.webp';
+  if (card.kind === 'loot')
+    return card.id.endsWith('-2') ? 'cartas/botin-b.webp' : 'cartas/botin-a.webp';
   return PORTRAITS[card.kind];
 }
 
@@ -83,6 +87,7 @@ const PIRATE_NAMES: Record<string, string> = {
 function caption(card: CardData): string {
   if (card.kind === 'suit') return cardLabel(card).replace(/ \d+$/, '');
   if (card.kind === 'pirate') return PIRATE_NAMES[card.pirate] ?? 'Pirata';
+  if (card.kind === 'whale') return 'Ballena'; // «Ballena Blanca» does not fit the name strip.
   return cardLabel(card);
 }
 
@@ -100,40 +105,45 @@ export function Card({
   const portrait = broken ? undefined : portraitOf(card);
   const emblem = broken || card.kind !== 'suit' ? undefined : EMBLEMS[card.suit];
   const badge = bonusBadge(card);
+  const glyph = (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d={iconPath(card)} />
+    </svg>
+  );
   return (
     <div
-      className={`carta ${cardClass(card)}${small ? ' chica' : ''}${portrait ? ' con-arte' : ''}`}
+      className={`carta ${cardClass(card)}${small ? ' chica' : ''}`}
       role="img"
       aria-label={`${cardLabel(card)}${tigressAs ? (tigressAs === 'pirate' ? ', como Pirata' : ', como Huida') : ''}`}
     >
-      {portrait && (
-        <div className="ventana" aria-hidden="true">
-          <img src={art(portrait)} alt="" draggable={false} onError={() => setBroken(true)} />
-        </div>
-      )}
-      <div className="big" aria-hidden="true">
-        {card.kind === 'suit' ? card.rank : ''}
+      <div className="ventana" aria-hidden="true">
+        {portrait ? (
+          <img
+            className="retrato"
+            src={art(portrait)}
+            alt=""
+            draggable={false}
+            onError={() => setBroken(true)}
+          />
+        ) : emblem ? (
+          <img
+            className="emb"
+            src={art(emblem)}
+            alt=""
+            draggable={false}
+            onError={() => setBroken(true)}
+          />
+        ) : (
+          glyph
+        )}
       </div>
+      <span className="indice" aria-hidden="true">
+        {card.kind === 'suit' ? card.rank : glyph}
+      </span>
       {badge && (
         <span className="bono" title={badge.title} aria-hidden="true">
           {badge.text}
         </span>
-      )}
-      {emblem ? (
-        <img
-          className="emb"
-          src={art(emblem)}
-          alt=""
-          aria-hidden="true"
-          draggable={false}
-          onError={() => setBroken(true)}
-        />
-      ) : (
-        !portrait && (
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={iconPath(card)} />
-          </svg>
-        )
       )}
       <div className="et" aria-hidden="true">
         {caption(card)}

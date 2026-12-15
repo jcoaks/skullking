@@ -54,7 +54,9 @@ def log(entry: dict) -> None:
     data = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else []
     data.append(entry)
     os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
-    json.dump(data, open(MANIFEST, 'w'), ensure_ascii=False, indent=2)
+    with open(MANIFEST, 'w') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write('\n')
 
 
 def request(model: str, job: dict, ref: str | None, api_key: str):

@@ -1044,67 +1044,111 @@ summary:focus-visible {
   color: var(--apagado);
 }
 
-/* ---- carta ---- */
+/* ---- carta ----
+   One template for every card: a frame in the colour of its kind (pirate red, Skull King gold,
+   mermaid teal…), a parchment window with the art (suit emblem or portrait), an index chip in the
+   top-left corner (rank or kind glyph), the bonus chip top-right and the name at the bottom.
+   Everything is sized in em, so a size variant only sets font-size (1em = 1/6 of the width). */
 .carta {
-  width: 96px;
-  height: 136px;
+  --ventana: #efe2c0;
+  position: relative;
+  overflow: hidden;
+  font-size: 16px;
+  width: 6em;
+  height: 8.5em;
   flex: none;
-  border-radius: 7px;
-  padding: 12px 12px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  border-radius: 0.44em;
   font-family: var(--titulo);
   background: var(--bg);
   color: var(--fg);
   border: 2px solid #17130f;
   box-shadow:
-    inset 0 0 0 4px var(--bg),
-    inset 0 0 0 5px var(--fg),
+    inset 0 0 0 0.22em var(--bg),
+    inset 0 0 0 0.29em var(--fg),
     2px 3px 0 rgba(23, 19, 15, 0.55);
 }
-.carta .big {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 30px;
-  height: 30px;
-}
 .carta svg {
-  width: 44px;
-  height: 44px;
-  align-self: center;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.carta .ventana {
+  position: absolute;
+  inset: 0.44em 0.44em 1.56em;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: max(1px, 0.12em) solid var(--fg);
+  border-radius: 0.2em;
+  background: var(--ventana) url("/art/mesa/pergamino.webp") center / 12em;
+  color: var(--bg);
+}
+.carta .ventana .retrato {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  /* The generated art has its own paper margin: zoom past it. */
+  transform: scale(1.16);
+}
+.carta .ventana .emb {
+  width: 74%;
+  height: 74%;
+  margin-top: 0.7em;
+  object-fit: contain;
+}
+.carta .ventana svg {
+  width: 2.6em;
+  height: 2.6em;
+  margin-top: 0.6em;
+}
+.carta .indice {
+  position: absolute;
+  z-index: 1;
+  top: 0.22em;
+  left: 0.22em;
+  font-size: 1.6em;
+  min-width: 1.2em;
+  height: 1.2em;
+  padding: 0 0.12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.24em;
+  border: max(1px, 0.06em) solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0.05em 0.06em 0 rgba(23, 19, 15, 0.45);
+}
+.carta .indice svg {
+  width: 0.78em;
+  height: 0.78em;
+  stroke-width: 2.2;
+}
 .carta .et {
+  position: absolute;
+  left: 0.5em;
+  right: 0.5em;
+  bottom: 0.33em;
   font-family: var(--etiqueta);
-  font-size: 12px;
+  font-size: 0.75em;
   font-weight: 700;
   letter-spacing: 0.03em;
-  text-align: right;
-  line-height: 14px;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .carta.chica {
-  width: 64px;
-  height: 90px;
-  padding: 7px 7px 6px;
+  font-size: 10.67px;
   border-radius: 5px;
-}
-.carta.chica .big {
-  font-size: 22px;
-  line-height: 20px;
-  height: 20px;
-}
-.carta.chica svg {
-  width: 28px;
-  height: 28px;
-}
-.carta.chica .et {
-  font-size: 8px;
-  line-height: 9px;
 }
 .k-parrot {
   --bg: #25695c;
@@ -1157,58 +1201,16 @@ summary:focus-visible {
 .k-back {
   --bg: #27466b;
   --fg: #e3b84f;
+  display: flex;
   align-items: center;
   justify-content: center;
 }
-
-/* Illustrated cards: the art sits in a window and the colour of the kind stays as a thick frame
-   (pirate red, Skull King gold, mermaid teal…), so the kind reads at a glance even when small. */
-.carta.con-arte {
-  position: relative;
-  overflow: hidden;
+.k-jolly {
+  /* Gold-on-black emblem: a dark window keeps it from washing out on parchment. */
+  --ventana: #241a12;
 }
-.carta .ventana {
-  position: absolute;
-  inset: 7px 7px 25px;
-  overflow: hidden;
-  border: 2px solid var(--fg);
-  border-radius: 3px;
-  background: var(--fg);
-}
-.carta .ventana img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  /* The generated art has its own paper margin: zoom past it. */
-  transform: scale(1.16);
-}
-.carta.con-arte .big,
-.carta.con-arte .et {
-  position: relative;
-}
-.carta.chica .ventana {
-  inset: 5px 5px 16px;
-  border-width: 1px;
-}
-.carta .emb {
-  width: 58px;
-  height: 58px;
-  align-self: center;
-  padding: 5px;
-  border-radius: 50%;
-  background: var(--fg);
-  object-fit: contain;
-}
-.k-jolly .emb {
-  background: transparent;
-  padding: 0;
-}
-.carta.chica .emb {
-  width: 36px;
-  height: 36px;
-  padding: 3px;
+.k-jolly .ventana {
+  background-image: none;
 }
 .k-back {
   background-image: url("/art/reverso/reverso.webp");
@@ -1382,29 +1384,20 @@ details.plegable > summary::-webkit-details-marker {
   text-decoration-thickness: 1px;
 }
 /* Bonus printed in the corner of the cards that carry one. */
-.carta {
-  position: relative;
-}
 .carta .bono {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 0.4em;
+  right: 0.4em;
   z-index: 1;
-  padding: 1px 5px;
-  border: 1.5px solid var(--bg);
-  border-radius: 9px;
+  padding: 0.05em 0.35em;
+  border: max(1px, 0.1em) solid var(--bg);
+  border-radius: 0.6em;
   background: var(--fg);
   color: var(--bg);
   font-family: var(--etiqueta);
-  font-size: 12px;
+  font-size: 0.75em;
   font-weight: 700;
   line-height: 1.2;
-}
-.carta.chica .bono {
-  top: 3px;
-  right: 3px;
-  padding: 0 3px;
-  font-size: 9px;
 }
 /* Who opens the trick: a brass tag next to the name, and on the felt. */
 .abre {
@@ -1696,22 +1689,7 @@ tfoot th {
     min-height: 130px;
   }
   .jug .carta {
-    width: 64px;
-    height: 90px;
-    padding: 7px 7px 6px;
-  }
-  .jug .carta .big {
-    font-size: 22px;
-    line-height: 20px;
-    height: 20px;
-  }
-  .jug .carta svg {
-    width: 28px;
-    height: 28px;
-  }
-  .jug .carta .et {
-    font-size: 8px;
-    line-height: 9px;
+    font-size: 10.67px;
   }
   .jug .q {
     font-size: 13px;
@@ -1726,44 +1704,15 @@ tfoot th {
     min-height: 110px;
     padding-top: 18px;
   }
+  /* The hand on a phone: no name strip, the window takes the whole card. */
   .cartas .carta {
-    width: 62px;
-    height: 88px;
-    padding: 6px 6px 5px;
-    border-radius: 5px;
-  }
-  .cartas .carta .big {
-    font-size: 20px;
-    line-height: 18px;
-    height: 18px;
-  }
-  .cartas .carta svg {
-    width: 26px;
-    height: 26px;
+    font-size: 10.33px;
   }
   .cartas .carta .et {
     display: none;
   }
-  .cartas .carta .ventana,
-  .jug .carta .ventana {
-    inset: 4px;
-    border-width: 1px;
-  }
-  .jug .carta .ventana {
-    bottom: 13px;
-  }
-  .cartas .carta .bono,
-  .jug .carta .bono {
-    top: 3px;
-    right: 3px;
-    padding: 0 3px;
-    font-size: 9px;
-  }
-  .cartas .carta .emb,
-  .jug .carta .emb {
-    width: 36px;
-    height: 36px;
-    padding: 3px;
+  .cartas .carta .ventana {
+    bottom: 0.44em;
   }
   .mano {
     padding: 12px 10px 14px;

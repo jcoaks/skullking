@@ -1167,5 +1167,145 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas/kraken.webp",
+    "name": "Kraken",
+    "use": "Módulo Kraken",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, waves like engraved lines. Terrifying, dramatic, dark blue and ink tones. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:17:19+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/kraken.jpg",
+    "seconds": 11.2,
+    "usage": {
+      "promptTokenCount": 526,
+      "candidatesTokenCount": 1613,
+      "totalTokenCount": 2139,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 268
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/ballena.webp",
+    "name": "Ballena Blanca",
+    "use": "Módulo Ballena Blanca",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine engraved lines. Majestic, calm, pale cream against deep sea green. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:17:37+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/ballena.jpg",
+    "seconds": 10.9,
+    "usage": {
+      "promptTokenCount": 529,
+      "candidatesTokenCount": 1542,
+      "totalTokenCount": 2071,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 271
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/botin-a.webp",
+    "name": "Botín (variante A)",
+    "use": "Módulo Botín (2 cartas)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:17:48+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/botin-a.jpg",
+    "seconds": 8.8,
+    "usage": {
+      "promptTokenCount": 523,
+      "candidatesTokenCount": 1671,
+      "totalTokenCount": 2194,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 265
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/botin-b.webp",
+    "name": "Botín (variante B)",
+    "use": "Segunda carta de Botín",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:17:57+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/botin-b.jpg",
+    "seconds": 10.0,
+    "usage": {
+      "promptTokenCount": 513,
+      "candidatesTokenCount": 1533,
+      "totalTokenCount": 2046,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 255
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

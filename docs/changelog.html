@@ -52,6 +52,22 @@
   </div>
 
   <section class="entrada">
+    <header><h2>15 de diciembre de 2026</h2><span class="eti">Cartas con un solo diseño</span></header>
+
+    <h3><span class="tag ui">Arte</span> Kraken, Ballena Blanca y Botín</h3>
+    <ul>
+      <li>Cuatro ilustraciones nuevas con Gemini (Skull King como referencia de estilo): Kraken, Ballena Blanca y las dos cartas de Botín (cofre y mapa). Eran las únicas cartas que seguían con un icono de trazo.</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Una plantilla para todas las cartas</h3>
+    <ul>
+      <li>Antes las cartas numeradas (color liso, número grande, medallón redondo) y las especiales (ilustración en ventana, sin índice) parecían de dos barajas distintas. Ahora todas comparten la misma anatomía: marco del color de su tipo, ventana de pergamino con el arte (emblema del palo o retrato), índice en la esquina superior izquierda (el número o el símbolo del tipo), bono arriba a la derecha y nombre abajo.</li>
+      <li>Los colores se mantienen: pirata rojo, Skull King dorado, sirena turquesa, Jolly Roger negro (con ventana oscura para que el emblema dorado no se pierda)…</li>
+      <li>Todas las medidas internas van en <code>em</code>: cada tamaño de carta (mano, mesa, móvil, chica) solo fija un <code>font-size</code>, así los cuatro tamaños no se desalinean.</li>
+    </ul>
+  </section>
+
+  <section class="entrada">
     <header><h2>14 de diciembre de 2026</h2><span class="eti">Revisión técnica, interfaz y primer arte</span></header>
 
     <h3><span class="tag">Pruebas</span> e2e en 30 segundos</h3>
@@ -146,10 +162,34 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">35 peticiones a Gemini (35 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">39 peticiones a Gemini (39 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/botin-b.webp" alt="" loading="lazy"></td>
+  <td><b>Botín (variante B)</b><br><code>cartas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:17:57 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/botin-a.webp" alt="" loading="lazy"></td>
+  <td><b>Botín (variante A)</b><br><code>cartas/botin-a.webp</code><br><span class="uso">Módulo Botín (2 cartas)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:17:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/ballena.webp" alt="" loading="lazy"></td>
+  <td><b>Ballena Blanca</b><br><code>cartas/ballena.webp</code><br><span class="uso">Módulo Ballena Blanca</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:17:37 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine engraved lines. Majestic, calm, pale cream against deep sea green. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/kraken.webp" alt="" loading="lazy"></td>
+  <td><b>Kraken</b><br><code>cartas/kraken.webp</code><br><span class="uso">Módulo Kraken</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:17:19 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, waves like engraved lines. Terrifying, dramatic, dark blue and ink tones. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><img src="../apps/web/public/art/cartas/sirena-b.webp" alt="" loading="lazy"></td>
   <td><b>Sirena (variante B)</b><br><code>cartas/sirena-b.webp</code><br><span class="uso">Segunda carta Sirena, con otra pose</span></td>

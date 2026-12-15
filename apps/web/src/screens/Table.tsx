@@ -420,7 +420,7 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
       </div>
 
       <div className="cartas">
-        {game.hand.map((card, i) => {
+        {game.hand.map((card) => {
           const legal = myTurn && game.legalCardIds.includes(card.id);
           const cls = !myTurn ? 'ver' : legal ? (selected === card.id ? 'sel' : 'si') : 'no';
           return (
@@ -428,7 +428,6 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
               key={card.id}
               type="button"
               className={`slot ${cls}`}
-              style={{ ['--r' as string]: `${(((i * 37) % 5) - 2) * 0.9}deg` }}
               aria-label={`${cardLabel(card)}${legal ? ', jugable' : ''}`}
               aria-disabled={myTurn && !legal}
               title={myTurn && !legal ? illegalReason(game) : undefined}

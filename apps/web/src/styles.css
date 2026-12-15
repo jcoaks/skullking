@@ -774,7 +774,7 @@ summary:focus-visible {
   box-shadow:
     0 0 0 2px var(--tapete-sombra),
     0 0 22px rgba(227, 184, 79, 0.55);
-  transform: translateY(-8px) scale(1.06);
+  transform: translateY(-8px);
 }
 .sello-gana {
   position: absolute;
@@ -1022,13 +1022,14 @@ summary:focus-visible {
   background: none;
   border-radius: 7px;
   cursor: pointer;
-  transform: rotate(var(--r, 0deg));
 }
+/* Cards only move straight up: a rotated or scaled card is resampled by the browser and its art
+   blurs. */
 .cartas .slot.si {
-  transform: translateY(-12px) rotate(var(--r, 0deg));
+  transform: translateY(-12px);
 }
 .cartas .slot.sel {
-  transform: translateY(-26px) rotate(var(--r, 0deg));
+  transform: translateY(-26px);
 }
 .cartas .slot.no {
   opacity: 0.4;

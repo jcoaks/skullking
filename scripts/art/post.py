@@ -151,7 +151,7 @@ def process(file: str) -> None:
             img = img.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
         img.save(out, optimize=True)
     else:
-        quality = 88 if file.startswith('cartas/') else 80
+        quality = 92 if file.startswith('cartas/') else 80
         img.convert('RGBA' if keyed else 'RGB').save(out, 'WEBP', quality=quality, method=6)
     print(f'{file}: {os.path.getsize(out) // 1024} KB')
 

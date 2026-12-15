@@ -1087,19 +1087,16 @@ summary:focus-visible {
   color: var(--bg);
 }
 .carta .ventana .retrato {
-  display: block;
-  width: 100%;
-  height: 100%;
+  /* The generated art has its own paper margin: zoom past it with layout, not a transform, so the
+     browser resamples it once at its final size (a scaled transform blurs small cards). */
+  position: absolute;
+  top: -6%;
+  left: -8%;
+  width: 116%;
+  height: 112%;
+  max-width: none;
   object-fit: cover;
   object-position: center 30%;
-  /* The generated art has its own paper margin: zoom past it. */
-  transform: scale(1.16);
-}
-.carta .ventana .emb {
-  width: 74%;
-  height: 74%;
-  margin-top: 0.7em;
-  object-fit: contain;
 }
 .carta .ventana svg {
   width: 2.6em;
@@ -1126,6 +1123,10 @@ summary:focus-visible {
   line-height: 1;
   box-shadow: 0.05em 0.06em 0 rgba(23, 19, 15, 0.45);
 }
+.carta .indice.simbolo {
+  /* Special cards are told by their art and frame: a smaller chip leaves the face visible. */
+  font-size: 1.15em;
+}
 .carta .indice svg {
   width: 0.78em;
   height: 0.78em;
@@ -1150,17 +1151,23 @@ summary:focus-visible {
   font-size: 10.67px;
   border-radius: 5px;
 }
+.carta.chica .indice {
+  font-size: 1.45em;
+}
+.carta.chica .indice.simbolo {
+  font-size: 1.1em;
+}
 .k-parrot {
-  --bg: #25695c;
+  --bg: #3d7a34;
   --fg: #f4e9cc;
 }
 .k-chest {
-  --bg: #b4421c;
-  --fg: #f4e9cc;
+  --bg: #ecc73c;
+  --fg: #2a1d12;
 }
 .k-map {
-  --bg: #27466b;
-  --fg: #f4e9cc;
+  --bg: #b29bd8;
+  --fg: #2b1d45;
 }
 .k-jolly {
   --bg: #17130f;
@@ -1205,13 +1212,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
 }
-.k-jolly {
-  /* Gold-on-black emblem: a dark window keeps it from washing out on parchment. */
-  --ventana: #241a12;
-}
-.k-jolly .ventana {
-  background-image: none;
-}
+
 .k-back {
   background-image: url("/art/reverso/reverso.webp");
   background-size: cover;
@@ -1853,10 +1854,13 @@ fieldset {
   gap: 14px;
   margin: 14px 0;
 }
+.reglas .carta.chica {
+  font-size: 14px;
+}
 .reglas .ejemplo {
   display: grid;
-  /* Room for four small cards, so the text lines up across examples. */
-  grid-template-columns: 300px minmax(0, 1fr);
+  /* Room for four cards, so the text lines up across examples. */
+  grid-template-columns: 380px minmax(0, 1fr);
   gap: 16px;
   align-items: center;
   padding-bottom: 14px;
@@ -1868,6 +1872,10 @@ fieldset {
 }
 .reglas .ejemplo.solo {
   grid-template-columns: minmax(0, 1fr);
+}
+/* A row with no text is a showcase: full-size cards. */
+.reglas .ejemplo.solo .carta.chica {
+  font-size: 16px;
 }
 .reglas .ejemplo p {
   margin: 0;
@@ -1900,6 +1908,9 @@ fieldset {
   color: var(--lacre);
 }
 @media (max-width: 700px) {
+  .reglas .carta.chica {
+    font-size: 12.5px;
+  }
   .reglas .ejemplo {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;

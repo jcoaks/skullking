@@ -63,6 +63,10 @@
     <ul>
       <li>Antes las cartas numeradas (color liso, número grande, medallón redondo) y las especiales (ilustración en ventana, sin índice) parecían de dos barajas distintas. Ahora todas comparten la misma anatomía: marco del color de su tipo, ventana de pergamino con el arte (emblema del palo o retrato), índice en la esquina superior izquierda (el número o el símbolo del tipo), bono arriba a la derecha y nombre abajo.</li>
       <li>Los colores se mantienen: pirata rojo, Skull King dorado, sirena turquesa, Jolly Roger negro (con ventana oscura para que el emblema dorado no se pierda)…</li>
+      <li>Las cartas numeradas también llevan ilustración completa: un loro en la borda, un cofre en cubierta, un mapa sobre la mesa del capitán y la bandera Jolly Roger en el mástil (4 imágenes nuevas). Los emblemas redondos de <code>art/palos</code> se retiran.</li>
+      <li>Nuevos colores de palo: <strong>Loros verde</strong>, <strong>Cofres amarillo</strong> y <strong>Mapas morado claro</strong>.</li>
+      <li>En cartas pequeñas el arte se ve más nítido (el zoom ya no es un <code>transform</code>, que emborronaba) y el símbolo de las especiales es más pequeño para no tapar la cara.</li>
+      <li>El manual (página de Reglas) muestra las cartas dibujadas: una fila con cada tipo y cada ejemplo de baza con sus cartas y la ganadora marcada; también en Kraken, Ballena, Botín y los cinco piratas.</li>
       <li>Todas las medidas internas van en <code>em</code>: cada tamaño de carta (mano, mesa, móvil, chica) solo fija un <code>font-size</code>, así los cuatro tamaños no se desalinean.</li>
     </ul>
   </section>
@@ -162,10 +166,34 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">39 peticiones a Gemini (39 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">43 peticiones a Gemini (43 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/palo-jolly.webp" alt="" loading="lazy"></td>
+  <td><b>Palo · Jolly Roger</b><br><code>cartas/palo-jolly.webp</code><br><span class="uso">Ilustración de las cartas de Jolly Roger (1–14)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:30:10 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A black pirate flag with a white skull and two crossed cutlasses, flapping from the top of a mast against a stormy sky, torn edges, ropes and rigging around it. The flag is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/palo-mapas.webp" alt="" loading="lazy"></td>
+  <td><b>Palo · Mapas</b><br><code>cartas/palo-mapas.webp</code><br><span class="uso">Ilustración de las cartas de Mapas (1–14)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:30:01 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/palo-cofres.webp" alt="" loading="lazy"></td>
+  <td><b>Palo · Cofres</b><br><code>cartas/palo-cofres.webp</code><br><span class="uso">Ilustración de las cartas de Cofres (1–14)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:29:54 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A sturdy closed treasure chest bound with brass bands and a heavy padlock, standing on the wooden deck of a ship among barrels and coiled rope, a few gold coins on the planks, warm brass-gold and yellow tones. The chest is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/palo-loros.webp" alt="" loading="lazy"></td>
+  <td><b>Palo · Loros</b><br><code>cartas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:29:46 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A large green pirate parrot perched on a coiled rope on a ship's rail, wings half open, beak in profile, bright leaf-green feathers with touches of teal and yellow; calm sea and a distant sailing ship behind. The parrot is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><img src="../apps/web/public/art/cartas/botin-b.webp" alt="" loading="lazy"></td>
   <td><b>Botín (variante B)</b><br><code>cartas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín</span></td>
@@ -301,25 +329,25 @@ IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no
   <td><details><summary>Ver prompt</summary><pre>Playing card back design: a symmetrical ornamental pattern with a central compass rose and a small crowned skull, surrounded by a double-line frame, rope border and repeating small anchors, deep navy #27466B and brass gold. Perfectly symmetrical, vertical 12:17 ratio, full bleed, no text.</pre></details></td>
 </tr>
 <tr>
-  <td class="mini"><img src="../apps/web/public/art/palos/jolly.png" alt="" loading="lazy"></td>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Emblema · Jolly Roger</b><br><code>palos/jolly.png</code><br><span class="uso">Centro de las cartas de Jolly Roger (triunfo)</span></td>
-  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-14 22:53:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
   <td><details><summary>Ver prompt</summary><pre>A single stylised pirate skull with crossed cutlasses behind it, bold simple silhouette, engraved shading, one-colour drawing in brass gold #E3B84F meant to sit on a near-black background. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
 
 IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
 </tr>
 <tr>
-  <td class="mini"><img src="../apps/web/public/art/palos/mapas.png" alt="" loading="lazy"></td>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Emblema · Mapas</b><br><code>palos/mapas.png</code><br><span class="uso">Centro de las cartas de Mapas</span></td>
-  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:20 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-14 22:53:20 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
   <td><details><summary>Ver prompt</summary><pre>A single stylised unrolled treasure map with a dotted route and a small X, folded corners, bold simple silhouette, one-colour ink drawing in dark brown with a hint of navy blue. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
 
 IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
 </tr>
 <tr>
-  <td class="mini"><img src="../apps/web/public/art/palos/cofres.png" alt="" loading="lazy"></td>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Emblema · Cofres</b><br><code>palos/cofres.png</code><br><span class="uso">Centro de las cartas de Cofres</span></td>
-  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:10 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-14 22:53:10 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
   <td><details><summary>Ver prompt</summary><pre>A single stylised closed treasure chest with metal bands and a keyhole, bold simple silhouette with engraved wood grain lines, one-colour ink drawing in dark brown with a hint of rust orange. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
 
 IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
@@ -397,9 +425,9 @@ IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no
   <td><details><summary>Ver prompt</summary><pre>Portrait of a confident female pirate captain with a tricorn hat and a long coat, holding a brass spyglass and pointing forward, compass rose on her belt, wind in her hair. Warm, commanding. Centered, vertical, margin for a card frame.</pre></details></td>
 </tr>
 <tr>
-  <td class="mini"><img src="../apps/web/public/art/palos/loros.png" alt="" loading="lazy"></td>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Emblema · Loros</b><br><code>palos/loros.png</code><br><span class="uso">Centro de las cartas de Loros</span></td>
-  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:51:01 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-14 22:51:01 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
   <td><details><summary>Ver prompt</summary><pre>A single stylised parrot perched on a branch, bold simple silhouette with a few engraved feather lines, symmetrical enough to read at small size, one-colour ink drawing in dark brown with a hint of teal. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
 
 IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>

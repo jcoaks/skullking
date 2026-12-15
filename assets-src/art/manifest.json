@@ -1307,5 +1307,145 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas/palo-loros.webp",
+    "name": "Palo · Loros",
+    "use": "Ilustración de las cartas de Loros (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large green pirate parrot perched on a coiled rope on a ship's rail, wings half open, beak in profile, bright leaf-green feathers with touches of teal and yellow; calm sea and a distant sailing ship behind. The parrot is the clear, dominant subject. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:29:46+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/palo-loros.jpg",
+    "seconds": 7.7,
+    "usage": {
+      "promptTokenCount": 539,
+      "candidatesTokenCount": 1505,
+      "totalTokenCount": 2044,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 281
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/palo-cofres.webp",
+    "name": "Palo · Cofres",
+    "use": "Ilustración de las cartas de Cofres (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A sturdy closed treasure chest bound with brass bands and a heavy padlock, standing on the wooden deck of a ship among barrels and coiled rope, a few gold coins on the planks, warm brass-gold and yellow tones. The chest is the clear, dominant subject. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:29:54+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/palo-cofres.jpg",
+    "seconds": 7.3,
+    "usage": {
+      "promptTokenCount": 537,
+      "candidatesTokenCount": 1443,
+      "totalTokenCount": 1980,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 279
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/palo-mapas.webp",
+    "name": "Palo · Mapas",
+    "use": "Ilustración de las cartas de Mapas (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:30:01+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/palo-mapas.jpg",
+    "seconds": 8.5,
+    "usage": {
+      "promptTokenCount": 536,
+      "candidatesTokenCount": 1680,
+      "totalTokenCount": 2216,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 278
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas/palo-jolly.webp",
+    "name": "Palo · Jolly Roger",
+    "use": "Ilustración de las cartas de Jolly Roger (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A black pirate flag with a white skull and two crossed cutlasses, flapping from the top of a mast against a stormy sky, torn edges, ropes and rigging around it. The flag is the clear, dominant subject. Centered, vertical, margin for a card frame.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:30:10+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/palo-jolly.jpg",
+    "seconds": 10.4,
+    "usage": {
+      "promptTokenCount": 528,
+      "candidatesTokenCount": 1532,
+      "totalTokenCount": 2060,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 270
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

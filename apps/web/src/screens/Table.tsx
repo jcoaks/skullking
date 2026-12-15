@@ -496,7 +496,7 @@ const HIERARCHY: [string, string, string][] = [
   ['#5E1414', 'Pirata', 'vence a Sirenas y a todos los palos.'],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],
   [
-    '#25695C',
+    '#3D7A34',
     'Loros, Cofres y Mapas',
     'gana la más alta del palo de salida. Si tienes ese palo, síguelo o juega una especial.',
   ],

@@ -28,15 +28,16 @@ const PORTRAITS: Record<string, string> = {
   whale: 'cartas/ballena.webp',
 };
 
-/** Emblem drawn in the centre of a number card. */
-const EMBLEMS: Record<string, string> = {
-  parrot: 'palos/loros.png',
-  chest: 'palos/cofres.png',
-  map: 'palos/mapas.png',
-  jolly: 'palos/jolly.png',
+/** Illustration of each suit, shared by its fourteen number cards. */
+const SUIT_ART: Record<string, string> = {
+  parrot: 'cartas/palo-loros.webp',
+  chest: 'cartas/palo-cofres.webp',
+  map: 'cartas/palo-mapas.webp',
+  jolly: 'cartas/palo-jolly.webp',
 };
 
 function portraitOf(card: CardData): string | undefined {
+  if (card.kind === 'suit') return SUIT_ART[card.suit];
   if (card.kind === 'pirate') return `cartas/pirata-${card.pirate}.webp`;
   // The two mermaids have their own art.
   if (card.kind === 'mermaid')
@@ -103,7 +104,6 @@ export function Card({
   // A missing or broken image falls back to the stroke icon, so the card always reads.
   const [broken, setBroken] = useState(false);
   const portrait = broken ? undefined : portraitOf(card);
-  const emblem = broken || card.kind !== 'suit' ? undefined : EMBLEMS[card.suit];
   const badge = bonusBadge(card);
   const glyph = (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -125,19 +125,11 @@ export function Card({
             draggable={false}
             onError={() => setBroken(true)}
           />
-        ) : emblem ? (
-          <img
-            className="emb"
-            src={art(emblem)}
-            alt=""
-            draggable={false}
-            onError={() => setBroken(true)}
-          />
         ) : (
           glyph
         )}
       </div>
-      <span className="indice" aria-hidden="true">
+      <span className={`indice${card.kind === 'suit' ? '' : ' simbolo'}`} aria-hidden="true">
         {card.kind === 'suit' ? card.rank : glyph}
       </span>
       {badge && (

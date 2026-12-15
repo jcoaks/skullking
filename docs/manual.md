@@ -8,15 +8,15 @@ Fuente de verdad para el código: [`config/skullking-rules.json`](../config/skul
 
 ## Las cartas (70)
 
-| Tipo                                                             | Cartas               | Qué hace                                                                 |
-| ---------------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------ |
-| **Loros** (verde azulado), **Cofres** (rojizo), **Mapas** (azul) | 1 a 14 cada uno (42) | Palos normales.                                                          |
-| **Jolly Roger** (negro)                                          | 1 a 14 (14)          | Palo de triunfo: gana a los otros tres palos.                            |
-| **Pirata**                                                       | 5                    | Gana a todas las cartas numeradas. Entre piratas gana el primero jugado. |
-| **Tigresa**                                                      | 1                    | Al jugarla eliges: Pirata o Huida.                                       |
-| **Skull King**                                                   | 1                    | Gana a los piratas y a los palos. Pierde contra la Sirena.               |
-| **Sirena**                                                       | 2                    | Gana a los palos y al Skull King. Pierde contra los piratas.             |
-| **Huida**                                                        | 5                    | Pierde contra todo.                                                      |
+| Tipo                                                               | Cartas               | Qué hace                                                                 |
+| ------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------ |
+| **Loros** (verde), **Cofres** (amarillo), **Mapas** (morado claro) | 1 a 14 cada uno (42) | Palos normales.                                                          |
+| **Jolly Roger** (negro)                                            | 1 a 14 (14)          | Palo de triunfo: gana a los otros tres palos.                            |
+| **Pirata**                                                         | 5                    | Gana a todas las cartas numeradas. Entre piratas gana el primero jugado. |
+| **Tigresa**                                                        | 1                    | Al jugarla eliges: Pirata o Huida.                                       |
+| **Skull King**                                                     | 1                    | Gana a los piratas y a los palos. Pierde contra la Sirena.               |
+| **Sirena**                                                         | 2                    | Gana a los palos y al Skull King. Pierde contra los piratas.             |
+| **Huida**                                                          | 5                    | Pierde contra todo.                                                      |
 
 ```cartas
 parrot-9 chest-12 map-5 jolly-14 pirate-harry tigress skullking mermaid-1 escape-1

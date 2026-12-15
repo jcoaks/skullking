@@ -18,6 +18,12 @@ Fuente de verdad para el código: [`config/skullking-rules.json`](../config/skul
 | **Sirena**                                                       | 2                    | Gana a los palos y al Skull King. Pierde contra los piratas.             |
 | **Huida**                                                        | 5                    | Pierde contra todo.                                                      |
 
+```cartas
+parrot-9 chest-12 map-5 jolly-14 pirate-harry tigress skullking mermaid-1 escape-1
+```
+
+Todas las cartas comparten diseño: el **color del marco** dice el tipo, la esquina superior izquierda muestra el número (o el símbolo del tipo) y la superior derecha el bono que puede dar.
+
 Con módulos opcionales (se activan en la sala): **Kraken**, **Ballena Blanca**, 2 **Botines** y poderes de los piratas. Están al final de este manual.
 
 ## Cada ronda
@@ -95,14 +101,19 @@ Tras la ronda 10 gana quien tenga más puntos. Los puntos pueden ser negativos. 
 
 ## Ejemplos de bazas
 
-1. **Parrot 7**, Parrot 12, Parrot 3 → gana quien jugó el 12.
-2. Parrot 7, **Jolly Roger 2**, Parrot 14 → gana el Jolly Roger. El 14 de Loros da +10 al ganador.
-3. Pirata, Jolly Roger 14, Parrot 3 → gana el Pirata, y el 14 de Jolly Roger da +20.
-4. Sirena, Skull King, Pirata → **gana la Sirena**, +40.
-5. Skull King, Pirata, Tigresa (como Pirata) → gana el Skull King, +60.
-6. Huida, Huida, Huida → gana la primera Huida.
-7. Huida, Parrot 3, Parrot 9 → gana el 9 (Loros es el palo de salida).
-8. Cofres 14, Pirata, Skull King, Sirena → gana la Sirena: +40 por el Skull King y +10 por el 14.
+Cada fila es una baza, en el orden en que se jugaron las cartas. La marcada con **Gana** se lleva la baza.
+
+```cartas
+parrot-7 parrot-12! parrot-3 | Gana el **12**: el más alto del palo de salida (Loros).
+parrot-7 jolly-2! parrot-14 | Gana el **Jolly Roger 2**: el triunfo vence a los otros palos. El 14 de Loros da +10 al ganador.
+pirate-rosie! jolly-14 parrot-3 | Gana el **Pirata**, y el 14 de Jolly Roger le da +20.
+mermaid-1! skullking pirate-bendt | **Gana la Sirena**, porque hay Skull King: +40.
+skullking! pirate-harry tigress:pirate | Gana el **Skull King**: +30 por cada Pirata (la Tigresa cuenta como Pirata), +60.
+escape-1! escape-2 escape-3 | Solo hay Huidas: gana la **primera**.
+escape-1 parrot-3 parrot-9! | Gana el **9**: la Huida no fija palo, así que Loros es el palo de salida.
+chest-14 pirate-juanita skullking mermaid-2! | Gana la **Sirena**: +40 por el Skull King y +10 por el 14.
+map-10 tigress:escape map-4 jolly-1! | Gana el **Jolly Roger 1** (quien lo jugó no tenía Mapas). La Tigresa jugada como Huida no gana nada.
+```
 
 ---
 
@@ -117,13 +128,26 @@ Se activan al crear la sala. No cambian las reglas anteriores salvo lo que se in
 - Si salen las dos en la misma baza, cuenta la que se jugó **después**.
 - Con cualquiera de las dos abriendo, no hay palo de salida.
 
+```cartas
+parrot-12 kraken pirate-rascal | **Kraken:** nadie gana la baza. Abre la siguiente quien jugó el Pirata, que la habría ganado.
+skullking chest-9! whale parrot-4 | **Ballena Blanca:** las especiales no cuentan y gana el número más alto, el **9 de Cofres**.
+```
+
 ### Botín (+2 cartas)
 
 Funciona como una Huida. Si **otro** jugador gana la baza donde jugaste un Botín, forman alianza: si **ambos** aciertan su apuesta, cada uno gana **+20**. Si el Botín gana la baza (solo Huidas), no hay alianza.
 
+```cartas
+loot-1 parrot-6! parrot-2 | Quien jugó el **Botín** y quien ganó con el 6 quedan aliados: +20 a cada uno si los dos aciertan su apuesta.
+```
+
 ### Poderes de los piratas
 
 Cada Pirata tiene un poder que se activa **solo si gana la baza** (no si lo capturan). Se usa en el acto y no pasa a la ronda siguiente. Salvo Harry, no se pueden usar en la última baza.
+
+```cartas
+pirate-rosie pirate-bendt pirate-rascal pirate-juanita pirate-harry
+```
 
 | Pirata           | Poder                                                                                       |
 | ---------------- | ------------------------------------------------------------------------------------------- |

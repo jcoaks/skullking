@@ -1845,3 +1845,63 @@ fieldset {
 .jugadas[hidden] {
   display: none;
 }
+
+/* Card examples in the rules: a row of real cards per example, the winner ringed in brass. */
+.reglas .ejemplos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0;
+}
+.reglas .ejemplo {
+  display: grid;
+  /* Room for four small cards, so the text lines up across examples. */
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(42, 29, 18, 0.3);
+}
+.reglas .ejemplo:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.reglas .ejemplo.solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reglas .ejemplo p {
+  margin: 0;
+}
+.reglas .ej-cartas {
+  display: flex;
+  padding: 3px;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+.reglas .ej-carta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.reglas .ej-carta.gana .carta {
+  outline: 3px solid var(--laton);
+  outline-offset: 2px;
+}
+.reglas .ej-carta figcaption {
+  font-family: var(--etiqueta);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.reglas .ej-carta.gana figcaption {
+  color: var(--lacre);
+}
+@media (max-width: 700px) {
+  .reglas .ejemplo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

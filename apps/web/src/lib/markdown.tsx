@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Inline: **bold**, `code`, [text](url) shown as text. */
-function inline(text: string, key: string): ReactNode[] {
+export function inline(text: string, key: string): ReactNode[] {
   const parts: ReactNode[] = [];
   const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
   let last = 0;
@@ -28,7 +28,13 @@ const cells = (line: string) =>
     .map((c) => c.trim());
 
 /** Tiny renderer for the manual: headings, paragraphs, lists, tables, code blocks and a <sub> note. */
-export function renderMarkdown(source: string): ReactNode[] {
+/** A fenced block with a language (```cartas) can be drawn by the caller instead of shown as text. */
+export type BlockRenderer = (lines: string[], key: string) => ReactNode;
+
+export function renderMarkdown(
+  source: string,
+  blocks: Record<string, BlockRenderer> = {},
+): ReactNode[] {
   const lines = source.split('\n');
   const out: ReactNode[] = [];
   let i = 0;
@@ -42,6 +48,7 @@ export function renderMarkdown(source: string): ReactNode[] {
       i++;
     } else if (line.trim().startsWith('```')) {
       // Fenced block: one line per line, as written (the quick reference).
+      const lang = line.trim().slice(3).trim();
       const block: string[] = [];
       i++;
       while (i < lines.length && !(lines[i] as string).trim().startsWith('```')) {
@@ -49,6 +56,11 @@ export function renderMarkdown(source: string): ReactNode[] {
         i++;
       }
       i++; // closing fence
+      const custom = blocks[lang];
+      if (custom) {
+        out.push(custom(block, key));
+        continue;
+      }
       out.push(
         <pre className="bloque" key={key}>
           {block.join('\n')}

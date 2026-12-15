@@ -8,7 +8,7 @@ Magenta (#FF00FF) backgrounds are keyed out with a soft edge and the pink fringe
 import os
 import sys
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(REPO, 'assets-src/art/raw')
@@ -16,7 +16,7 @@ OUT = os.path.join(REPO, 'apps/web/public/art')
 
 # Final pixel size per category (about 2× the largest place it is drawn).
 SIZES = {
-    'cartas': (360, 480),
+    'cartas': (540, 765),  # the card's own 6:8.5 ratio, sharp on 2× screens
     'reverso': (320, 480),
     'palos': (192, 192),
     'avatares': (128, 128),
@@ -139,8 +139,10 @@ def process(file: str) -> None:
             img = img.crop((int(w * 0.12), int(h * 0.085), int(w * 0.88), int(h * 0.925)))
         img = fit(img, size_for(file))
         if file.startswith('cartas/'):
-            # Fine engraving turns to mush when the browser shrinks it to a card: crisp it up a little.
-            img = img.convert('RGB').filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+            # Fine engraving turns to mush when the browser shrinks it to a card: a touch more
+            # contrast and some sharpening keep the lines crisp.
+            img = ImageEnhance.Contrast(img.convert('RGB')).enhance(1.08)
+            img = img.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2))
     out = os.path.join(OUT, file)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if out.endswith('.png'):
@@ -149,7 +151,7 @@ def process(file: str) -> None:
             img = img.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
         img.save(out, optimize=True)
     else:
-        quality = 86 if file.startswith('cartas/') else 80
+        quality = 88 if file.startswith('cartas/') else 80
         img.convert('RGBA' if keyed else 'RGB').save(out, 'WEBP', quality=quality, method=6)
     print(f'{file}: {os.path.getsize(out) // 1024} KB')
 

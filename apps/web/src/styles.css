@@ -1062,10 +1062,7 @@ summary:focus-visible {
   background: var(--bg);
   color: var(--fg);
   border: 2px solid #17130f;
-  box-shadow:
-    inset 0 0 0 0.22em var(--bg),
-    inset 0 0 0 0.29em var(--fg),
-    2px 3px 0 rgba(23, 19, 15, 0.55);
+  box-shadow: 2px 3px 0 rgba(23, 19, 15, 0.55);
 }
 .carta svg {
   fill: none;
@@ -1076,14 +1073,14 @@ summary:focus-visible {
 }
 .carta .ventana {
   position: absolute;
-  /* A header strip above the art holds the index and bonus chips, so they never cover a face. */
-  inset: calc(0.3em + var(--i, 1) * 1.5em) 0.44em 1.56em;
+  /* The art fills the card inside a thin frame of the kind's colour; chips and name sit on top. */
+  inset: 0.3em;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: max(1px, 0.12em) solid var(--fg);
-  border-radius: 0.2em;
+  border: max(1px, 0.08em) solid var(--fg);
+  border-radius: 0.25em;
   background: var(--ventana) url("/art/mesa/pergamino.webp") center / 12em;
   color: var(--bg);
 }
@@ -1108,8 +1105,8 @@ summary:focus-visible {
   /* The same box on every card (rank or kind glyph); --i scales it where cards are tiny. */
   position: absolute;
   z-index: 1;
-  top: 0.2em;
-  left: 0.3em;
+  top: 0.45em;
+  left: 0.45em;
   font-size: calc(var(--i, 1) * 1.2em);
   width: 1.7em;
   height: 1.25em;
@@ -1122,6 +1119,7 @@ summary:focus-visible {
   color: var(--fg);
   font-weight: 700;
   line-height: 1;
+  box-shadow: 0 1px 3px rgba(23, 19, 15, 0.55);
 }
 .carta .indice svg {
   width: 0.95em;
@@ -1129,10 +1127,17 @@ summary:focus-visible {
   stroke-width: 2.1;
 }
 .carta .et {
+  /* Name strip over the bottom of the art, in the kind's colour. */
   position: absolute;
-  left: 0.5em;
-  right: 0.5em;
-  bottom: 0.33em;
+  z-index: 1;
+  left: 0.4em;
+  right: 0.4em;
+  bottom: 0.4em;
+  padding: 0.2em 0.3em 0.15em;
+  border-top: max(1px, 0.1em) solid var(--fg);
+  border-radius: 0 0 0.25em 0.25em;
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--etiqueta);
   font-size: 0.75em;
   font-weight: 700;
@@ -1171,22 +1176,28 @@ summary:focus-visible {
   /* Half Pirate red, half Huida white: she plays as either. */
   --bg: #5e1414;
   --fg: #f4e9cc;
-  background: linear-gradient(to bottom, #5e1414 50%, #f4e9cc 50%);
+  background: linear-gradient(to bottom right, #5e1414 38%, #f4e9cc 62%);
   box-shadow: 2px 3px 0 rgba(23, 19, 15, 0.55);
 }
 .k-tigress .ventana {
   border-color: #2a1d12;
 }
 .k-tigress .et {
+  background: #f4e9cc;
   color: #5e1414;
+  border-color: #5e1414;
+}
+.k-parrot .retrato {
+  /* Keep the parrot's head clear of the bonus chip. */
+  top: -1%;
 }
 .k-skullking {
   /* Black and gold: a black frame with a wide gold band, gold chip. */
   --bg: #17130f;
   --fg: #e3b84f;
   box-shadow:
-    inset 0 0 0 0.14em #17130f,
-    inset 0 0 0 0.32em #d2a038,
+    inset 0 0 0 0.1em #17130f,
+    inset 0 0 0 0.3em #d2a038,
     2px 3px 0 rgba(23, 19, 15, 0.55);
 }
 .k-skullking .indice {
@@ -1396,8 +1407,9 @@ details.plegable > summary::-webkit-details-marker {
 /* Bonus printed in the corner of the cards that carry one. */
 .carta .bono {
   position: absolute;
-  top: 0.2em;
-  right: 0.3em;
+  top: 0.6em;
+  right: 0.6em;
+  box-shadow: 0 1px 3px rgba(23, 19, 15, 0.55);
   z-index: 1;
   height: calc(var(--i, 1) * 2em);
   display: flex;
@@ -1720,14 +1732,12 @@ tfoot th {
   /* The hand on a phone: no name strip, the window takes the whole card. */
   .cartas .carta {
     font-size: 10.33px;
-    --i: 1.25;
+    --i: 1.1;
   }
   .cartas .carta .et {
     display: none;
   }
-  .cartas .carta .ventana {
-    bottom: 0.44em;
-  }
+
   .mano {
     padding: 12px 10px 14px;
   }

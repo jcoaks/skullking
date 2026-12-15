@@ -69,6 +69,7 @@
       <li>El manual (página de Reglas) muestra las cartas dibujadas: una fila con cada tipo y cada ejemplo de baza con sus cartas y la ganadora marcada; también en Kraken, Ballena, Botín y los cinco piratas.</li>
       <li>Ajustes tras revisarlo en producción: el número y el símbolo van en una franja propia encima de la ilustración (ya no tapan la cabeza del loro ni las caras) y todos los recuadros miden lo mismo; Tigresa mitad roja y mitad blanca (Pirata o Huida); Skull King en negro y dorado; Mapas en morado más oscuro; iconos nuevos de Ballena y Tigresa.</li>
       <li>Nitidez: cada ilustración de carta tiene una copia pequeña afinada (<code>-s.webp</code>, 220 px) que las cartas cargan con <code>srcset</code>, y la grande también se afina al exportarla.</li>
+      <li>Cartas a sangre: la ilustración ocupa casi toda la carta (marco fino del color del tipo) y el número, el bono y el nombre van encima. Se retira la copia pequeña <code>-s.webp</code>, que se veía peor. Loro regenerado con la cabeza a media altura, lejos de la esquina del número. Tigresa dividida en diagonal, de esquina a esquina, con degradado de rojo a blanco.</li>
       <li>Todas las medidas internas van en <code>em</code>: cada tamaño de carta (mano, mesa, móvil, chica) solo fija un <code>font-size</code>, así los cuatro tamaños no se desalinean.</li>
     </ul>
   </section>
@@ -168,10 +169,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">43 peticiones a Gemini (43 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">44 peticiones a Gemini (44 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/palo-loros.webp" alt="" loading="lazy"></td>
+  <td><b>Palo · Loros</b><br><code>cartas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:40:20 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A large green pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; bright leaf-green feathers with touches of teal and yellow. The top-left and top-right corners show only empty sky with a few engraved clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><img src="../apps/web/public/art/cartas/palo-jolly.webp" alt="" loading="lazy"></td>
   <td><b>Palo · Jolly Roger</b><br><code>cartas/palo-jolly.webp</code><br><span class="uso">Ilustración de las cartas de Jolly Roger (1–14)</span></td>
@@ -191,9 +198,9 @@
   <td><details><summary>Ver prompt</summary><pre>A sturdy closed treasure chest bound with brass bands and a heavy padlock, standing on the wooden deck of a ship among barrels and coiled rope, a few gold coins on the planks, warm brass-gold and yellow tones. The chest is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
 </tr>
 <tr>
-  <td class="mini"><img src="../apps/web/public/art/cartas/palo-loros.webp" alt="" loading="lazy"></td>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Palo · Loros</b><br><code>cartas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14)</span></td>
-  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-15 05:29:46 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-15 05:29:46 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>A large green pirate parrot perched on a coiled rope on a ship's rail, wings half open, beak in profile, bright leaf-green feathers with touches of teal and yellow; calm sea and a distant sailing ship behind. The parrot is the clear, dominant subject. Centered, vertical, margin for a card frame.</pre></details></td>
 </tr>
 <tr>

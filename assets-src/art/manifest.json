@@ -1447,5 +1447,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas/palo-loros.webp",
+    "name": "Palo · Loros",
+    "use": "Ilustración de las cartas de Loros (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large green pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; bright leaf-green feathers with touches of teal and yellow. The top-left and top-right corners show only empty sky with a few engraved clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical.",
+    "ref": "assets-src/art/raw/cartas/skullking.jpg",
+    "at": "2026-12-15T05:40:20+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas/palo-loros.jpg",
+    "seconds": 8.9,
+    "usage": {
+      "promptTokenCount": 600,
+      "candidatesTokenCount": 1525,
+      "totalTokenCount": 2125,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 342
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

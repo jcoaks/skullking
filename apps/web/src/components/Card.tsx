@@ -122,8 +122,6 @@ export function Card({
           <img
             className="retrato"
             src={art(portrait)}
-            srcSet={`${art(portrait.replace('.webp', '-s.webp'))} 220w, ${art(portrait)} 360w`}
-            sizes={small ? '64px' : '96px'}
             alt=""
             draggable={false}
             onError={() => setBroken(true)}

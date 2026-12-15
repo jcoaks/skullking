@@ -499,7 +499,7 @@ const HIERARCHY: [string, string, string][] = [
   ],
   ['#5E1414', 'Pirata', 'vence a Sirenas y a todos los palos.'],
   [
-    'linear-gradient(to bottom, #5E1414 50%, #F4E9CC 50%)',
+    'linear-gradient(to bottom right, #5E1414 38%, #F4E9CC 62%)',
     'Tigresa',
     'se juega como Pirata o como Huida.',
   ],

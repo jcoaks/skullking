@@ -1,4 +1,4 @@
-import { leadSuit, type PlayerView, suitLabel } from '@skullking/engine';
+import { type BonusItem, leadSuit, type PlayerView, suitLabel } from '@skullking/engine';
 import type { RoomView } from '@skullking/protocol';
 
 export function seatName(view: RoomView, id: string | null): string {
@@ -46,4 +46,20 @@ export function illegalReason(game: PlayerView): string {
   return lead
     ? `Tienes ${suitLabel(lead)}: debes seguir el palo o jugar una carta especial.`
     : 'Ahora no puedes jugar esa carta.';
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+/** Where a bonus comes from, in words: "14 de Loros", "Skull King captura 2 piratas". */
+export function bonusLabel(item: BonusItem): string {
+  switch (item.type) {
+    case 'high_card':
+      return `14 de ${suitLabel(item.suit)}`;
+    case 'pirate_captures_mermaid':
+      return `Pirata captura ${plural(item.count, 'Sirena', 'Sirenas')}`;
+    case 'skullking_captures_pirate':
+      return `Skull King captura ${plural(item.count, 'pirata', 'piratas')}`;
+    case 'mermaid_captures_skullking':
+      return 'Sirena captura al Skull King';
+  }
 }

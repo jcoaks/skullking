@@ -8,7 +8,7 @@ Magenta (#FF00FF) backgrounds are keyed out with a soft edge and the pink fringe
 import os
 import sys
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(REPO, 'assets-src/art/raw')
@@ -23,7 +23,7 @@ SIZES = {
     'mesa/tapete': (512, 512),
     'mesa/pergamino': (512, 512),
     'mesa/rosa': (840, 840),
-    'inicio/portada': (1200, 900),
+    'inicio/portada': (1100, 1100),
     'inicio/logo': (128, 128),
     'estados/trofeo': (320, 320),
 }
@@ -119,10 +119,20 @@ def process(file: str) -> None:
         w, h = img.size
         k = 0.76
         img = img.crop((int(w * (1 - k) / 2), int(h * (1 - k) / 2), int(w * (1 + k) / 2), int(h * (1 + k) / 2)))
-    img = fit(img, size_for(file))
     if file.startswith('inicio/portada'):
+        # The art has wide empty paper around the ship: make the paper transparent, then crop to the
+        # inked area (ignoring loose specks) so the ship fills the space it is given on the page.
         img = paper_to_alpha(img)
         keyed = True
+        ink = img.getchannel('A').point(lambda a: 255 if a > 60 else 0).filter(ImageFilter.MinFilter(9))
+        bbox = ink.getbbox()
+        if bbox:
+            x0, y0, x1, y1 = bbox
+            m = int(max(x1 - x0, y1 - y0) * 0.03)
+            img = img.crop((max(0, x0 - m), max(0, y0 - m), min(img.width, x1 + m), min(img.height, y1 + m)))
+        img.thumbnail(size_for(file), Image.LANCZOS)
+    else:
+        img = fit(img, size_for(file))
     out = os.path.join(OUT, file)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if out.endswith('.png'):

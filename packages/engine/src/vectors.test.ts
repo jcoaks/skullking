@@ -21,6 +21,8 @@ describe('resolveTrick', () => {
       expect(result.nextLeader).toBe(v.nextLeader);
       expect(result.destroyed).toBe('destroyed' in v ? v.destroyed : false);
       expect(result.bonus).toBe(v.bonus);
+      // The itemised bonus always adds up to the total.
+      expect(result.bonusItems.reduce((sum, i) => sum + i.points, 0)).toBe(v.bonus);
       expect(result.alliances).toEqual('alliances' in v ? v.alliances : []);
     });
   }

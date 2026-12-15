@@ -44,6 +44,26 @@ function portraitOf(card: CardData): string | undefined {
 
 const art = (path: string) => `/art/${path}`;
 
+/** The bonus printed in the corner of a card: what it is worth when its trick is won and the bid met. */
+function bonusBadge(card: CardData): { text: string; title: string } | null {
+  if (card.kind === 'suit' && card.rank === 14) {
+    const points = card.suit === 'jolly' ? 20 : 10;
+    return { text: `+${points}`, title: `Bono de ${points} para quien gane la baza (si cumple)` };
+  }
+  switch (card.kind) {
+    case 'pirate':
+      return { text: '+20', title: '+20 por cada Sirena que capture (si cumple)' };
+    case 'skullking':
+      return { text: '+30', title: '+30 por cada Pirata que capture (si cumple)' };
+    case 'mermaid':
+      return { text: '+40', title: '+40 si captura al Skull King (si cumple)' };
+    case 'loot':
+      return { text: '+20', title: 'Alianza: +20 a cada uno si ambos cumplen' };
+    default:
+      return null;
+  }
+}
+
 export function cardClass(card: CardData): string {
   return card.kind === 'suit' ? `k-${card.suit}` : `k-${card.kind}`;
 }
@@ -79,6 +99,7 @@ export function Card({
   const [broken, setBroken] = useState(false);
   const portrait = broken ? undefined : portraitOf(card);
   const emblem = broken || card.kind !== 'suit' ? undefined : EMBLEMS[card.suit];
+  const badge = bonusBadge(card);
   return (
     <div
       className={`carta ${cardClass(card)}${small ? ' chica' : ''}${portrait ? ' con-arte' : ''}`}
@@ -93,6 +114,11 @@ export function Card({
       <div className="big" aria-hidden="true">
         {card.kind === 'suit' ? card.rank : ''}
       </div>
+      {badge && (
+        <span className="bono" title={badge.title} aria-hidden="true">
+          {badge.text}
+        </span>
+      )}
       {emblem ? (
         <img
           className="emb"

@@ -27,7 +27,7 @@ const cells = (line: string) =>
     .split('|')
     .map((c) => c.trim());
 
-/** Tiny renderer for the manual: headings, paragraphs, lists and tables. */
+/** Tiny renderer for the manual: headings, paragraphs, lists, tables, code blocks and a <sub> note. */
 export function renderMarkdown(source: string): ReactNode[] {
   const lines = source.split('\n');
   const out: ReactNode[] = [];
@@ -36,6 +36,31 @@ export function renderMarkdown(source: string): ReactNode[] {
     const line = lines[i] as string;
     const key = `b${i}`;
     if (!line.trim()) {
+      i++;
+    } else if (/^(-{3,}|\*{3,})$/.test(line.trim())) {
+      out.push(<hr key={key} />);
+      i++;
+    } else if (line.trim().startsWith('```')) {
+      // Fenced block: one line per line, as written (the quick reference).
+      const block: string[] = [];
+      i++;
+      while (i < lines.length && !(lines[i] as string).trim().startsWith('```')) {
+        block.push(lines[i] as string);
+        i++;
+      }
+      i++; // closing fence
+      out.push(
+        <pre className="bloque" key={key}>
+          {block.join('\n')}
+        </pre>,
+      );
+    } else if (/^<sub>.*<\/sub>$/.test(line.trim())) {
+      // A whole-line <sub> note (GitHub shows it small): plain small text, never raw HTML.
+      out.push(
+        <p className="nota" key={key}>
+          <small>{inline(line.trim().slice(5, -6), key)}</small>
+        </p>,
+      );
       i++;
     } else if (/^#{1,3} /.test(line)) {
       const level = line.indexOf(' ');
@@ -92,7 +117,7 @@ export function renderMarkdown(source: string): ReactNode[] {
       while (
         i < lines.length &&
         (lines[i] as string).trim() &&
-        !/^(#{1,3} |\||(\d+\.|-|\*) )/.test((lines[i] as string).trim())
+        !/^(#{1,3} |\||(\d+\.|-|\*) |```|<sub>|-{3,}$)/.test((lines[i] as string).trim())
       ) {
         para.push((lines[i] as string).trim());
         i++;

@@ -45,6 +45,17 @@ export interface Alliance {
   winner: number;
 }
 
+/** Where a trick's bonus points come from. They are paid only if the winner meets their bid. */
+export type BonusItem =
+  /** A 14 in the trick, whoever played it: +10 (+20 for the Jolly Roger 14). */
+  | { type: 'high_card'; suit: SuitId; points: number }
+  /** A Pirate (or Tigress as Pirate) wins: +20 per Mermaid in the trick. */
+  | { type: 'pirate_captures_mermaid'; count: number; points: number }
+  /** The Skull King wins: +30 per Pirate in the trick. */
+  | { type: 'skullking_captures_pirate'; count: number; points: number }
+  /** A Mermaid wins over the Skull King: +40. */
+  | { type: 'mermaid_captures_skullking'; points: number };
+
 export interface TrickResolution {
   /** Index into the trick's plays, or null when the trick is destroyed. */
   winner: number | null;
@@ -53,6 +64,8 @@ export interface TrickResolution {
   destroyed: boolean;
   /** Bonus points the winner earns if they meet their bid. */
   bonus: number;
+  /** The same bonus, item by item. */
+  bonusItems: BonusItem[];
   alliances: Alliance[];
 }
 
@@ -84,6 +97,8 @@ export interface ClosedTrick {
   destroyed: boolean;
   /** Bonus points the winner collects if they meet their bid. */
   bonus: number;
+  /** Where that bonus comes from. Absent in tricks stored before it existed. */
+  bonusItems?: BonusItem[];
 }
 
 export interface LootAlliance {

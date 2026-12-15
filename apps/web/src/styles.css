@@ -396,7 +396,7 @@ summary:focus-visible {
 .inicio-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 40px;
 }
@@ -446,9 +446,13 @@ summary:focus-visible {
   font-size: 19px;
 }
 .inicio .portada {
-  width: 100%;
-  max-height: min(70vh, 560px);
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+  height: min(76vh, 680px);
   object-fit: contain;
+  /* The image is cropped to the ship: just feather the cut edges. */
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 78%, transparent 100%);
 }
 
 /* Short laptop windows: scale the title with the height and tighten spacing so nothing scrolls. */
@@ -1354,6 +1358,91 @@ details.plegable > summary::-webkit-details-marker {
   font-weight: 700;
   line-height: 1.2;
 }
+/* Where the points of the round come from, line by line. */
+.desglose {
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+  border-top: 1px dashed rgba(42, 29, 18, 0.35);
+  font-size: 15px;
+}
+.desglose li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+.desglose b {
+  font-family: var(--titulo);
+  white-space: nowrap;
+}
+.desglose .perdido {
+  color: var(--apagado);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+/* Bonus printed in the corner of the cards that carry one. */
+.carta {
+  position: relative;
+}
+.carta .bono {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  padding: 1px 5px;
+  border: 1.5px solid var(--bg);
+  border-radius: 9px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--etiqueta);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.carta.chica .bono {
+  top: 3px;
+  right: 3px;
+  padding: 0 3px;
+  font-size: 9px;
+}
+/* Who opens the trick: a brass tag next to the name, and on the felt. */
+.abre {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 3px;
+  background: var(--laton);
+  color: var(--tinta);
+  font-family: var(--etiqueta);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.abrio {
+  color: var(--laton);
+}
+.siguiente-abre {
+  color: var(--tapete-suave);
+  font-size: 15px;
+}
+.siguiente-abre b {
+  color: var(--laton);
+}
+.bonos-baza {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  color: var(--tapete-texto);
+  font-size: 15px;
+}
+.bonos-baza b {
+  color: var(--laton);
+  font-family: var(--titulo);
+}
 .res .det {
   font-size: 15px;
   font-style: italic;
@@ -1548,6 +1637,24 @@ tfoot th {
   text-align: left;
   font-size: 16px;
 }
+.reglas hr {
+  width: 100%;
+  margin: 8px 0;
+  border: 0;
+  border-top: 2px dashed rgba(42, 29, 18, 0.35);
+}
+.reglas pre.bloque {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 2px solid var(--tinta);
+  border-radius: 3px;
+  background: var(--papel-claro);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
 .reglas code {
   font-family: ui-monospace, monospace;
   font-size: 0.9em;
@@ -1644,6 +1751,13 @@ tfoot th {
   }
   .jug .carta .ventana {
     bottom: 13px;
+  }
+  .cartas .carta .bono,
+  .jug .carta .bono {
+    top: 3px;
+    right: 3px;
+    padding: 0 3px;
+    font-size: 9px;
   }
   .cartas .carta .emb,
   .jug .carta .emb {

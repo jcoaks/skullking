@@ -302,3 +302,21 @@ describe('PowerPanel', () => {
     expect(send).toHaveBeenCalledWith({ type: 'action', action: { type: 'use_power', delta: 1 } });
   });
 });
+
+describe('renderMarkdown', () => {
+  it('keeps fenced lines apart and never prints <sub> tags', async () => {
+    const { renderMarkdown } = await import('./lib/markdown');
+    const { container } = render(
+      <div>
+        {renderMarkdown('## Ref\n\n```\nlínea uno\nlínea dos\n```\n\n<sub>Nota **fan**.</sub>')}
+      </div>,
+    );
+    expect(container.querySelector('pre')?.textContent).toBe('línea uno\nlínea dos');
+    expect(container.textContent).not.toContain('```');
+    expect(container.textContent).not.toContain('<sub>');
+    expect(container.querySelector('small strong')?.textContent).toBe('fan');
+    const { container: rule } = render(<div>{renderMarkdown('Texto\n\n---\n\n## Más')}</div>);
+    expect(rule.querySelector('hr')).not.toBeNull();
+    expect(rule.textContent).not.toContain('---');
+  });
+});

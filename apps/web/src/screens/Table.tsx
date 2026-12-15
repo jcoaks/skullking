@@ -11,7 +11,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { Avatar, clock, Dialog, Rosa } from '../components/ui';
-import { illegalReason, seatIndex, seatName, statusText } from '../lib/game';
+import { bonusLabel, illegalReason, seatIndex, seatName, statusText } from '../lib/game';
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 import { PowerPanel } from './Power';
@@ -55,6 +55,11 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
                       </span>
                     )}
                     {p.bot && !p.name.startsWith('Bot ') && <span className="ins">Bot</span>}
+                    {leads(game, p.id) && (
+                      <span className="abre" title="Abre la baza">
+                        Abre
+                      </span>
+                    )}
                   </div>
                   <div className="pis">{note}</div>
                 </div>
@@ -126,7 +131,7 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
             className={`jugadas${resolved ? ' resuelta' : ''}${destroyed ? ' destruida' : ''}`}
           >
             <AnimatePresence initial={false}>
-              {game.trick.map((play) => (
+              {game.trick.map((play, index) => (
                 <motion.div
                   key={`${game.round}-${game.trickNumber}-${play.card.id}`}
                   className={`jug${winnerId === play.playerId ? ' gana' : ''}`}
@@ -141,6 +146,7 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
                   </div>
                   <div className="q">
                     {play.playerId === game.me ? 'Tú' : seatName(view, play.playerId)}
+                    {index === 0 && <span className="abrio"> · abrió</span>}
                     {play.tigressAs && (
                       <>
                         <br />
@@ -151,13 +157,49 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
                 </motion.div>
               ))}
             </AnimatePresence>
-            {game.trick.length === 0 && <div className="hueco">Mesa vacía</div>}
+            {game.trick.length === 0 && (
+              <div className="hueco">
+                {game.phase === 'playing'
+                  ? game.leaderId === game.me
+                    ? 'Abres tú'
+                    : `Abre ${seatName(view, game.leaderId)}`
+                  : 'Mesa vacía'}
+              </div>
+            )}
           </div>
+          {resolved && !destroyed && game.lastTrick?.bonusItems?.length ? (
+            <p className="bonos-baza" role="status">
+              {game.lastTrick.winnerId === game.me
+                ? 'Te llevas'
+                : `${seatName(view, game.lastTrick.winnerId)} se lleva`}{' '}
+              {game.lastTrick.bonusItems.map((item, i) => (
+                <span key={`${item.type}-${i}`}>
+                  <b>+{item.points}</b> {bonusLabel(item)}
+                </span>
+              ))}{' '}
+              <i>si cumple su apuesta</i>
+            </p>
+          ) : null}
+          {game.phase === 'trick_done' && game.trickNumber < game.cardsInRound && (
+            <p className="siguiente-abre">
+              Abre la siguiente:{' '}
+              <b>{game.leaderId === game.me ? 'tú' : seatName(view, game.leaderId)}</b>
+            </p>
+          )}
           {previous && <PreviousTrick view={view} game={game} trick={previous} />}
           {game.phase === 'power' && <PowerPanel view={view} game={game} />}
         </>
       )}
     </section>
+  );
+}
+
+/** Whether this player opens the trick being played (or the first one, right after the reveal). */
+function leads(game: PlayerView, id: string): boolean {
+  return (
+    (game.phase === 'playing' || game.phase === 'bids_revealed') &&
+    game.trick.length < game.players.length &&
+    game.leaderId === id
   );
 }
 
@@ -189,6 +231,10 @@ function BidsReveal({ view, game }: { view: RoomView; game: PlayerView }) {
       </ul>
       <p>
         Se apostaron <b>{total}</b> de {tricks} {tricks === 1 ? 'baza' : 'bazas'}. {verdict}
+      </p>
+      <p>
+        Abre la primera baza:{' '}
+        <b>{game.leaderId === game.me ? 'tú' : seatName(view, game.leaderId)}</b>
       </p>
     </div>
   );
@@ -351,6 +397,11 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
           <div>
             <div className="nom">
               {seatName(view, game.me)} <i>· tu mano</i>
+              {leads(game, game.me) && (
+                <span className="abre" title="Abres la baza">
+                  Abres tú
+                </span>
+              )}
             </div>
             <div className="pis">{hintText}</div>
           </div>

@@ -198,6 +198,7 @@ function closeTrick(state: GameState): void {
     winnerId: winner?.playerId ?? null,
     destroyed: resolution.destroyed,
     bonus: resolution.bonus,
+    bonusItems: resolution.bonusItems,
   };
   state.lastTrick = closed;
   state.closedTricks.push(closed);

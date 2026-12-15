@@ -1,6 +1,14 @@
 import { effectiveKind, isEscapeLike } from './cards';
 import { CAPTURE_BONUS, HIGH_BONUS, HIGH_RANK } from './rules';
-import type { Alliance, Card, EffectiveKind, SuitId, TrickCard, TrickResolution } from './types';
+import type {
+  Alliance,
+  BonusItem,
+  Card,
+  EffectiveKind,
+  SuitId,
+  TrickCard,
+  TrickResolution,
+} from './types';
 
 /**
  * Lead suit: the suit of the first card that is not an Escape (Escape, Loot, Tigress-as-escape).
@@ -33,8 +41,10 @@ interface Entry {
 
 interface CoreResult {
   winner: number | null;
-  bonus: number;
+  items: BonusItem[];
 }
+
+const total = (items: readonly BonusItem[]) => items.reduce((sum, i) => sum + i.points, 0);
 
 function firstOf(entries: readonly Entry[], kind: EffectiveKind): Entry | undefined {
   return entries.find((e) => e.kind === kind);
@@ -51,21 +61,26 @@ function resolveCore(entries: readonly Entry[]): CoreResult {
   const pirate = firstOf(entries, 'pirate');
 
   if (mermaid && king) {
-    return { winner: mermaid.index, bonus: CAPTURE_BONUS.mermaidCapturesSkullKing };
+    const points = CAPTURE_BONUS.mermaidCapturesSkullKing;
+    return { winner: mermaid.index, items: [{ type: 'mermaid_captures_skullking', points }] };
   }
   if (king) {
+    const count = countOf(entries, 'pirate');
+    const points = CAPTURE_BONUS.skullKingCapturesPirate * count;
     return {
       winner: king.index,
-      bonus: CAPTURE_BONUS.skullKingCapturesPirate * countOf(entries, 'pirate'),
+      items: count ? [{ type: 'skullking_captures_pirate', count, points }] : [],
     };
   }
   if (pirate) {
+    const count = countOf(entries, 'mermaid');
+    const points = CAPTURE_BONUS.pirateCapturesMermaid * count;
     return {
       winner: pirate.index,
-      bonus: CAPTURE_BONUS.pirateCapturesMermaid * countOf(entries, 'mermaid'),
+      items: count ? [{ type: 'pirate_captures_mermaid', count, points }] : [],
     };
   }
-  if (mermaid) return { winner: mermaid.index, bonus: 0 };
+  if (mermaid) return { winner: mermaid.index, items: [] };
 
   const suited = entries.filter((e) => e.card.kind === 'suit');
   const best = (list: Entry[]): Entry | undefined =>
@@ -76,23 +91,25 @@ function resolveCore(entries: readonly Entry[]): CoreResult {
     }, undefined);
 
   const jolly = best(suited.filter((e) => e.card.kind === 'suit' && e.card.suit === 'jolly'));
-  if (jolly) return { winner: jolly.index, bonus: 0 };
+  if (jolly) return { winner: jolly.index, items: [] };
 
   const lead = leadSuitOf(entries);
   const inLead = best(suited.filter((e) => e.card.kind === 'suit' && e.card.suit === lead));
-  if (inLead) return { winner: inLead.index, bonus: 0 };
+  if (inLead) return { winner: inLead.index, items: [] };
 
   // Only Escapes (and Loot) are left: the first one wins.
-  return { winner: entries[0]?.index ?? null, bonus: 0 };
+  return { winner: entries[0]?.index ?? null, items: [] };
 }
 
 /** Points for every 14 in the trick, whoever played it. They belong to the winner. */
-function highCardBonus(entries: readonly Entry[]): number {
-  let total = 0;
+function highCardBonus(entries: readonly Entry[]): BonusItem[] {
+  const items: BonusItem[] = [];
   for (const { card } of entries) {
-    if (card.kind === 'suit' && card.rank === HIGH_RANK) total += HIGH_BONUS[card.suit];
+    if (card.kind === 'suit' && card.rank === HIGH_RANK) {
+      items.push({ type: 'high_card', suit: card.suit, points: HIGH_BONUS[card.suit] });
+    }
   }
-  return total;
+  return items;
 }
 
 /**
@@ -118,6 +135,7 @@ export function resolveTrick(plays: readonly TrickCard[]): TrickResolution {
       nextLeader: wouldWin ?? lastBig.index,
       destroyed: true,
       bonus: 0,
+      bonusItems: [],
       alliances: [],
     };
   }
@@ -131,26 +149,38 @@ export function resolveTrick(plays: readonly TrickCard[]): TrickResolution {
       if (!top || rank > topRank) top = e;
     }
     if (!top) {
-      return { winner: null, nextLeader: lastBig.index, destroyed: true, bonus: 0, alliances: [] };
+      return {
+        winner: null,
+        nextLeader: lastBig.index,
+        destroyed: true,
+        bonus: 0,
+        bonusItems: [],
+        alliances: [],
+      };
     }
+    const items = highCardBonus(entries);
     return {
       winner: top.index,
       nextLeader: top.index,
       destroyed: false,
-      bonus: highCardBonus(entries),
+      bonus: total(items),
+      bonusItems: items,
       alliances: alliancesOf(entries, top.index),
     };
   }
 
-  const { winner, bonus } = resolveCore(entries);
+  const core = resolveCore(entries);
+  const { winner } = core;
   if (winner === null) {
     throw new RangeError('Una baza sin cartas no se puede resolver');
   }
+  const items = [...core.items, ...highCardBonus(entries)];
   return {
     winner,
     nextLeader: winner,
     destroyed: false,
-    bonus: bonus + highCardBonus(entries),
+    bonus: total(items),
+    bonusItems: items,
     alliances: alliancesOf(entries, winner),
   };
 }

@@ -54,6 +54,16 @@
   <section class="entrada">
     <header><h2>14 de diciembre de 2026</h2><span class="eti">Revisión técnica, interfaz y primer arte</span></header>
 
+    <h3><span class="tag ui">Interfaz</span> Bonos a la vista y quién abre</h3>
+    <ul>
+      <li><b>Insignia de bono en las cartas:</b> 14 de palo +10, 14 de Jolly Roger +20, Pirata +20 (por Sirena), Skull King +30 (por Pirata), Sirena +40 (al Skull King) y Botín +20 (alianza).</li>
+      <li><b>Al cerrar la baza</b> se ve qué bonos se lleva el ganador y de dónde salen («+30 Skull King captura 1 pirata, si cumple su apuesta»). El motor guarda cada bono detallado en la baza (<code>bonusItems</code>) y los vectores comprueban que suman el total.</li>
+      <li><b>Hoja de puntos con desglose:</b> base por bazas (o 10 × ronda con apuesta 0), cada bono con su origen, alianza y apuesta de Rascal; los bonos perdidos por fallar aparecen tachados.</li>
+      <li><b>Quién abre la baza:</b> etiqueta «Abre» junto al nombre (y «Abres tú» en tu mano), «Abre X» en la mesa vacía, «abrió» bajo la primera carta, «Abre la primera baza» al revelar apuestas y «Abre la siguiente» al cerrar cada baza.</li>
+      <li><b>Portada:</b> la ilustración se recorta al barco y ocupa toda la columna derecha.</li>
+      <li><b>Reglas:</b> la «Referencia rápida» del manual salía en un párrafo con las comillas <code>```</code> y la etiqueta <code>&lt;sub&gt;</code> a la vista. El renderizador del manual ahora entiende bloques de código, notas <code>&lt;sub&gt;</code> y separadores <code>---</code> (con prueba).</li>
+    </ul>
+
     <h3><span class="tag fix">Seguridad</span> Nombres sin caracteres invisibles</h3>
     <ul>
       <li><code>cleanName</code> (cliente y servidor) quita caracteres de formato y bidi (espacios de ancho cero, marcas RTL/LTR, BOM, guion suave), rellenos que se ven en blanco y diacríticos apilados. «Ana» y «Ana» + U+200B ya cuentan como el mismo nombre, y un nombre hecho solo de invisibles se rechaza.</li>

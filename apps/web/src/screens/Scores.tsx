@@ -1,21 +1,69 @@
 import type { PlayerView, RoundRow } from '@skullking/engine';
 import type { RoomView } from '@skullking/protocol';
 import { Avatar, clock } from '../components/ui';
-import { seatIndex, seatName } from '../lib/game';
+import { bonusLabel, seatIndex, seatName } from '../lib/game';
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 
 const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
 
-function detail(row: RoundRow): string {
-  const parts = [`Apostó ${row.bid} · ganó ${row.won}`];
+interface Line {
+  label: string;
+  points: number;
+  /** A bonus earned but not paid because the bid was missed. */
+  lost?: boolean;
+}
+
+/** Where every point of a round came from: base, each bonus with its origin, alliance and side bet. */
+function breakdown(row: RoundRow, game: PlayerView): Line[] {
+  const lines: Line[] = [];
   const hit = row.bid === row.won;
-  if (row.bonus > 0) parts.push(hit ? `bonos +${row.bonus}` : `sin bonos (+${row.bonus} perdidos)`);
-  if (row.allianceBonus > 0) parts.push(`alianza +${row.allianceBonus}`);
-  if (row.wager !== 0) parts.push(`apuesta lateral de Rascal ${sign(row.wager)}`);
-  const base = row.delta - row.wager;
-  if (row.bid !== row.won) parts.push(`falló por ${Math.abs(row.bid - row.won)}: ${sign(base)}`);
-  return parts.join(' · ');
+  const tricks = game.closedTricks.filter((t) => t.winnerId === row.playerId && !t.destroyed);
+  const items = tricks.flatMap((t) => t.bonusItems ?? []);
+  const bonusLines = items.map((item) => ({ label: bonusLabel(item), points: item.points }));
+  // Tricks stored before bonuses were itemised: show the rest as one line.
+  const itemised = items.reduce((sum, i) => sum + i.points, 0);
+  if (row.bonus > itemised) bonusLines.push({ label: 'Otros bonos', points: row.bonus - itemised });
+
+  if (row.bid === 0) {
+    const r = game.round;
+    lines.push(
+      hit
+        ? { label: `Apuesta 0 cumplida: 10 × ronda ${r}`, points: 10 * r }
+        : { label: `Apuesta 0 fallada: −10 × ronda ${r}`, points: -10 * r },
+    );
+    for (const b of bonusLines) lines.push({ ...b, lost: true });
+  } else if (hit) {
+    lines.push({
+      label: `${row.won} ${row.won === 1 ? 'baza' : 'bazas'} × 20`,
+      points: 20 * row.won,
+    });
+    lines.push(...bonusLines);
+    if (row.allianceBonus > 0) lines.push({ label: 'Alianza de Botín', points: row.allianceBonus });
+  } else {
+    const off = Math.abs(row.bid - row.won);
+    lines.push({ label: `Falló por ${off}: −10 × ${off}`, points: -10 * off });
+    for (const b of bonusLines) lines.push({ ...b, lost: true });
+  }
+  if (row.wager !== 0) lines.push({ label: 'Apuesta lateral de Rascal', points: row.wager });
+  return lines;
+}
+
+function Breakdown({ row, game }: { row: RoundRow; game: PlayerView }) {
+  const lines = breakdown(row, game);
+  return (
+    <ul className="desglose">
+      {lines.map((line, i) => (
+        <li key={`${line.label}-${i}`} className={line.lost ? 'perdido' : undefined}>
+          <span>
+            {line.label}
+            {line.lost && ' (perdido: no cumplió)'}
+          </span>
+          <b>{sign(line.points)}</b>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function HistoryTable({ view, game }: { view: RoomView; game: PlayerView }) {
@@ -129,9 +177,12 @@ export function ScoreSheet({ view, game }: { view: RoomView; game: PlayerView })
                   <div className="nom">
                     {row.playerId === game.me ? 'Tú' : seatName(view, row.playerId)}
                   </div>
-                  <div className="det">{detail(row)}</div>
+                  <div className="det">
+                    Apostó {row.bid} · ganó {row.won}
+                  </div>
                 </div>
               </div>
+              <Breakdown row={row} game={game} />
               <div className="pie">
                 <div className={`d ${hit ? 'mas' : 'menos'}`}>{sign(row.delta)}</div>
                 <div className="tot">

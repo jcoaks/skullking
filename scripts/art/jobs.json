@@ -1,0 +1,612 @@
+[
+  {
+    "cat": "cartas",
+    "name": "Skull King",
+    "file": "cartas/skullking.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Skull King (1 carta)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him drawn with engraved waves. Imposing, regal, a little absurd. Centered, vertical composition with margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Pirata · Rosie D’Laney",
+    "file": "cartas/pirata-rosie.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Pirata (poder: elige quién abre)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a pirate ship's cook, a fierce young woman with a fiery temper: flame-red hair tied up under a bandana, a flour-dusted apron over a pirate coat, a steaming pie in one hand and a rolling pin held like a cutlass in the other, a brick galley oven blazing behind her. Her eyes are icy pale sea-blue and cold, in sharp contrast with the hot fire around her. Proud, hot-tempered, unmistakably a pirate. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Pirata · Bendt el Bandido",
+    "file": "cartas/pirata-bendt.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Pirata (poder: roba 2 y descarta 2)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a sly male pirate bandit with an eye patch and a pencil moustache, fanning out a handful of playing cards behind his back with a crooked grin, a stolen purse at his hip. Cunning, theatrical. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Pirata · Rascal de Roatán",
+    "file": "cartas/pirata-rascal.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Pirata (poder: apuesta lateral)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a cheerful rogue pirate gambler with a feathered hat, tossing a gold coin in one hand and holding a pair of dice in the other, a parrot on his shoulder. Mischievous, lucky. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Pirata · Juanita Jade",
+    "file": "cartas/pirata-juanita.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Pirata (poder: ve cartas sin repartir)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a pirate fortune-teller standing on the deck of a pirate ship: a woman pirate in a battered tricorn hat with a feather, a long buccaneer coat with brass buttons, gold hoop earrings and jade beads. She holds a glowing crystal ball with BOTH hands at chest height; a tiny ship is visible inside it. Her cutlass is sheathed in a leather scabbard that hangs from her belt at her hip, clearly attached. Nothing floats in the air: every object is held or worn. Ropes, rigging and a stormy sea behind her. Mysterious but clearly a swashbuckling pirate. Anatomically correct hands. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Pirata · Harry el Gigante",
+    "file": "cartas/pirata-harry.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Pirata (poder: sube o baja la apuesta)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a gigantic gentle pirate, taller than the ship's mast, with huge shoulders and a tiny hat, holding a ship's anchor like a walking stick, small sailors dwarfed beside him. Friendly, enormous. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Tigresa",
+    "file": "cartas/tigresa.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Tigresa (se juega como Pirata o Huida)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a tiger-woman pirate: a fierce tigress with bold stripes wearing a bandana and a cutlass in one hand and a small white flag in the other, her pose split between attack and retreat. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Sirena (variante A)",
+    "file": "cartas/sirena-a.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Sirena (2 cartas)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a mermaid rising from stormy waves, long flowing hair like sea foam, a scaled tail, a seashell comb in her hand, a drowned royal crown glinting in the water beside her. Beautiful and dangerous. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Sirena (variante B)",
+    "file": "cartas/sirena-b.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Segunda carta Sirena, con otra pose",
+    "must": false,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a mermaid sitting alone on a rock under a full moon, singing with her head tilted back, long wavy hair with a little coral in it, a scaled tail curling over the rock into calm water, a lost pirate hat floating on the waves beside the rock. No fish, no birds, no creatures, nothing flying in the air: only the mermaid, the rock, the sea and the moon. Dreamy, mischievous. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Huida",
+    "file": "cartas/huida.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Carta Huida (5 cartas)",
+    "must": true,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Botín (variante A)",
+    "file": "cartas/botin-a.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Módulo Botín (2 cartas)",
+    "must": false,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Botín (variante B)",
+    "file": "cartas/botin-b.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Segunda carta de Botín",
+    "must": false,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Kraken",
+    "file": "cartas/kraken.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Módulo Kraken",
+    "must": false,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, waves like engraved lines. Terrifying, dramatic, dark blue and ink tones. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "cartas",
+    "name": "Ballena Blanca",
+    "file": "cartas/ballena.webp",
+    "size": "1200×1600 (3:4)",
+    "use": "Módulo Ballena Blanca",
+    "must": false,
+    "aspect": "3:4",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine engraved lines. Majestic, calm, pale cream against deep sea green. Centered, vertical, margin for a card frame."
+  },
+  {
+    "cat": "palos",
+    "name": "Emblema · Loros",
+    "file": "palos/loros.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Centro de las cartas de Loros",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A single stylised parrot perched on a branch, bold simple silhouette with a few engraved feather lines, symmetrical enough to read at small size, one-colour ink drawing in dark brown with a hint of teal. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "palos",
+    "name": "Emblema · Cofres",
+    "file": "palos/cofres.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Centro de las cartas de Cofres",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A single stylised closed treasure chest with metal bands and a keyhole, bold simple silhouette with engraved wood grain lines, one-colour ink drawing in dark brown with a hint of rust orange. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "palos",
+    "name": "Emblema · Mapas",
+    "file": "palos/mapas.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Centro de las cartas de Mapas",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A single stylised unrolled treasure map with a dotted route and a small X, folded corners, bold simple silhouette, one-colour ink drawing in dark brown with a hint of navy blue. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "palos",
+    "name": "Emblema · Jolly Roger",
+    "file": "palos/jolly.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Centro de las cartas de Jolly Roger (triunfo)",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A single stylised pirate skull with crossed cutlasses behind it, bold simple silhouette, engraved shading, one-colour drawing in brass gold #E3B84F meant to sit on a near-black background. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "reverso",
+    "name": "Reverso de la baraja",
+    "file": "reverso/reverso.webp",
+    "size": "1200×1700 (12:17)",
+    "use": "Carta boca abajo",
+    "must": true,
+    "aspect": "2:3",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Playing card back design: a symmetrical ornamental pattern with a central compass rose and a small crowned skull, surrounded by a double-line frame, rope border and repeating small anchors, deep navy #27466B and brass gold. Perfectly symmetrical, vertical 12:17 ratio, full bleed, no text."
+  },
+  {
+    "cat": "reverso",
+    "name": "Marco ornamental de carta",
+    "file": "reverso/marco-carta.png",
+    "size": "1200×1700 (12:17), transparente",
+    "use": "Marco superpuesto a las ilustraciones",
+    "must": false,
+    "aspect": "2:3",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An ornate rectangular playing-card frame only: thin double ink line, small corner flourishes with anchors and rope knots, empty centre. Vertical 12:17 ratio. Transparent centre, drawn in dark ink on a flat magenta #FF00FF background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "mesa",
+    "name": "Tapete (fieltro de mesa)",
+    "file": "mesa/tapete.webp",
+    "size": "1024×1024, repetible",
+    "use": "Superficie de juego, detrás de la baza",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Seamless tileable texture of dark sea-green felt (#1D3336) with a subtle woven fibre grain, very low contrast, no objects, no pattern, no highlights, even lighting, flat top-down view."
+  },
+  {
+    "cat": "mesa",
+    "name": "Papel pergamino",
+    "file": "mesa/pergamino.webp",
+    "size": "1024×1024, repetible",
+    "use": "Fondo de toda la web",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Seamless tileable texture of aged parchment paper (#E6D5AE) with faint fibres, tiny stains and very subtle tone variation, low contrast, no folds, no creases, no text, flat even lighting.\n\nIMPORTANT: completely blank paper surface only. No drawings, no maps, no ships, no compass, no illustrations, no symbols, no ornaments, no border. Just subtle paper fibres and faint stains, very low contrast."
+  },
+  {
+    "cat": "mesa",
+    "name": "Rosa de los vientos",
+    "file": "mesa/rosa.png",
+    "size": "1600×1600 (1:1), transparente",
+    "use": "Marca de agua en el centro del tapete (13 % de opacidad)",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large detailed compass rose in fine engraved line art with 16 points, concentric rings and small fleur-de-lis at the north, drawn in cream #F4E9CC thin lines only. Transparent / flat magenta #FF00FF background, nothing else.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "mesa",
+    "name": "Mapa de tesoro (fondo de sala)",
+    "file": "mesa/mapa-sala.webp",
+    "size": "1920×1080 (16:9)",
+    "use": "Fondo de la sala de espera y del final",
+    "must": false,
+    "aspect": "16:9",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Wide antique treasure map of an imaginary archipelago: islands, a dotted route ending in an X, sea monsters in the margins, ornate compass, waves drawn with engraved lines, sepia ink on parchment, low contrast so UI can sit on top. Leave the centre calm and mostly empty."
+  },
+  {
+    "cat": "inicio",
+    "name": "Ilustración de portada",
+    "file": "inicio/portada.webp",
+    "size": "1600×1200 (4:3)",
+    "use": "Hero de la pantalla de inicio",
+    "must": true,
+    "aspect": "4:3",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A pirate galleon sailing through rough seas at dusk, full billowing sails, a skull-and-crown flag on the mast, gulls and storm clouds, a crescent moon, drawn as a dramatic engraving with bold hatching. The sea at the bottom edge fades into plain parchment so it blends with the page. Wide composition with the ship on the right and calm space on the left."
+  },
+  {
+    "cat": "inicio",
+    "name": "Emblema / logo",
+    "file": "inicio/logo.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Cabecera, favicon y pantalla de carga",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A heraldic emblem: a crowned skull above two crossed cutlasses inside a rope circle, bold and simple enough to read at 32 px, dark ink with wax red #8E2018 accents. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "inicio",
+    "name": "Imagen para compartir (Open Graph)",
+    "file": "inicio/og.webp",
+    "size": "1200×630 (1.91:1)",
+    "use": "Vista previa al compartir el enlace de la sala",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A fan of five original pirate playing cards (a skull king, a mermaid, a pirate with a tricorn, a white-flag escape, a parrot suit card) spread over a dark sea-green felt table with a compass rose, a gold coin and a rolled map beside them, seen from above, plenty of empty space on the left for a title."
+  },
+  {
+    "cat": "inicio",
+    "name": "Mascota · loro pirata",
+    "file": "inicio/loro.png",
+    "size": "1024×1024 (1:1), transparente",
+    "use": "Pantalla de carga, errores y mensajes vacíos",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A friendly cartoon-engraving parrot wearing a tiny tricorn hat, perched, head tilted, expressive eye, bright teal and rust feathers with ink outlines. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Marinero",
+    "file": "avatares/humano-1.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 1 de la mesa",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a young sailor with a striped shirt and a red bandana, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Grumete",
+    "file": "avatares/humano-2.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 2 de la mesa",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a freckled cabin boy with a floppy cap and a rope on his shoulder, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Contramaestre",
+    "file": "avatares/humano-3.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 3 de la mesa",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a stern bosun with a bushy beard and a whistle on a chain, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Cartógrafa",
+    "file": "avatares/humano-4.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 4 de la mesa",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a young woman navigator with a spyglass and a roll of charts, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Cocinera",
+    "file": "avatares/humano-5.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 5 de la mesa",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a jolly ship's cook with a ladle and a big smile, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Artillero",
+    "file": "avatares/humano-6.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 6 de la mesa",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a soot-faced gunner with a powder horn and a bandaged ear, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Vigía",
+    "file": "avatares/humano-7.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 7 de la mesa",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a lookout with a telescope and a seagull on the shoulder, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar humano · Capitán veterano",
+    "file": "avatares/humano-8.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Asiento 8 de la mesa",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of an old captain with a white beard, a tricorn and a pipe, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Barbarroja",
+    "file": "avatares/bot-1.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Barbarroja»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a fierce redbeard pirate with braided beard and a tricorn, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Calico",
+    "file": "avatares/bot-2.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Calico»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a flamboyant pirate in a patchwork calico coat and a feathered hat, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Morgan",
+    "file": "avatares/bot-3.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Morgan»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a distinguished privateer with a curled wig and a lace collar, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Anne Bonny",
+    "file": "avatares/bot-4.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Anne Bonny»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a daring female pirate with a bandana and a pistol, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Kidd",
+    "file": "avatares/bot-5.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Kidd»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a thoughtful captain with a navy coat and a heavy chain, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Vane",
+    "file": "avatares/bot-6.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Vane»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a scruffy pirate with a missing tooth and an earring, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Teach",
+    "file": "avatares/bot-7.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Teach»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of a wild pirate with smoking fuses braided in a black beard, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "avatares",
+    "name": "Avatar bot · Roberts",
+    "file": "avatares/bot-8.webp",
+    "size": "512×512 (1:1), circular",
+    "use": "Bot «Roberts»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Round portrait medallion (doubloon style), head and shoulders of an elegant pirate gentleman in a red coat and a plumed hat, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px."
+  },
+  {
+    "cat": "poderes",
+    "name": "Poder · Rosie (elegir quién abre)",
+    "file": "poderes/rosie.png",
+    "size": "512×512, transparente",
+    "use": "Panel de poder de Rosie",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Icon: a compass needle pointing at one of several small player figures arranged in a circle, bold ink line icon with a wax red accent. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "poderes",
+    "name": "Poder · Bendt (robar y descartar)",
+    "file": "poderes/bendt.png",
+    "size": "512×512, transparente",
+    "use": "Panel de poder de Bendt",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Icon: two playing cards swapping places with two curved arrows, one card face-down, bold ink line icon with a wax red accent. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "poderes",
+    "name": "Poder · Rascal (apuesta lateral)",
+    "file": "poderes/rascal.png",
+    "size": "512×512, transparente",
+    "use": "Panel de poder de Rascal",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Icon: a pair of dice next to a stack of gold coins, bold ink line icon with brass gold and wax red accents. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "poderes",
+    "name": "Poder · Juanita (mirar el mazo)",
+    "file": "poderes/juanita.png",
+    "size": "512×512, transparente",
+    "use": "Panel de poder de Juanita",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Icon: a large open eye above a fanned set of three face-down cards, bold ink line icon with a jade green accent. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "poderes",
+    "name": "Poder · Harry (subir o bajar apuesta)",
+    "file": "poderes/harry.png",
+    "size": "512×512, transparente",
+    "use": "Panel de poder de Harry",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Icon: a balance scale with a small weight on one side and a big anchor on the other, plus a plus and a minus sign, bold ink line icon with a wax red accent. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Sala no encontrada",
+    "file": "estados/no-encontrada.png",
+    "size": "800×800, transparente",
+    "use": "Error: código inexistente",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A lonely message in a bottle floating on empty calm water under a crescent moon, small, melancholic and a little funny. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Partida ya empezada / sala llena",
+    "file": "estados/puerta-cerrada.png",
+    "size": "800×800, transparente",
+    "use": "Error: no se puede entrar",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A heavy wooden ship's cabin door, shut, with an iron padlock and a sign hook (no text on the sign), a lantern beside it. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Pausa por desconexión",
+    "file": "estados/reloj-arena.png",
+    "size": "800×800, transparente",
+    "use": "Aviso de partida en pausa",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large hourglass on a ship's table with sand running, a tiny skull on top, a broken rope end beside it. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Te expulsaron / saliste",
+    "file": "estados/bote.png",
+    "size": "800×800, transparente",
+    "use": "Pantalla tras salir o ser expulsado",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A small empty rowboat drifting away from a pirate ship, one oar left behind, calm. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Trofeo del ganador",
+    "file": "estados/trofeo.png",
+    "size": "800×800, transparente",
+    "use": "Pantalla final, junto al nombre del ganador",
+    "must": true,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A golden goblet overflowing with coins and jewels topped with a tiny crown, small laurel branches at its base, flat brass gold with ink outlines. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Corona de campeón",
+    "file": "estados/corona.png",
+    "size": "512×512, transparente",
+    "use": "Marca sobre el 1.er puesto del marcador",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A small pirate crown made of crossed bones and gold with three skull ornaments, flat brass gold with ink outlines. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "estados",
+    "name": "Cofre del botín (puntos)",
+    "file": "estados/cofre-puntos.png",
+    "size": "512×512, transparente",
+    "use": "Icono de puntos en la hoja de ronda",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A small open treasure chest with a few gold coins spilling out, simple bold ink drawing with brass gold fill. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "decoracion",
+    "name": "X del tesoro",
+    "file": "decoracion/x-tesoro.png",
+    "size": "512×512, transparente",
+    "use": "Final del separador punteado",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A bold hand-painted X mark in wax red #8E2018 with slightly rough brush edges, as if marking buried treasure. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "decoracion",
+    "name": "Adorno de esquina",
+    "file": "decoracion/esquina.png",
+    "size": "512×512, transparente",
+    "use": "Esquinas de los paneles grandes",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An ornamental corner flourish for a frame: a rope knot and a small anchor curling into the corner, dark ink line art, designed to be mirrored for the four corners. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "decoracion",
+    "name": "Cinta para el cartel de estado",
+    "file": "decoracion/cinta.png",
+    "size": "1600×400 (4:1), transparente",
+    "use": "Fondo del cartel «Tu turno…»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A horizontal ribbon banner with swallow-tail ends and slight folds, flat wax red #8E2018 with a thin cream border, empty (no text), drawn like an engraved scroll. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "decoracion",
+    "name": "Sello de lacre",
+    "file": "decoracion/sello.png",
+    "size": "512×512, transparente",
+    "use": "Marca de «acertaste la apuesta»",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A round red wax seal stamped with a tiny skull, irregular melted edge, flat wax red #8E2018 with a darker shade for the imprint. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  },
+  {
+    "cat": "decoracion",
+    "name": "Salpicadura de tinta",
+    "file": "decoracion/mancha.png",
+    "size": "1024×1024, transparente",
+    "use": "Detalle sobre bazas destruidas por el Kraken",
+    "must": false,
+    "aspect": "1:1",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink : woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An ink blot splash with a few droplets, dark ink brown, organic and irregular. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.\n\nIMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF."
+  }
+]

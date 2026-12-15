@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skull King Online · Assets que hay que crear</title>
+<link rel="stylesheet" href="prototype/fuentes/fuentes.css">
+<style>
+  :root{--pergamino:#E6D5AE;--papel:#EFE2C2;--claro:#F7EDD2;--tinta:#2A1D12;--apagado:#5C4A33;--punteada:#8A775A;--lacre:#8E2018;--verde:#1F6B4F;--laton:#E3B84F;--tapete:#1D3336;
+    --titulo:'Grenze Gotisch','Alegreya',Georgia,serif;--texto:'Alegreya',Georgia,serif;--eti:'Alegreya SC','Alegreya',Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pergamino);background-image:radial-gradient(900px 500px at 12% 6%,rgba(255,248,225,.6),transparent 70%),radial-gradient(800px 520px at 94% 98%,rgba(140,90,30,.22),transparent 70%);background-attachment:fixed;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.4}
+  h1,h2,h3{font-family:var(--titulo);margin:0}
+  p{margin:0}
+  header.top{padding:14px 32px;border-bottom:4px double var(--tinta);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;background:var(--pergamino);z-index:5}
+  header.top b{font-family:var(--titulo);font-weight:900;font-size:30px}
+  main{max-width:1180px;margin:0 auto;padding:28px 32px 80px}
+  .intro h1{font-size:64px;font-weight:900;line-height:.95;text-shadow:4px 4px 0 var(--lacre)}
+  .intro p{margin-top:14px;max-width:820px;font-size:20px;color:#3D2D1C}
+  .panel{background:var(--papel);border:2px solid var(--tinta);border-radius:3px;outline:1px solid var(--tinta);outline-offset:-7px;padding:24px;margin-top:22px}
+  .panel h2{font-size:32px;margin-bottom:10px}
+  .panel ul{margin:8px 0 0;padding-left:22px}
+  .panel li{margin:4px 0}
+  .eti{font-family:var(--eti);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--apagado)}
+  .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:2px solid var(--tinta);border-radius:3px;background:var(--claro);color:var(--tinta);font-family:var(--eti);font-size:15px;font-weight:700;box-shadow:2px 2px 0 var(--tinta);cursor:pointer}
+  .btn.rojo{background:var(--lacre);color:var(--claro)}
+  .btn:active{transform:translate(2px,2px)}
+  .btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lacre);outline-offset:3px}
+  pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--claro);border:2px solid var(--tinta);border-radius:3px;padding:12px}
+  .paleta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .paleta span{display:flex;align-items:flex-end;width:118px;height:58px;padding:5px 8px;border:2px solid var(--tinta);border-radius:3px;font-family:var(--eti);font-size:13px;font-weight:700}
+  .barra{position:sticky;top:64px;z-index:4;margin-top:22px;padding:12px 16px;background:var(--papel);border:2px solid var(--tinta);border-radius:3px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .barra label{display:flex;align-items:center;gap:6px;font-weight:700}
+  .barra .chip{padding:6px 12px;border:2px solid var(--tinta);border-radius:3px;background:var(--claro);font-family:var(--eti);font-weight:700;cursor:pointer}
+  .barra .chip[aria-pressed=true]{background:var(--tinta);color:var(--claro)}
+  .progreso{margin-left:auto;font-family:var(--eti);font-weight:700}
+  section.cat{margin-top:34px}
+  section.cat>h2{font-size:42px;font-weight:900}
+  section.cat>p{color:var(--apagado);margin:4px 0 14px;max-width:820px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:18px}
+  .asset{background:var(--papel);border:2px solid var(--tinta);border-radius:3px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .asset.hecho{opacity:.55}
+  .asset header{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .asset h3{font-size:26px;line-height:1.1}
+  .asset .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{padding:2px 8px;border:2px solid var(--tinta);border-radius:3px;background:var(--claro);font-family:var(--eti);font-size:13px;font-weight:700}
+  .tag.must{background:var(--lacre);color:var(--claro)}
+  .tag.nice{background:var(--laton)}
+  .uso{color:var(--apagado);font-size:16px}
+  .asset pre{margin:0}
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hechoLbl{display:flex;gap:6px;align-items:center;font-weight:700;margin-left:auto}
+  .nota{font-style:italic;color:var(--apagado);font-size:15px}
+  kbd{font:14px ui-monospace,Menlo,monospace;background:var(--claro);border:1px solid var(--tinta);border-radius:3px;padding:0 5px}
+  @media (max-width:640px){.rejilla{grid-template-columns:1fr}.intro h1{font-size:44px}main{padding:20px 14px 60px}}
+</style>
+</head>
+<body>
+<header class="top"><b>Skull King Online</b><span class="eti">Assets que hay que crear</span></header>
+<main>
+  <div class="intro">
+    <h1>Assets para que el juego quede bonito</h1>
+    <p>Lista de las imágenes que faltan, cada una con su prompt listo para pegar en la IA de Google (Imagen / Gemini). Hoy el juego usa iconos de trazo y colores planos; estas ilustraciones los reemplazan sin cambiar el estilo «carta náutica» (pergamino, tinta, lacre).</p>
+  </div>
+
+  <div class="panel">
+    <h2>Antes de empezar</h2>
+    <ul>
+      <li><b>Arte original.</b> Todos los prompts piden diseños propios. No pidas «como la carta de Skull King» ni uses el arte oficial: es un proyecto de fans y el arte oficial tiene derechos.</li>
+      <li><b>Sin texto dentro de la imagen.</b> Las IA deforman las letras. Los números y nombres los pone la interfaz encima.</li>
+      <li><b>Estilo único.</b> Cada prompt empieza con el <i>estilo base</i> de abajo. Mantenlo igual en todos para que las piezas parezcan de la misma baraja. Si la herramienta lo permite, fija la misma semilla o usa una imagen ya aprobada como referencia de estilo.</li>
+      <li><b>Fondo.</b> Si no te da transparencia, pide el fondo plano <kbd>#FF00FF</kbd> (magenta) y se recorta después. Las texturas (tapete, papel) sí van a pantalla completa.</li>
+      <li><b>Tamaño.</b> Genera al doble de lo indicado si puedes: se reduce bien y se ve nítido en pantallas retina.</li>
+      <li><b>Dónde se guardan.</b> En <kbd>apps/web/public/art/&lt;categoría&gt;/&lt;archivo&gt;</kbd>, con el nombre exacto de cada ficha, en <kbd>.webp</kbd> (o <kbd>.png</kbd> si necesita transparencia). Cuando los tengas, los conecto en la interfaz.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Estilo base (va delante de todos los prompts)</h2>
+    <div class="paleta">
+      <span style="background:#E6D5AE">pergamino #E6D5AE</span>
+      <span style="background:#2A1D12;color:#F7EDD2">tinta #2A1D12</span>
+      <span style="background:#8E2018;color:#F7EDD2">lacre #8E2018</span>
+      <span style="background:#1D3336;color:#F4E9CC">tapete #1D3336</span>
+      <span style="background:#E3B84F">latón #E3B84F</span>
+      <span style="background:#25695C;color:#F4E9CC">loros #25695C</span>
+      <span style="background:#B4421C;color:#F4E9CC">cofres #B4421C</span>
+      <span style="background:#27466B;color:#F4E9CC">mapas #27466B</span>
+    </div>
+    <pre id="estilo"></pre>
+    <div class="acciones" style="margin-top:10px">
+      <button class="btn rojo" data-copy-style>Copiar estilo base</button>
+      <label class="nota"><input type="checkbox" id="incluirEstilo" checked> Incluir el estilo base al copiar cada prompt</label>
+    </div>
+  </div>
+
+  <div class="barra" role="toolbar" aria-label="Filtros">
+    <span class="eti">Mostrar</span>
+    <button class="chip" data-filter="todos" aria-pressed="true">Todo</button>
+    <button class="chip" data-filter="must" aria-pressed="false">Imprescindibles</button>
+    <button class="chip" data-filter="nice" aria-pressed="false">Deseables</button>
+    <label><input type="checkbox" id="ocultarHechos"> Ocultar los hechos</label>
+    <span class="progreso" id="progreso"></span>
+    <button class="btn" id="copiarTodo">Copiar todos los prompts (texto)</button>
+  </div>
+
+  <div id="catalogo"></div>
+</main>
+
+<script>
+const STYLE = "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: woodcut / linocut line work, fine crosshatching, slightly misregistered two-colour print, hard offset shadows, no gradients, no soft glow, no photorealism, no 3D render. Limited palette: parchment cream #E6D5AE, dark ink brown #2A1D12, wax-seal red #8E2018, deep sea green #1D3336, brass gold #E3B84F, with small touches of teal #25695C, rust orange #B4421C and navy #27466B. Pirate theme, slightly worn and hand-printed. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.";
+
+const BG_ALPHA = "Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.";
+
+const CATS = [
+  {id:"cartas", titulo:"1. Personajes y cartas especiales", desc:"Ilustración central de cada carta de personaje. Retrato vertical 3:4; la interfaz pone encima el marco, el nombre y los números. Dejan un margen de aire en los bordes para el marco.", assets:[
+    {n:"Skull King", f:"cartas/skullking.webp", d:"1200×1600 (3:4)", u:"Carta Skull King (1 carta)", p:"Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him drawn with engraved waves. Imposing, regal, a little absurd. Centered, vertical composition with margin for a card frame.", must:1},
+    {n:"Pirata · Rosie D’Laney", f:"cartas/pirata-rosie.webp", d:"1200×1600 (3:4)", u:"Carta Pirata (poder: elige quién abre)", p:"Portrait of a confident female pirate captain with a tricorn hat and a long coat, holding a brass spyglass and pointing forward, compass rose on her belt, wind in her hair. Warm, commanding. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Pirata · Bendt el Bandido", f:"cartas/pirata-bendt.webp", d:"1200×1600 (3:4)", u:"Carta Pirata (poder: roba 2 y descarta 2)", p:"Portrait of a sly male pirate bandit with an eye patch and a pencil moustache, fanning out a handful of playing cards behind his back with a crooked grin, a stolen purse at his hip. Cunning, theatrical. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Pirata · Rascal de Roatán", f:"cartas/pirata-rascal.webp", d:"1200×1600 (3:4)", u:"Carta Pirata (poder: apuesta lateral)", p:"Portrait of a cheerful rogue pirate gambler with a feathered hat, tossing a gold coin in one hand and holding a pair of dice in the other, a parrot on his shoulder. Mischievous, lucky. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Pirata · Juanita Jade", f:"cartas/pirata-juanita.webp", d:"1200×1600 (3:4)", u:"Carta Pirata (poder: ve cartas sin repartir)", p:"Portrait of a mysterious female pirate seer in a hooded coat with jade jewellery, holding a glowing crystal ball in one hand and a small lantern in the other, a big watchful eye symbol on her cloak. Enigmatic, calm. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Pirata · Harry el Gigante", f:"cartas/pirata-harry.webp", d:"1200×1600 (3:4)", u:"Carta Pirata (poder: sube o baja la apuesta)", p:"Portrait of a gigantic gentle pirate, taller than the ship's mast, with huge shoulders and a tiny hat, holding a ship's anchor like a walking stick, small sailors dwarfed beside him. Friendly, enormous. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Tigresa", f:"cartas/tigresa.webp", d:"1200×1600 (3:4)", u:"Carta Tigresa (se juega como Pirata o Huida)", p:"Portrait of a tiger-woman pirate: a fierce tigress with bold stripes wearing a bandana and a cutlass in one hand and a small white flag in the other, her pose split between attack and retreat. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Sirena (variante A)", f:"cartas/sirena-a.webp", d:"1200×1600 (3:4)", u:"Carta Sirena (2 cartas)", p:"Portrait of a mermaid rising from stormy waves, long flowing hair like sea foam, a scaled tail, a seashell comb in her hand, a drowned royal crown glinting in the water beside her. Beautiful and dangerous. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Sirena (variante B)", f:"cartas/sirena-b.webp", d:"1200×1600 (3:4)", u:"Segunda carta Sirena, con otra pose", p:"Portrait of a different mermaid lounging on a rock under the moon, singing, with coral in her hair and a school of small fish circling her tail, a pirate hat floating on the water. Dreamy, mischievous. Centered, vertical, margin for a card frame.", must:0},
+    {n:"Huida", f:"cartas/huida.webp", d:"1200×1600 (3:4)", u:"Carta Huida (5 cartas)", p:"A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered, vertical, margin for a card frame.", must:1},
+    {n:"Botín (variante A)", f:"cartas/botin-a.webp", d:"1200×1600 (3:4)", u:"Módulo Botín (2 cartas)", p:"An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered, vertical, margin for a card frame.", must:0},
+    {n:"Botín (variante B)", f:"cartas/botin-b.webp", d:"1200×1600 (3:4)", u:"Segunda carta de Botín", p:"A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered, vertical, margin for a card frame.", must:0},
+    {n:"Kraken", f:"cartas/kraken.webp", d:"1200×1600 (3:4)", u:"Módulo Kraken", p:"A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, waves like engraved lines. Terrifying, dramatic, dark blue and ink tones. Centered, vertical, margin for a card frame.", must:0},
+    {n:"Ballena Blanca", f:"cartas/ballena.webp", d:"1200×1600 (3:4)", u:"Módulo Ballena Blanca", p:"A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine engraved lines. Majestic, calm, pale cream against deep sea green. Centered, vertical, margin for a card frame.", must:0}
+  ]},
+  {id:"palos", titulo:"2. Palos (emblemas)", desc:"Emblema grande de cada palo para el centro de las cartas numeradas y para el marcador. Una sola figura, simple y legible incluso a 44 px.", assets:[
+    {n:"Emblema · Loros", f:"palos/loros.png", d:"1024×1024 (1:1), transparente", u:"Centro de las cartas de Loros", p:"A single stylised parrot perched on a branch, bold simple silhouette with a few engraved feather lines, symmetrical enough to read at small size, one-colour ink drawing in dark brown with a hint of teal. "+BG_ALPHA, must:1},
+    {n:"Emblema · Cofres", f:"palos/cofres.png", d:"1024×1024 (1:1), transparente", u:"Centro de las cartas de Cofres", p:"A single stylised closed treasure chest with metal bands and a keyhole, bold simple silhouette with engraved wood grain lines, one-colour ink drawing in dark brown with a hint of rust orange. "+BG_ALPHA, must:1},
+    {n:"Emblema · Mapas", f:"palos/mapas.png", d:"1024×1024 (1:1), transparente", u:"Centro de las cartas de Mapas", p:"A single stylised unrolled treasure map with a dotted route and a small X, folded corners, bold simple silhouette, one-colour ink drawing in dark brown with a hint of navy blue. "+BG_ALPHA, must:1},
+    {n:"Emblema · Jolly Roger", f:"palos/jolly.png", d:"1024×1024 (1:1), transparente", u:"Centro de las cartas de Jolly Roger (triunfo)", p:"A single stylised pirate skull with crossed cutlasses behind it, bold simple silhouette, engraved shading, one-colour drawing in brass gold #E3B84F meant to sit on a near-black background. "+BG_ALPHA, must:1}
+  ]},
+  {id:"reverso", titulo:"3. Reverso y marcos de carta", desc:"Lo que se ve cuando la carta está boca abajo y el borde decorativo de las cartas.", assets:[
+    {n:"Reverso de la baraja", f:"reverso/reverso.webp", d:"1200×1700 (12:17)", u:"Carta boca abajo", p:"Playing card back design: a symmetrical ornamental pattern with a central compass rose and a small crowned skull, surrounded by a double-line frame, rope border and repeating small anchors, deep navy #27466B and brass gold. Perfectly symmetrical, vertical 12:17 ratio, full bleed, no text.", must:1},
+    {n:"Marco ornamental de carta", f:"reverso/marco-carta.png", d:"1200×1700 (12:17), transparente", u:"Marco superpuesto a las ilustraciones", p:"An ornate rectangular playing-card frame only: thin double ink line, small corner flourishes with anchors and rope knots, empty centre. Vertical 12:17 ratio. Transparent centre, drawn in dark ink on a flat magenta #FF00FF background.", must:0}
+  ]},
+  {id:"mesa", titulo:"4. Mesa y fondos", desc:"Texturas que cubren pantallas enteras. Tienen que repetirse sin costuras (seamless / tileable).", assets:[
+    {n:"Tapete (fieltro de mesa)", f:"mesa/tapete.webp", d:"1024×1024, repetible", u:"Superficie de juego, detrás de la baza", p:"Seamless tileable texture of dark sea-green felt (#1D3336) with a subtle woven fibre grain, very low contrast, no objects, no pattern, no highlights, even lighting, flat top-down view.", must:1},
+    {n:"Papel pergamino", f:"mesa/pergamino.webp", d:"1024×1024, repetible", u:"Fondo de toda la web", p:"Seamless tileable texture of aged parchment paper (#E6D5AE) with faint fibres, tiny stains and very subtle tone variation, low contrast, no folds, no creases, no text, flat even lighting.", must:1},
+    {n:"Rosa de los vientos", f:"mesa/rosa.png", d:"1600×1600 (1:1), transparente", u:"Marca de agua en el centro del tapete (13 % de opacidad)", p:"A large detailed compass rose in fine engraved line art with 16 points, concentric rings and small fleur-de-lis at the north, drawn in cream #F4E9CC thin lines only. Transparent / flat magenta #FF00FF background, nothing else.", must:1},
+    {n:"Mapa de tesoro (fondo de sala)", f:"mesa/mapa-sala.webp", d:"1920×1080 (16:9)", u:"Fondo de la sala de espera y del final", p:"Wide antique treasure map of an imaginary archipelago: islands, a dotted route ending in an X, sea monsters in the margins, ornate compass, waves drawn with engraved lines, sepia ink on parchment, low contrast so UI can sit on top. Leave the centre calm and mostly empty.", must:0}
+  ]},
+  {id:"inicio", titulo:"5. Portada y marca", desc:"Imágenes de la pantalla de inicio y de compartir el enlace.", assets:[
+    {n:"Ilustración de portada", f:"inicio/portada.webp", d:"1600×1200 (4:3)", u:"Hero de la pantalla de inicio", p:"A pirate galleon sailing through rough seas at dusk, full billowing sails, a skull-and-crown flag on the mast, gulls and storm clouds, a crescent moon, drawn as a dramatic engraving with bold hatching. The sea at the bottom edge fades into plain parchment so it blends with the page. Wide composition with the ship on the right and calm space on the left.", must:1},
+    {n:"Emblema / logo", f:"inicio/logo.png", d:"1024×1024 (1:1), transparente", u:"Cabecera, favicon y pantalla de carga", p:"A heraldic emblem: a crowned skull above two crossed cutlasses inside a rope circle, bold and simple enough to read at 32 px, dark ink with wax red #8E2018 accents. "+BG_ALPHA, must:1},
+    {n:"Imagen para compartir (Open Graph)", f:"inicio/og.webp", d:"1200×630 (1.91:1)", u:"Vista previa al compartir el enlace de la sala", p:"A fan of five original pirate playing cards (a skull king, a mermaid, a pirate with a tricorn, a white-flag escape, a parrot suit card) spread over a dark sea-green felt table with a compass rose, a gold coin and a rolled map beside them, seen from above, plenty of empty space on the left for a title.", must:0},
+    {n:"Mascota · loro pirata", f:"inicio/loro.png", d:"1024×1024 (1:1), transparente", u:"Pantalla de carga, errores y mensajes vacíos", p:"A friendly cartoon-engraving parrot wearing a tiny tricorn hat, perched, head tilted, expressive eye, bright teal and rust feathers with ink outlines. "+BG_ALPHA, must:0}
+  ]},
+  {id:"avatares", titulo:"6. Avatares (doblones y bots)", desc:"Retratos redondos que sustituyen la inicial del jugador. Los 8 primeros son para humanos (se asignan por asiento); los 8 siguientes, uno por cada bot.", assets:[
+    ...[
+      ["Marinero","a young sailor with a striped shirt and a red bandana"],
+      ["Grumete","a freckled cabin boy with a floppy cap and a rope on his shoulder"],
+      ["Contramaestre","a stern bosun with a bushy beard and a whistle on a chain"],
+      ["Cartógrafa","a young woman navigator with a spyglass and a roll of charts"],
+      ["Cocinera","a jolly ship's cook with a ladle and a big smile"],
+      ["Artillero","a soot-faced gunner with a powder horn and a bandaged ear"],
+      ["Vigía","a lookout with a telescope and a seagull on the shoulder"],
+      ["Capitán veterano","an old captain with a white beard, a tricorn and a pipe"]
+    ].map(([n,t],i)=>({n:"Avatar humano · "+n, f:"avatares/humano-"+(i+1)+".webp", d:"512×512 (1:1), circular", u:"Asiento "+(i+1)+" de la mesa", p:"Round portrait medallion (doubloon style), head and shoulders of "+t+", inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.", must:i<4})),
+    ...[
+      ["Barbarroja","a fierce redbeard pirate with braided beard and a tricorn"],
+      ["Calico","a flamboyant pirate in a patchwork calico coat and a feathered hat"],
+      ["Morgan","a distinguished privateer with a curled wig and a lace collar"],
+      ["Anne Bonny","a daring female pirate with a bandana and a pistol"],
+      ["Kidd","a thoughtful captain with a navy coat and a heavy chain"],
+      ["Vane","a scruffy pirate with a missing tooth and an earring"],
+      ["Teach","a wild pirate with smoking fuses braided in a black beard"],
+      ["Roberts","an elegant pirate gentleman in a red coat and a plumed hat"]
+    ].map(([n,t],i)=>({n:"Avatar bot · "+n, f:"avatares/bot-"+(i+1)+".webp", d:"512×512 (1:1), circular", u:"Bot «"+n+"»", p:"Round portrait medallion (doubloon style), head and shoulders of "+t+", inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.", must:0}))
+  ]},
+  {id:"poderes", titulo:"7. Iconos de poderes de piratas", desc:"Cinco iconos grandes para el panel «Poder de…». Sencillos, de un solo trazo, que se entiendan sin texto.", assets:[
+    {n:"Poder · Rosie (elegir quién abre)", f:"poderes/rosie.png", d:"512×512, transparente", u:"Panel de poder de Rosie", p:"Icon: a compass needle pointing at one of several small player figures arranged in a circle, bold ink line icon with a wax red accent. "+BG_ALPHA, must:0},
+    {n:"Poder · Bendt (robar y descartar)", f:"poderes/bendt.png", d:"512×512, transparente", u:"Panel de poder de Bendt", p:"Icon: two playing cards swapping places with two curved arrows, one card face-down, bold ink line icon with a wax red accent. "+BG_ALPHA, must:0},
+    {n:"Poder · Rascal (apuesta lateral)", f:"poderes/rascal.png", d:"512×512, transparente", u:"Panel de poder de Rascal", p:"Icon: a pair of dice next to a stack of gold coins, bold ink line icon with brass gold and wax red accents. "+BG_ALPHA, must:0},
+    {n:"Poder · Juanita (mirar el mazo)", f:"poderes/juanita.png", d:"512×512, transparente", u:"Panel de poder de Juanita", p:"Icon: a large open eye above a fanned set of three face-down cards, bold ink line icon with a jade green accent. "+BG_ALPHA, must:0},
+    {n:"Poder · Harry (subir o bajar apuesta)", f:"poderes/harry.png", d:"512×512, transparente", u:"Panel de poder de Harry", p:"Icon: a balance scale with a small weight on one side and a big anchor on the other, plus a plus and a minus sign, bold ink line icon with a wax red accent. "+BG_ALPHA, must:0}
+  ]},
+  {id:"estados", titulo:"8. Estados y pantallas especiales", desc:"Ilustraciones pequeñas para los mensajes: errores, pausa, victoria. Cuadradas, con transparente.", assets:[
+    {n:"Sala no encontrada", f:"estados/no-encontrada.png", d:"800×800, transparente", u:"Error: código inexistente", p:"A lonely message in a bottle floating on empty calm water under a crescent moon, small, melancholic and a little funny. "+BG_ALPHA, must:0},
+    {n:"Partida ya empezada / sala llena", f:"estados/puerta-cerrada.png", d:"800×800, transparente", u:"Error: no se puede entrar", p:"A heavy wooden ship's cabin door, shut, with an iron padlock and a sign hook (no text on the sign), a lantern beside it. "+BG_ALPHA, must:0},
+    {n:"Pausa por desconexión", f:"estados/reloj-arena.png", d:"800×800, transparente", u:"Aviso de partida en pausa", p:"A large hourglass on a ship's table with sand running, a tiny skull on top, a broken rope end beside it. "+BG_ALPHA, must:0},
+    {n:"Te expulsaron / saliste", f:"estados/bote.png", d:"800×800, transparente", u:"Pantalla tras salir o ser expulsado", p:"A small empty rowboat drifting away from a pirate ship, one oar left behind, calm. "+BG_ALPHA, must:0},
+    {n:"Trofeo del ganador", f:"estados/trofeo.png", d:"800×800, transparente", u:"Pantalla final, junto al nombre del ganador", p:"A golden goblet overflowing with coins and jewels topped with a tiny crown, small laurel branches at its base, flat brass gold with ink outlines. "+BG_ALPHA, must:1},
+    {n:"Corona de campeón", f:"estados/corona.png", d:"512×512, transparente", u:"Marca sobre el 1.er puesto del marcador", p:"A small pirate crown made of crossed bones and gold with three skull ornaments, flat brass gold with ink outlines. "+BG_ALPHA, must:0},
+    {n:"Cofre del botín (puntos)", f:"estados/cofre-puntos.png", d:"512×512, transparente", u:"Icono de puntos en la hoja de ronda", p:"A small open treasure chest with a few gold coins spilling out, simple bold ink drawing with brass gold fill. "+BG_ALPHA, must:0}
+  ]},
+  {id:"decoracion", titulo:"9. Decoración de interfaz", desc:"Adornos para paneles, separadores y carteles. Se repiten y se estiran, por eso son simples.", assets:[
+    {n:"X del tesoro", f:"decoracion/x-tesoro.png", d:"512×512, transparente", u:"Final del separador punteado", p:"A bold hand-painted X mark in wax red #8E2018 with slightly rough brush edges, as if marking buried treasure. "+BG_ALPHA, must:0},
+    {n:"Adorno de esquina", f:"decoracion/esquina.png", d:"512×512, transparente", u:"Esquinas de los paneles grandes", p:"An ornamental corner flourish for a frame: a rope knot and a small anchor curling into the corner, dark ink line art, designed to be mirrored for the four corners. "+BG_ALPHA, must:0},
+    {n:"Cinta para el cartel de estado", f:"decoracion/cinta.png", d:"1600×400 (4:1), transparente", u:"Fondo del cartel «Tu turno…»", p:"A horizontal ribbon banner with swallow-tail ends and slight folds, flat wax red #8E2018 with a thin cream border, empty (no text), drawn like an engraved scroll. "+BG_ALPHA, must:0},
+    {n:"Sello de lacre", f:"decoracion/sello.png", d:"512×512, transparente", u:"Marca de «acertaste la apuesta»", p:"A round red wax seal stamped with a tiny skull, irregular melted edge, flat wax red #8E2018 with a darker shade for the imprint. "+BG_ALPHA, must:0},
+    {n:"Salpicadura de tinta", f:"decoracion/mancha.png", d:"1024×1024, transparente", u:"Detalle sobre bazas destruidas por el Kraken", p:"An ink blot splash with a few droplets, dark ink brown, organic and irregular. "+BG_ALPHA, must:0}
+  ]}
+];
+
+const LS = 'sk-assets-hechos';
+const hechos = new Set(JSON.parse(localStorage.getItem(LS) || '[]'));
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+$('#estilo').textContent = STYLE;
+
+const fullPrompt = (a) => ($('#incluirEstilo').checked ? STYLE + "\n\n" : "") + "Subject: " + a.p;
+const esc = (t) => t.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function render(){
+  const filtro = $('.chip[aria-pressed=true]').dataset.filter;
+  const ocultar = $('#ocultarHechos').checked;
+  let total = 0, listos = 0;
+  const html = CATS.map(c => {
+    const items = c.assets.filter(a => {
+      total++; const h = hechos.has(a.f); if (h) listos++;
+      if (filtro === 'must' && !a.must) return false;
+      if (filtro === 'nice' && a.must) return false;
+      if (ocultar && h) return false;
+      return true;
+    });
+    if (!items.length) return '';
+    return `<section class="cat"><h2>${esc(c.titulo)}</h2><p>${esc(c.desc)}</p><div class="rejilla">` + items.map(a => `
+      <article class="asset${hechos.has(a.f) ? ' hecho' : ''}">
+        <header><h3>${esc(a.n)}</h3><span class="tag ${a.must ? 'must' : 'nice'}">${a.must ? 'Imprescindible' : 'Deseable'}</span></header>
+        <div class="meta"><span class="tag">${esc(a.d)}</span><span class="tag">${esc(a.f)}</span></div>
+        <p class="uso">${esc(a.u)}</p>
+        <pre>${esc(a.p)}</pre>
+        <div class="acciones">
+          <button class="btn rojo" data-copy="${esc(a.f)}">Copiar prompt</button>
+          <label class="hechoLbl"><input type="checkbox" data-done="${esc(a.f)}" ${hechos.has(a.f) ? 'checked' : ''}> Ya la tengo</label>
+        </div>
+      </article>`).join('') + `</div></section>`;
+  }).join('');
+  $('#catalogo').innerHTML = html || '<p class="nota">No hay nada con ese filtro.</p>';
+  $('#progreso').textContent = `${listos} de ${total} listos`;
+}
+
+document.addEventListener('click', async (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.filter) { $$('.chip').forEach(c => c.setAttribute('aria-pressed', c === t)); render(); }
+  if (t.dataset.copy) {
+    const a = CATS.flatMap(c => c.assets).find(x => x.f === t.dataset.copy);
+    await navigator.clipboard.writeText(fullPrompt(a)); const old = t.textContent; t.textContent = 'Copiado'; setTimeout(() => t.textContent = old, 1500);
+  }
+  if (t.hasAttribute('data-copy-style')) { await navigator.clipboard.writeText(STYLE); t.textContent = 'Copiado'; setTimeout(() => t.textContent = 'Copiar estilo base', 1500); }
+  if (t.id === 'copiarTodo') {
+    const txt = CATS.flatMap(c => c.assets).map(a => `# ${a.n}\nArchivo: ${a.f}\nTamaño: ${a.d}\nUso: ${a.u}\n\n${fullPrompt(a)}\n`).join('\n---\n\n');
+    await navigator.clipboard.writeText(txt); t.textContent = 'Copiado'; setTimeout(() => t.textContent = 'Copiar todos los prompts (texto)', 1800);
+  }
+});
+document.addEventListener('change', (e) => {
+  const d = e.target.dataset.done;
+  if (d) { e.target.checked ? hechos.add(d) : hechos.delete(d); localStorage.setItem(LS, JSON.stringify([...hechos])); render(); }
+  if (e.target.id === 'ocultarHechos') render();
+});
+render();
+</script>
+</body>
+</html>

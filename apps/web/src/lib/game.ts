@@ -1,0 +1,49 @@
+import { leadSuit, type PlayerView, suitLabel } from '@skullking/engine';
+import type { RoomView } from '@skullking/protocol';
+
+export function seatName(view: RoomView, id: string | null): string {
+  return view.seats.find((s) => s.id === id)?.name ?? '?';
+}
+
+export function seatIndex(game: PlayerView, id: string): number {
+  return Math.max(
+    0,
+    game.players.findIndex((p) => p.id === id),
+  );
+}
+
+/** Text of the status banner over the felt. */
+export function statusText(view: RoomView, game: PlayerView): { text: string; hot: boolean } {
+  const mine = game.turnId === game.me;
+  if (game.phase === 'bids_revealed') return { text: 'Apuestas reveladas', hot: false };
+  if (game.phase === 'power' && game.pendingPower) {
+    const { playerId } = game.pendingPower;
+    return playerId === game.me
+      ? { text: '¡Ganaste con un Pirata! Usa su poder', hot: true }
+      : { text: `${seatName(view, playerId)} gana la baza con un Pirata`, hot: false };
+  }
+  if (game.phase === 'trick_done' && game.lastTrick) {
+    if (game.lastTrick.destroyed) return { text: '¡La baza se destruye!', hot: true };
+    const winner = game.lastTrick.winnerId;
+    return winner === game.me
+      ? { text: '¡Te llevas la baza!', hot: true }
+      : { text: `${seatName(view, winner)} se lleva la baza`, hot: false };
+  }
+  if (game.phase === 'playing') {
+    if (!mine) return { text: `${seatName(view, game.turnId)} está jugando…`, hot: false };
+    if (game.trick.length === 0) return { text: 'Tu turno · abres la baza', hot: true };
+    const lead = leadSuit(game.trick);
+    return lead
+      ? { text: `Tu turno · sigue ${suitLabel(lead)} si puedes`, hot: true }
+      : { text: 'Tu turno · juega cualquier carta', hot: true };
+  }
+  return { text: '', hot: false };
+}
+
+/** Why a card in hand cannot be played now, or null when it can. */
+export function illegalReason(game: PlayerView): string {
+  const lead = leadSuit(game.trick);
+  return lead
+    ? `Tienes ${suitLabel(lead)}: debes seguir el palo o jugar una carta especial.`
+    : 'Ahora no puedes jugar esa carta.';
+}

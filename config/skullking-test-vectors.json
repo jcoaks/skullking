@@ -1,0 +1,436 @@
+{
+  "about": "Vectores de prueba para el motor. Verificados contra un resolvedor desechable (docs/plan.md, M0). Notación de cartas: '<palo>-<número>' (parrot, chest, map, jolly), 'pirate-<rosie|bendt|rascal|juanita|harry>', 'tigress:pirate', 'tigress:escape', 'skullking', 'mermaid', 'escape', 'loot', 'kraken', 'whale'. 'plays' va en orden de juego; el índice 0 es quien abrió. 'bonus' son los puntos de bono que gana el ganador (si acierta su apuesta).",
+  "cardsInRound": [
+    { "players": 3, "round": 10, "deck": 70, "expect": 10 },
+    { "players": 6, "round": 10, "deck": 70, "expect": 10 },
+    { "players": 7, "round": 10, "deck": 70, "expect": 10 },
+    { "players": 8, "round": 7, "deck": 70, "expect": 7 },
+    { "players": 8, "round": 8, "deck": 70, "expect": 8 },
+    { "players": 8, "round": 9, "deck": 70, "expect": 8 },
+    { "players": 8, "round": 10, "deck": 70, "expect": 8 },
+    { "players": 8, "round": 10, "deck": 74, "expect": 9 }
+  ],
+  "tricks": [
+    {
+      "id": "T01",
+      "name": "Solo del palo de salida: gana la más alta",
+      "plays": ["parrot-7", "parrot-12", "parrot-3"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 0
+    },
+    {
+      "id": "T02",
+      "name": "Otro palo no triunfo nunca gana, aunque sea 14 (que da +10 a quien gana la baza)",
+      "plays": ["parrot-7", "chest-14", "map-13"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 10
+    },
+    {
+      "id": "T03",
+      "name": "Un Jolly Roger bajo gana a los palos; 14 capturado +10",
+      "plays": ["parrot-7", "jolly-2", "parrot-14"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 10
+    },
+    {
+      "id": "T04",
+      "name": "Entre Jolly Roger gana el más alto",
+      "plays": ["jolly-5", "jolly-9", "parrot-14"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 10
+    },
+    {
+      "id": "T05",
+      "name": "Pirata gana al Jolly Roger 14 (+20)",
+      "plays": ["pirate-rosie", "jolly-14", "parrot-3"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 20
+    },
+    {
+      "id": "T06",
+      "name": "Primer pirata gana; captura sirena (+20)",
+      "plays": ["pirate-bendt", "mermaid", "pirate-harry"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 20
+    },
+    {
+      "id": "T07",
+      "name": "Sirena + Skull King + Pirata: gana la Sirena, solo +40",
+      "plays": ["mermaid", "skullking", "pirate-rascal"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 40
+    },
+    {
+      "id": "T08",
+      "name": "Skull King captura Pirata y Tigresa-pirata (+60)",
+      "plays": ["skullking", "pirate-rosie", "tigress:pirate"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 60
+    },
+    {
+      "id": "T09",
+      "name": "Skull King gana a un pirata que abrió (+30)",
+      "plays": ["pirate-juanita", "skullking", "parrot-5"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 30
+    },
+    {
+      "id": "T10",
+      "name": "Todo Huidas: gana la primera",
+      "plays": ["escape", "escape", "escape"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 0
+    },
+    {
+      "id": "T11",
+      "name": "Huida abre: el primer palo fija el palo de salida",
+      "plays": ["escape", "parrot-3", "parrot-9"],
+      "winner": 2,
+      "nextLeader": 2,
+      "bonus": 0
+    },
+    {
+      "id": "T12",
+      "name": "Tigresa-huida abre, Cofres lidera; Mapa 14 capturado +10",
+      "plays": ["tigress:escape", "chest-2", "map-14"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 10
+    },
+    {
+      "id": "T13",
+      "name": "Entre sirenas gana la primera; Loros 14 +10",
+      "plays": ["mermaid", "mermaid", "parrot-14"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 10
+    },
+    {
+      "id": "T14",
+      "name": "Sirena, Pirata y Skull King: gana la Sirena (+40)",
+      "plays": ["mermaid", "pirate-rosie", "skullking"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 40
+    },
+    {
+      "id": "T15",
+      "name": "Tigresa-pirata abre vs Pirata: gana la Tigresa; Jolly 14 +20",
+      "plays": ["tigress:pirate", "pirate-rosie", "jolly-14"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 20
+    },
+    {
+      "id": "T16",
+      "name": "Pirata gana a Sirena y Jolly 14 (+20 +20)",
+      "plays": ["mermaid", "jolly-14", "tigress:pirate"],
+      "winner": 2,
+      "nextLeader": 2,
+      "bonus": 40
+    },
+    {
+      "id": "T17",
+      "name": "Ejemplo oficial: Sirena captura Skull King con Cofres 14 en la baza (+40 +10)",
+      "plays": ["chest-14", "pirate-bendt", "skullking", "mermaid"],
+      "winner": 3,
+      "nextLeader": 3,
+      "bonus": 50
+    },
+    {
+      "id": "T18",
+      "name": "Sirena tras Huida gana a un Jolly Roger",
+      "plays": ["escape", "mermaid", "jolly-3"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 0
+    },
+    {
+      "id": "T19",
+      "name": "Skull King sin piratas, con Loros 14 (+10)",
+      "plays": ["parrot-14", "skullking", "escape"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 10
+    },
+    {
+      "id": "T20",
+      "name": "Pirata abre: no hay palo de salida, otras cartas de palo no ganan",
+      "plays": ["pirate-rosie", "parrot-5", "chest-3"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 0
+    },
+    {
+      "id": "T21",
+      "name": "Botín abre y otro jugador gana: alianza",
+      "plays": ["loot", "parrot-4", "escape"],
+      "winner": 1,
+      "nextLeader": 1,
+      "bonus": 0,
+      "alliances": [{ "loot": 0, "winner": 1 }],
+      "module": "loot"
+    },
+    {
+      "id": "T22",
+      "name": "Botín gana (solo Huidas): sin alianza",
+      "plays": ["loot", "escape", "escape"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 0,
+      "alliances": [],
+      "module": "loot"
+    },
+    {
+      "id": "T23",
+      "name": "Dos Botines, un ganador: dos alianzas",
+      "plays": ["loot", "loot", "parrot-2"],
+      "winner": 2,
+      "nextLeader": 2,
+      "bonus": 0,
+      "alliances": [{ "loot": 0, "winner": 2 }, { "loot": 1, "winner": 2 }],
+      "module": "loot"
+    },
+    {
+      "id": "T24",
+      "name": "Kraken: la baza se destruye; abre quien habría ganado (el pirata)",
+      "plays": ["kraken", "parrot-5", "jolly-3", "pirate-rosie"],
+      "winner": null,
+      "destroyed": true,
+      "nextLeader": 3,
+      "bonus": 0,
+      "module": "kraken_whale"
+    },
+    {
+      "id": "T25",
+      "name": "Ballena: gana el número más alto de cualquier palo, especiales anuladas",
+      "plays": ["pirate-rosie", "jolly-3", "chest-9", "whale"],
+      "winner": 2,
+      "nextLeader": 2,
+      "bonus": 0,
+      "module": "kraken_whale"
+    },
+    {
+      "id": "T26",
+      "name": "Ballena con empate de número: gana el primero jugado",
+      "plays": ["chest-9", "whale", "parrot-9"],
+      "winner": 0,
+      "nextLeader": 0,
+      "bonus": 0,
+      "module": "kraken_whale"
+    },
+    {
+      "id": "T27",
+      "name": "Ballena con solo especiales: se descarta y abre quien la jugó",
+      "plays": ["whale", "pirate-rosie", "escape"],
+      "winner": null,
+      "destroyed": true,
+      "nextLeader": 0,
+      "bonus": 0,
+      "module": "kraken_whale"
+    },
+    {
+      "id": "T28",
+      "name": "Kraken y Ballena: cuenta la última (Ballena)",
+      "plays": ["parrot-5", "kraken", "parrot-9", "whale"],
+      "winner": 2,
+      "nextLeader": 2,
+      "bonus": 0,
+      "module": "kraken_whale"
+    },
+    {
+      "id": "T29",
+      "name": "Ballena y Kraken: cuenta la última (Kraken); abre quien habría ganado",
+      "plays": ["parrot-5", "whale", "parrot-9", "kraken"],
+      "winner": null,
+      "destroyed": true,
+      "nextLeader": 2,
+      "bonus": 0,
+      "module": "kraken_whale"
+    }
+  ],
+  "legalPlays": [
+    {
+      "id": "L01",
+      "name": "Tienes el palo de salida: solo ese palo",
+      "hand": ["parrot-3", "chest-5", "jolly-2"],
+      "played": ["parrot-9"],
+      "legal": ["parrot-3"]
+    },
+    {
+      "id": "L02",
+      "name": "Con el palo de salida, las especiales también valen",
+      "hand": ["parrot-3", "pirate-rosie", "jolly-2"],
+      "played": ["parrot-9"],
+      "legal": ["parrot-3", "pirate-rosie"]
+    },
+    {
+      "id": "L03",
+      "name": "Sin el palo de salida: todo vale, incluido Jolly Roger",
+      "hand": ["chest-5", "jolly-2"],
+      "played": ["parrot-9"],
+      "legal": ["chest-5", "jolly-2"]
+    },
+    {
+      "id": "L04",
+      "name": "Huida abre: aún sin palo de salida, todo vale",
+      "hand": ["parrot-3", "escape"],
+      "played": ["escape"],
+      "legal": ["parrot-3", "escape"]
+    },
+    {
+      "id": "L05",
+      "name": "Huida y luego Jolly Roger: se debe seguir Jolly Roger; sin él, todo vale",
+      "hand": ["parrot-3", "chest-5"],
+      "played": ["escape", "jolly-4"],
+      "legal": ["parrot-3", "chest-5"]
+    },
+    {
+      "id": "L06",
+      "name": "Abre un personaje: no hay palo de salida",
+      "hand": ["parrot-3", "chest-5", "jolly-2"],
+      "played": ["pirate-rosie"],
+      "legal": ["parrot-3", "chest-5", "jolly-2"]
+    },
+    {
+      "id": "L07",
+      "name": "Huida, luego personaje: no hay palo de salida (D-02)",
+      "hand": ["parrot-3", "chest-5"],
+      "played": ["escape", "pirate-rosie", "parrot-8"],
+      "legal": ["parrot-3", "chest-5"]
+    },
+    {
+      "id": "L08",
+      "name": "Jolly Roger abre: seguir Jolly Roger",
+      "hand": ["jolly-2", "parrot-3"],
+      "played": ["jolly-9"],
+      "legal": ["jolly-2"]
+    },
+    {
+      "id": "L09",
+      "name": "La Tigresa siempre es legal",
+      "hand": ["tigress", "parrot-3"],
+      "played": ["chest-1"],
+      "legal": ["tigress", "parrot-3"]
+    },
+    {
+      "id": "L10",
+      "name": "Huida, luego Cofres: el palo es Cofres",
+      "hand": ["chest-5", "parrot-3", "mermaid"],
+      "played": ["escape", "chest-1"],
+      "legal": ["chest-5", "mermaid"]
+    }
+  ],
+  "roundScores": [
+    {
+      "id": "S01",
+      "name": "Acierto de 3",
+      "round": 5,
+      "bid": 3,
+      "won": 3,
+      "rawBonus": 0,
+      "expect": 60
+    },
+    {
+      "id": "S02",
+      "name": "Fallo por 2 (por arriba)",
+      "round": 6,
+      "bid": 2,
+      "won": 4,
+      "rawBonus": 0,
+      "expect": -20
+    },
+    {
+      "id": "S03",
+      "name": "Fallo por 2 (por abajo)",
+      "round": 6,
+      "bid": 4,
+      "won": 2,
+      "rawBonus": 0,
+      "expect": -20
+    },
+    {
+      "id": "S04",
+      "name": "Cero acertado en ronda 7",
+      "round": 7,
+      "bid": 0,
+      "won": 0,
+      "rawBonus": 0,
+      "expect": 70
+    },
+    {
+      "id": "S05",
+      "name": "Cero fallado en ronda 9 con 2 bazas (no importa cuántas)",
+      "round": 9,
+      "bid": 0,
+      "won": 2,
+      "rawBonus": 0,
+      "expect": -90
+    },
+    {
+      "id": "S06",
+      "name": "Acierto con bonos: 80 + 40",
+      "round": 8,
+      "bid": 4,
+      "won": 4,
+      "rawBonus": 40,
+      "expect": 120
+    },
+    {
+      "id": "S07",
+      "name": "Fallo pierde los bonos",
+      "round": 8,
+      "bid": 2,
+      "won": 1,
+      "rawBonus": 40,
+      "expect": -10
+    },
+    {
+      "id": "S08",
+      "name": "Cero acertado en la ronda 10 con 8 jugadores: se paga por número de ronda",
+      "round": 10,
+      "bid": 0,
+      "won": 0,
+      "rawBonus": 0,
+      "expect": 100
+    },
+    {
+      "id": "S09",
+      "name": "Alianza de Botín: ambos aciertan (+20 al jugador)",
+      "round": 3,
+      "bid": 1,
+      "won": 1,
+      "rawBonus": 20,
+      "expect": 40
+    },
+    {
+      "id": "S10",
+      "name": "Ronda 1: apuesta 1 y gana 1",
+      "round": 1,
+      "bid": 1,
+      "won": 1,
+      "rawBonus": 0,
+      "expect": 20
+    },
+    {
+      "id": "S11",
+      "name": "Con Kraken: 3 apostadas, ganó 2 (una baza destruida)",
+      "round": 4,
+      "bid": 3,
+      "won": 2,
+      "rawBonus": 0,
+      "expect": -10,
+      "module": "kraken_whale"
+    }
+  ]
+}

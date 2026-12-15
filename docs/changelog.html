@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skull King Online · Changelog</title>
+<link rel="stylesheet" href="prototype/fuentes/fuentes.css">
+<style>
+  :root{--pergamino:#E6D5AE;--papel:#EFE2C2;--claro:#F7EDD2;--tinta:#2A1D12;--apagado:#5C4A33;--lacre:#8E2018;--verde:#1F6B4F;--laton:#E3B84F;
+    --titulo:'Grenze Gotisch','Alegreya',Georgia,serif;--texto:'Alegreya',Georgia,serif;--eti:'Alegreya SC','Alegreya',Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pergamino);background-image:radial-gradient(900px 500px at 12% 6%,rgba(255,248,225,.6),transparent 70%),radial-gradient(800px 520px at 94% 98%,rgba(140,90,30,.22),transparent 70%);background-attachment:fixed;color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.45}
+  h1,h2,h3{font-family:var(--titulo);margin:0}
+  p{margin:0}
+  header.top{padding:14px 32px;border-bottom:4px double var(--tinta);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--pergamino)}
+  header.top b{font-family:var(--titulo);font-weight:900;font-size:30px}
+  main{max-width:1180px;margin:0 auto;padding:28px 32px 80px}
+  .intro h1{font-size:64px;font-weight:900;line-height:.95;text-shadow:4px 4px 0 var(--lacre)}
+  .intro p{margin-top:14px;max-width:820px;font-size:20px;color:#3D2D1C}
+  .entrada{background:var(--papel);border:2px solid var(--tinta);border-radius:3px;outline:1px solid var(--tinta);outline-offset:-7px;padding:24px 28px;margin-top:26px}
+  .entrada>header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .entrada h2{font-size:38px;font-weight:900}
+  .entrada h3{font-size:26px;margin-top:20px}
+  .entrada ul{margin:8px 0 0;padding-left:22px}
+  .entrada li{margin:6px 0}
+  .eti{font-family:var(--eti);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--apagado)}
+  .tag{display:inline-block;padding:1px 8px;border:2px solid var(--tinta);border-radius:3px;background:var(--claro);font-family:var(--eti);font-size:13px;font-weight:700}
+  .tag.ok{background:var(--verde);color:var(--claro)}
+  .tag.mal{background:var(--lacre);color:var(--claro)}
+  .tag.fix{background:var(--lacre);color:var(--claro)}
+  .tag.ui{background:var(--laton)}
+  .nota{font-style:italic;color:var(--apagado);font-size:15px;margin-top:6px}
+  code{font:14px ui-monospace,Menlo,monospace;background:var(--claro);border:1px solid rgba(42,29,18,.3);border-radius:3px;padding:0 4px}
+  pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--claro);border:2px solid var(--tinta);border-radius:3px;padding:10px}
+  .tabla{overflow-x:auto;margin-top:12px}
+  table{width:100%;border-collapse:collapse;background:var(--claro);border:2px solid var(--tinta)}
+  th,td{padding:10px;border-bottom:1px dashed rgba(42,29,18,.35);text-align:left;vertical-align:top}
+  th{font-family:var(--eti);font-size:14px;color:var(--apagado);border-bottom:2px solid var(--tinta)}
+  td.mini{width:110px}
+  td.mini img{width:96px;max-height:128px;object-fit:contain;border:2px solid var(--tinta);border-radius:4px;background:repeating-conic-gradient(#e9dcbc 0 25%,#d9c79f 0 50%) 0 0/16px 16px}
+  .uso{color:var(--apagado);font-size:15px}
+  summary{cursor:pointer;font-family:var(--eti);font-weight:700}
+  @media (max-width:640px){.intro h1{font-size:44px}main{padding:20px 14px 60px}.entrada{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top"><b>Skull King Online</b><span class="eti">Changelog</span></header>
+<main>
+  <div class="intro">
+    <h1>Changelog</h1>
+    <p>Registro de cambios del proyecto, lo más reciente primero. Las imágenes generadas con IA se listan petición por petición (con su prompt), para saber de dónde sale cada pieza y qué se gastó.</p>
+  </div>
+
+  <section class="entrada">
+    <header><h2>14 de diciembre de 2026</h2><span class="eti">Revisión técnica, interfaz y primer arte</span></header>
+
+    <h3><span class="tag fix">Seguridad</span> Nombres sin caracteres invisibles</h3>
+    <ul>
+      <li><code>cleanName</code> (cliente y servidor) quita caracteres de formato y bidi (espacios de ancho cero, marcas RTL/LTR, BOM, guion suave), rellenos que se ven en blanco y diacríticos apilados. «Ana» y «Ana» + U+200B ya cuentan como el mismo nombre, y un nombre hecho solo de invisibles se rechaza.</li>
+    </ul>
+
+    <h3><span class="tag">Orden</span> Repositorio</h3>
+    <ul>
+      <li>Borrada la carpeta <code>botin-handoff/</code> (plantilla de estilo ya incorporada en <code>styles.css</code> y <code>docs/prototype/</code>).</li>
+      <li>El flujo de ilustraciones vive en <code>scripts/art/</code> (<code>gen.py</code>, <code>post.py</code>, <code>changelog.mjs</code>, <code>jobs.json</code>), con rutas relativas y la clave leída de <code>GEMINI_API_KEY</code> o de <code>../.env.local</code>.</li>
+      <li>Los originales de Gemini (21 MB) quedan fuera de git en <code>assets-src/art/raw/</code>; el manifiesto con cada prompt sí se versiona.</li>
+      <li>README actualizado y código subido a <a href="https://github.com/jcoaks/skullking">github.com/jcoaks/skullking</a>.</li>
+    </ul>
+
+    <h3><span class="tag ui">Arte</span> Segunda tanda de ilustraciones</h3>
+    <ul>
+      <li><b>Rosie D’Laney</b> rehecha como cocinera pirata: temperamento ardiente como sus pasteles, ojos fríos como el mar.</li>
+      <li><b>Juanita Jade</b> rehecha con pinta de pirata (tricornio, casaca, sable y pistola) sin perder la bola de cristal.</li>
+      <li><b>Segunda Sirena</b>: cada una de las dos cartas de Sirena tiene su ilustración.</li>
+      <li><b>Avatares 5 a 8</b>: los 8 jugadores humanos tienen retrato propio.</li>
+      <li>Repetidas a petición: <b>Juanita</b> (el sable aparecía flotando; ahora va envainado al cinto y sostiene la bola con las dos manos) y la <b>segunda Sirena</b> (sin los peces voladores).</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Inicio sin scroll</h3>
+    <ul>
+      <li>El inicio cabe en una pantalla: título y un único panel (nombre, «Crear sala nueva» y unirse con código en una fila) a la izquierda, el barco a la derecha. Comprobado sin desplazamiento en 1100×630, 1280×720, 1440×900, 390×844 y 390×700.</li>
+      <li>En ventanas bajas el título se escala con la altura; en móviles bajos se oculta el barco, que es decorativo.</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Apuestas visibles</h3>
+    <ul>
+      <li>Las apuestas siguen siendo secretas hasta que todos apuestan (regla del juego). Al revelarse, la mesa muestra durante <b>4 s</b> (antes 2 s) un panel con la apuesta de cada jugador y el total frente a las bazas de la ronda («Se apostaron 7 de 6: alguien fallará»).</li>
+      <li>Durante la ronda, el chip <b>«Apostado · X de Y»</b> recuerda el total y cada rival muestra «ganadas / apuesta» con su etiqueta, en vez de un «0 / 2 bazas» ambiguo.</li>
+      <li>En móvil los rivales pasan a una columna de filas compactas para que se lea el nombre completo.</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Ver quién ganó la baza</h3>
+    <ul>
+      <li>La baza cerrada se queda <b>2,5 s</b> en la mesa (antes 1,5 s).</li>
+      <li>La carta ganadora se eleva con marco dorado y el sello «Gana»; las demás se atenúan. Una baza destruida se atenúa entera.</li>
+      <li>Durante la baza siguiente, <b>«Ver la baza anterior»</b> despliega las cartas de la baza que acaba de cerrarse, quién jugó cada una y con qué carta se ganó.</li>
+    </ul>
+
+    <h3><span class="tag ok">Despliegue</span> Publicado en Cloudflare</h3>
+    <ul>
+      <li>En línea en <a href="https://skullking.jcoaks.workers.dev">skullking.jcoaks.workers.dev</a>. Antes de desplegar pasaron lint, tipos, 169 pruebas unitarias y 5 de punta a punta; después, la prueba <code>smoke</code> contra producción.</li>
+      <li><b>Pendiente antes de anunciarlo:</b> límite de creación de salas y de conexiones sin unirse, errores 500 con <code>Origin: null</code> o un <code>%</code> malformado, y nombres con caracteres invisibles (puntos 4 a 6 de la revisión).</li>
+    </ul>
+
+    <h3><span class="tag fix">Servidor</span> Fallas de funcionamiento</h3>
+    <ul>
+      <li><b>Bucle de alarmas tras 6 h.</b> Una sala caducada con una pestaña abierta reprogramaba su alarma cada 50 ms (unas 20 escrituras por segundo). Ahora la sala se cierra (código <code>roomClosed</code>) y se borra. <code>apps/server/src/room.ts</code>. <span class="nota">Sin prueba automática: el Durable Object no tiene tests unitarios.</span></li>
+      <li><b>La hoja de puntos ya no bloquea la partida.</b> Un jugador conectado que no confirmaba dejaba a todos esperando. Ahora hay 60 s fijos (haya temporizadores o no) y la cuenta atrás se ve en la hoja. Prueba: <i>moves on from the score sheet after a minute</i>.</li>
+      <li><b>Reconectar ya no da tiempo extra.</b> Al volver de una desconexión se devolvía el temporizador completo; ahora se conserva el tiempo que quedaba. Prueba: <i>gives back only the time that was left</i>.</li>
+    </ul>
+
+    <h3><span class="tag fix">Reglas</span> Detalles menores</h3>
+    <ul>
+      <li>Con apuesta 0, la hoja mostraba «alianza +20» aunque no se pagaba (decisión I-05). Ahora la fila muestra 0; el compañero de alianza sigue cobrando.</li>
+      <li>Si se acaba el tiempo en el descarte de Bendt, la bitácora dice «descarte automático» en vez de «renuncia al poder».</li>
+      <li>Eliminada <code>isModuleId</code> (sin uso y sin <code>pirate_powers</code>).</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Usabilidad</h3>
+    <ul>
+      <li><b>Móvil, apuesta:</b> tu mano aparece encima del panel de apuesta: apuestas viendo tus cartas sin desplazarte.</li>
+      <li><b>Móvil, mano:</b> las cartas van en filas, completas, sin superponerse ni scroll horizontal.</li>
+      <li><b>Móvil, cabecera:</b> una sola fila (logo, «Ronda 1/10», Reglas, Salir) en vez de tres.</li>
+      <li><b>Móvil, rivales:</b> tarjetas compactas; los nombres largos terminan en «…» en vez de partirse a mitad de palabra, y la marca «R» de quien reparte no se corta.</li>
+      <li><b>Pestaña del navegador:</b> el título cambia a «● Te toca» cuando la partida espera por ti.</li>
+      <li><b>Pantallas táctiles:</b> tras el primer toque aparece «Toca otra vez … para jugarla».</li>
+      <li><b>Accesibilidad:</b> los diálogos reciben el foco y lo devuelven al cerrar; el descarte de Bendt anuncia el nombre de la carta («Descartar Loros 3») en vez de su id; la sala de espera ya no anida un <code>&lt;main&gt;</code> dentro de otro.</li>
+    </ul>
+
+    <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
+    <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
+    <!-- art:start -->
+<p class="nota">35 peticiones a Gemini (35 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<div class="tabla"><table>
+<thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
+<tbody>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/sirena-b.webp" alt="" loading="lazy"></td>
+  <td><b>Sirena (variante B)</b><br><code>cartas/sirena-b.webp</code><br><span class="uso">Segunda carta Sirena, con otra pose</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:42:44 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a mermaid sitting alone on a rock under a full moon, singing with her head tilted back, long wavy hair with a little coral in it, a scaled tail curling over the rock into calm water, a lost pirate hat floating on the waves beside the rock. No fish, no birds, no creatures, nothing flying in the air: only the mermaid, the rock, the sea and the moon. Dreamy, mischievous. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/pirata-juanita.webp" alt="" loading="lazy"></td>
+  <td><b>Pirata · Juanita Jade</b><br><code>cartas/pirata-juanita.webp</code><br><span class="uso">Carta Pirata (poder: ve cartas sin repartir)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:42:34 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a pirate fortune-teller standing on the deck of a pirate ship: a woman pirate in a battered tricorn hat with a feather, a long buccaneer coat with brass buttons, gold hoop earrings and jade beads. She holds a glowing crystal ball with BOTH hands at chest height; a tiny ship is visible inside it. Her cutlass is sheathed in a leather scabbard that hangs from her belt at her hip, clearly attached. Nothing floats in the air: every object is held or worn. Ropes, rigging and a stormy sea behind her. Mysterious but clearly a swashbuckling pirate. Anatomically correct hands. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-8.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Capitán veterano</b><br><code>avatares/humano-8.webp</code><br><span class="uso">Asiento 8 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:39:38 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of an old captain with a white beard, a tricorn and a pipe, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-7.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Vigía</b><br><code>avatares/humano-7.webp</code><br><span class="uso">Asiento 7 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:39:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a lookout with a telescope and a seagull on the shoulder, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-6.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Artillero</b><br><code>avatares/humano-6.webp</code><br><span class="uso">Asiento 6 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:39:16 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a soot-faced gunner with a powder horn and a bandaged ear, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-5.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Cocinera</b><br><code>avatares/humano-5.webp</code><br><span class="uso">Asiento 5 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:39:07 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a jolly ship's cook with a ladle and a big smile, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Sirena (variante B)</b><br><code>cartas/sirena-b.webp</code><br><span class="uso">Segunda carta Sirena, con otra pose</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 23:38:57 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a different mermaid lounging on a rock under the moon, singing, with coral in her hair and a school of small fish circling her tail, a pirate hat floating on the water. Dreamy, mischievous. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pirata · Juanita Jade</b><br><code>cartas/pirata-juanita.webp</code><br><span class="uso">Carta Pirata (poder: ve cartas sin repartir)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 23:38:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a pirate fortune-teller on the deck of a pirate ship: a woman pirate in a battered tricorn hat with a feather, a long buccaneer coat with brass buttons, a cutlass and a flintlock pistol on her belt, gold hoop earrings and jade beads, holding a glowing crystal ball in which a tiny ship is visible. Ropes, rigging and stormy sea behind her. Mysterious but clearly a swashbuckling pirate, not a sorceress. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/pirata-rosie.webp" alt="" loading="lazy"></td>
+  <td><b>Pirata · Rosie D’Laney</b><br><code>cartas/pirata-rosie.webp</code><br><span class="uso">Carta Pirata (poder: elige quién abre)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 23:38:39 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a pirate ship's cook, a fierce young woman with a fiery temper: flame-red hair tied up under a bandana, a flour-dusted apron over a pirate coat, a steaming pie in one hand and a rolling pin held like a cutlass in the other, a brick galley oven blazing behind her. Her eyes are icy pale sea-blue and cold, in sharp contrast with the hot fire around her. Proud, hot-tempered, unmistakably a pirate. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/mesa/pergamino.webp" alt="" loading="lazy"></td>
+  <td><b>Papel pergamino</b><br><code>mesa/pergamino.webp</code><br><span class="uso">Fondo de toda la web</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:55:14 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>Seamless tileable texture of aged parchment paper (#E6D5AE) with faint fibres, tiny stains and very subtle tone variation, low contrast, no folds, no creases, no text, flat even lighting.
+
+IMPORTANT: completely blank paper surface only. No drawings, no maps, no ships, no compass, no illustrations, no symbols, no ornaments, no border. Just subtle paper fibres and faint stains, very low contrast.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/estados/trofeo.png" alt="" loading="lazy"></td>
+  <td><b>Trofeo del ganador</b><br><code>estados/trofeo.png</code><br><span class="uso">Pantalla final, junto al nombre del ganador</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:54:24 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A golden goblet overflowing with coins and jewels topped with a tiny crown, small laurel branches at its base, flat brass gold with ink outlines. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/inicio/logo.png" alt="" loading="lazy"></td>
+  <td><b>Emblema / logo</b><br><code>inicio/logo.png</code><br><span class="uso">Cabecera, favicon y pantalla de carga</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:54:15 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A heraldic emblem: a crowned skull above two crossed cutlasses inside a rope circle, bold and simple enough to read at 32 px, dark ink with wax red #8E2018 accents. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/inicio/portada.webp" alt="" loading="lazy"></td>
+  <td><b>Ilustración de portada</b><br><code>inicio/portada.webp</code><br><span class="uso">Hero de la pantalla de inicio</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:54:07 UTC</span><br><code>gemini-3.1-flash-image</code> · 4:3</td>
+  <td><details><summary>Ver prompt</summary><pre>A pirate galleon sailing through rough seas at dusk, full billowing sails, a skull-and-crown flag on the mast, gulls and storm clouds, a crescent moon, drawn as a dramatic engraving with bold hatching. The sea at the bottom edge fades into plain parchment so it blends with the page. Wide composition with the ship on the right and calm space on the left.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/mesa/rosa.png" alt="" loading="lazy"></td>
+  <td><b>Rosa de los vientos</b><br><code>mesa/rosa.png</code><br><span class="uso">Marca de agua en el centro del tapete (13 % de opacidad)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:59 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A large detailed compass rose in fine engraved line art with 16 points, concentric rings and small fleur-de-lis at the north, drawn in cream #F4E9CC thin lines only. Transparent / flat magenta #FF00FF background, nothing else.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Papel pergamino</b><br><code>mesa/pergamino.webp</code><br><span class="uso">Fondo de toda la web</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 22:53:52 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>Seamless tileable texture of aged parchment paper (#E6D5AE) with faint fibres, tiny stains and very subtle tone variation, low contrast, no folds, no creases, no text, flat even lighting.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/mesa/tapete.webp" alt="" loading="lazy"></td>
+  <td><b>Tapete (fieltro de mesa)</b><br><code>mesa/tapete.webp</code><br><span class="uso">Superficie de juego, detrás de la baza</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:45 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>Seamless tileable texture of dark sea-green felt (#1D3336) with a subtle woven fibre grain, very low contrast, no objects, no pattern, no highlights, even lighting, flat top-down view.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/reverso/reverso.webp" alt="" loading="lazy"></td>
+  <td><b>Reverso de la baraja</b><br><code>reverso/reverso.webp</code><br><span class="uso">Carta boca abajo</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:38 UTC</span><br><code>gemini-3.1-flash-image</code> · 2:3</td>
+  <td><details><summary>Ver prompt</summary><pre>Playing card back design: a symmetrical ornamental pattern with a central compass rose and a small crowned skull, surrounded by a double-line frame, rope border and repeating small anchors, deep navy #27466B and brass gold. Perfectly symmetrical, vertical 12:17 ratio, full bleed, no text.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/palos/jolly.png" alt="" loading="lazy"></td>
+  <td><b>Emblema · Jolly Roger</b><br><code>palos/jolly.png</code><br><span class="uso">Centro de las cartas de Jolly Roger (triunfo)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A single stylised pirate skull with crossed cutlasses behind it, bold simple silhouette, engraved shading, one-colour drawing in brass gold #E3B84F meant to sit on a near-black background. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/palos/mapas.png" alt="" loading="lazy"></td>
+  <td><b>Emblema · Mapas</b><br><code>palos/mapas.png</code><br><span class="uso">Centro de las cartas de Mapas</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:20 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A single stylised unrolled treasure map with a dotted route and a small X, folded corners, bold simple silhouette, one-colour ink drawing in dark brown with a hint of navy blue. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/palos/cofres.png" alt="" loading="lazy"></td>
+  <td><b>Emblema · Cofres</b><br><code>palos/cofres.png</code><br><span class="uso">Centro de las cartas de Cofres</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:10 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A single stylised closed treasure chest with metal bands and a keyhole, bold simple silhouette with engraved wood grain lines, one-colour ink drawing in dark brown with a hint of rust orange. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-4.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Cartógrafa</b><br><code>avatares/humano-4.webp</code><br><span class="uso">Asiento 4 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:53:00 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a young woman navigator with a spyglass and a roll of charts, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-3.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Contramaestre</b><br><code>avatares/humano-3.webp</code><br><span class="uso">Asiento 3 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:51 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a stern bosun with a bushy beard and a whistle on a chain, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-2.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Grumete</b><br><code>avatares/humano-2.webp</code><br><span class="uso">Asiento 2 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:41 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a freckled cabin boy with a floppy cap and a rope on his shoulder, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/avatares/humano-1.webp" alt="" loading="lazy"></td>
+  <td><b>Avatar humano · Marinero</b><br><code>avatares/humano-1.webp</code><br><span class="uso">Asiento 1 de la mesa</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:31 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Round portrait medallion (doubloon style), head and shoulders of a young sailor with a striped shirt and a red bandana, inside a thin double-line circular frame, flat colour background in a soft tone, engraved line work. Centered face, readable at 44 px.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/huida.webp" alt="" loading="lazy"></td>
+  <td><b>Huida</b><br><code>cartas/huida.webp</code><br><span class="uso">Carta Huida (5 cartas)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:23 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/sirena-a.webp" alt="" loading="lazy"></td>
+  <td><b>Sirena (variante A)</b><br><code>cartas/sirena-a.webp</code><br><span class="uso">Carta Sirena (2 cartas)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:15 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a mermaid rising from stormy waves, long flowing hair like sea foam, a scaled tail, a seashell comb in her hand, a drowned royal crown glinting in the water beside her. Beautiful and dangerous. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/tigresa.webp" alt="" loading="lazy"></td>
+  <td><b>Tigresa</b><br><code>cartas/tigresa.webp</code><br><span class="uso">Carta Tigresa (se juega como Pirata o Huida)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:52:05 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a tiger-woman pirate: a fierce tigress with bold stripes wearing a bandana and a cutlass in one hand and a small white flag in the other, her pose split between attack and retreat. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/pirata-harry.webp" alt="" loading="lazy"></td>
+  <td><b>Pirata · Harry el Gigante</b><br><code>cartas/pirata-harry.webp</code><br><span class="uso">Carta Pirata (poder: sube o baja la apuesta)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:51:56 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a gigantic gentle pirate, taller than the ship's mast, with huge shoulders and a tiny hat, holding a ship's anchor like a walking stick, small sailors dwarfed beside him. Friendly, enormous. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pirata · Juanita Jade</b><br><code>cartas/pirata-juanita.webp</code><br><span class="uso">Carta Pirata (poder: ve cartas sin repartir)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 22:51:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a mysterious female pirate seer in a hooded coat with jade jewellery, holding a glowing crystal ball in one hand and a small lantern in the other, a big watchful eye symbol on her cloak. Enigmatic, calm. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/pirata-rascal.webp" alt="" loading="lazy"></td>
+  <td><b>Pirata · Rascal de Roatán</b><br><code>cartas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:51:40 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a cheerful rogue pirate gambler with a feathered hat, tossing a gold coin in one hand and holding a pair of dice in the other, a parrot on his shoulder. Mischievous, lucky. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/pirata-bendt.webp" alt="" loading="lazy"></td>
+  <td><b>Pirata · Bendt el Bandido</b><br><code>cartas/pirata-bendt.webp</code><br><span class="uso">Carta Pirata (poder: roba 2 y descarta 2)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:51:29 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a sly male pirate bandit with an eye patch and a pencil moustache, fanning out a handful of playing cards behind his back with a crooked grin, a stolen purse at his hip. Cunning, theatrical. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pirata · Rosie D’Laney</b><br><code>cartas/pirata-rosie.webp</code><br><span class="uso">Carta Pirata (poder: elige quién abre)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 22:51:19 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a confident female pirate captain with a tricorn hat and a long coat, holding a brass spyglass and pointing forward, compass rose on her belt, wind in her hair. Warm, commanding. Centered, vertical, margin for a card frame.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/palos/loros.png" alt="" loading="lazy"></td>
+  <td><b>Emblema · Loros</b><br><code>palos/loros.png</code><br><span class="uso">Centro de las cartas de Loros</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:51:01 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A single stylised parrot perched on a branch, bold simple silhouette with a few engraved feather lines, symmetrical enough to read at small size, one-colour ink drawing in dark brown with a hint of teal. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.
+
+IMPORTANT: draw ONLY the subject itself as a cut-out sticker. No paper sheet, no parchment card, no frame, no border, no drop shadow. Every pixel outside the subject must be pure flat magenta #FF00FF.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Emblema · Loros</b><br><code>palos/loros.png</code><br><span class="uso">Centro de las cartas de Loros</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-14 22:50:40 UTC</span><br><code>gemini-3.1-flash-image</code> · 1:1</td>
+  <td><details><summary>Ver prompt</summary><pre>A single stylised parrot perched on a branch, bold simple silhouette with a few engraved feather lines, symmetrical enough to read at small size, one-colour ink drawing in dark brown with a hint of teal. Isolated on a flat solid magenta #FF00FF background (for easy cut-out), no shadow on the background.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/cartas/skullking.webp" alt="" loading="lazy"></td>
+  <td><b>Skull King</b><br><code>cartas/skullking.webp</code><br><span class="uso">Carta Skull King (1 carta)</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-14 22:50:31 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him drawn with engraved waves. Imposing, regal, a little absurd. Centered, vertical composition with margin for a card frame.</pre></details></td>
+</tr>
+</tbody></table></div>
+<!-- art:end -->
+  </section>
+</main>
+</body>
+</html>

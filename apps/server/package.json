@@ -1,0 +1,23 @@
+{
+  "name": "@skullking/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@skullking/engine": "workspace:*",
+    "@skullking/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.151.2"
+  }
+}

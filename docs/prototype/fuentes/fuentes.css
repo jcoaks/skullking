@@ -1,0 +1,10 @@
+/* Fuentes de Botín (SIL Open Font License). Subconjunto latin, formato woff2. */
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;src:url('./alegreya-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:500;font-display:swap;src:url('./alegreya-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;src:url('./alegreya-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:swap;src:url('./alegreya-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:swap;src:url('./alegreya-sc-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:700;font-display:swap;src:url('./alegreya-sc-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-style:normal;font-weight:500;font-display:swap;src:url('./grenze-gotisch-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-style:normal;font-weight:700;font-display:swap;src:url('./grenze-gotisch-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-style:normal;font-weight:900;font-display:swap;src:url('./grenze-gotisch-latin-900-normal.woff2') format('woff2')}

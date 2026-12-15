@@ -1,0 +1,285 @@
+{
+  "game": "Skull King Online",
+  "edition": "Skull King (Grandpa Beck's Games), reglas base + módulos opcionales",
+  "sources": [
+    "Reglamento oficial Skull King (Grandpa Beck's / Mayday Games / FGBradley's)",
+    "Board Game Arena: Gamehelpskullking (revisión 5 ene 2026)",
+    "officialgamerules.org/game-rules/skull-king (16 jul 2026): tope de cartas con 8 jugadores, juego de 2 con Fantasma"
+  ],
+  "precedence": "Si docs/manual.md y este archivo no coinciden, manda este archivo.",
+  "players": {
+    "minSeats": 3,
+    "maxSeats": 8,
+    "note": "Los bots cuentan como asiento. Con 2 humanos + 1 bot ya se puede jugar. El modo de 2 jugadores con el Fantasma de Barbagris queda fuera de la v1 (ver docs/plan.md, D-04)."
+  },
+  "rounds": { "count": 10, "cardsInRound": "min(ronda, floor(tamañoMazo / jugadores))" },
+  "deck": {
+    "base": 70,
+    "suits": [
+      { "id": "parrot", "name": "Loros", "color": "verde", "ranks": [1, 14], "trump": false },
+      { "id": "chest", "name": "Cofres", "color": "amarillo", "ranks": [1, 14], "trump": false },
+      { "id": "map", "name": "Mapas", "color": "morado", "ranks": [1, 14], "trump": false },
+      { "id": "jolly", "name": "Jolly Roger", "color": "negro", "ranks": [1, 14], "trump": true }
+    ],
+    "specials": [
+      {
+        "id": "pirate",
+        "name": "Pirata",
+        "copies": 5,
+        "kind": "character",
+        "individuals": ["rosie", "bendt", "rascal", "juanita", "harry"],
+        "text": "Gana a todas las cartas de palo (incluido el Jolly Roger). Entre piratas no hay rango: gana el primero que se jugó."
+      },
+      {
+        "id": "tigress",
+        "name": "Tigresa",
+        "copies": 1,
+        "kind": "chooser",
+        "text": "Al jugarla eliges si cuenta como Pirata o como Huida. La elección es pública y no se puede cambiar."
+      },
+      {
+        "id": "skullking",
+        "name": "Skull King",
+        "copies": 1,
+        "kind": "character",
+        "text": "Gana a los Piratas (Tigresa-pirata incluida) y a todas las cartas de palo. Pierde contra la Sirena."
+      },
+      {
+        "id": "mermaid",
+        "name": "Sirena",
+        "copies": 2,
+        "kind": "character",
+        "text": "Gana a todas las cartas de palo y al Skull King. Pierde contra los Piratas. Entre sirenas gana la primera jugada."
+      },
+      {
+        "id": "escape",
+        "name": "Huida",
+        "copies": 5,
+        "kind": "escape",
+        "text": "Pierde contra todo. Si todas las cartas de la baza son Huidas, gana la primera jugada."
+      }
+    ],
+    "modules": {
+      "kraken_whale": {
+        "name": "Kraken y Ballena Blanca",
+        "addsCards": 2,
+        "enabledByDefault": false,
+        "milestone": "M6",
+        "specials": [
+          {
+            "id": "kraken",
+            "name": "Kraken",
+            "copies": 1,
+            "kind": "character",
+            "text": "Destruye la baza: nadie la gana y no cuenta ni da bonos. Abre la siguiente baza quien la habría ganado sin el Kraken."
+          },
+          {
+            "id": "whale",
+            "name": "Ballena Blanca",
+            "copies": 1,
+            "kind": "character",
+            "text": "Las cartas especiales se anulan y los palos dejan de existir: gana el número más alto de cualquier color; a igualdad, el primero jugado. Si solo hay especiales, la baza se descarta y abre quien jugó la Ballena."
+          }
+        ]
+      },
+      "loot": {
+        "name": "Botín (Loot)",
+        "addsCards": 2,
+        "enabledByDefault": false,
+        "milestone": "M6",
+        "specials": [
+          {
+            "id": "loot",
+            "name": "Botín",
+            "copies": 2,
+            "kind": "escape",
+            "text": "Funciona como Huida. Quien gana la baza con un Botín dentro forma alianza con quien lo jugó: si ambos aciertan su apuesta, cada uno gana +20."
+          }
+        ]
+      },
+      "pirate_powers": {
+        "name": "Poderes de los piratas",
+        "addsCards": 0,
+        "enabledByDefault": false,
+        "milestone": "M6",
+        "text": "Cada Pirata activa su poder solo si GANA la baza (no si lo capturan). Se usa en el acto y no pasa a la ronda siguiente. Salvo Harry, ningún poder puede usarse en la última baza de la ronda.",
+        "powers": [
+          {
+            "id": "rosie",
+            "name": "Rosie D'Laney",
+            "effect": "Elige a cualquier jugador (tú incluido) para abrir la siguiente baza."
+          },
+          {
+            "id": "bendt",
+            "name": "Bendt el Bandido",
+            "effect": "Roba 2 cartas del mazo sobrante y luego descarta 2 cartas de tu mano."
+          },
+          {
+            "id": "rascal",
+            "name": "Rascal de Roatán",
+            "effect": "Apuesta lateral de 0, 10 o 20 puntos: si aciertas tu apuesta ganas esos puntos, si fallas los pierdes."
+          },
+          {
+            "id": "juanita",
+            "name": "Juanita Jade",
+            "effect": "Ves en privado las cartas que no se repartieron esta ronda."
+          },
+          {
+            "id": "harry",
+            "name": "Harry el Gigante",
+            "effect": "Sube o baja tu apuesta en 1 (o la dejas). Puede usarse también tras la última baza."
+          }
+        ]
+      }
+    }
+  },
+  "setup": {
+    "firstDealer": "aleatorio",
+    "dealerRotation": "A la izquierda cada ronda. Quien reparte NO abre: abre su vecino de la izquierda.",
+    "deal": "Se barajan todas las cartas del mazo en cada ronda y cada jugador recibe tantas como indica cardsInRound.",
+    "leftoverDeck": "Las cartas no repartidas nunca salen del servidor (solo las usan Bendt y Juanita, en privado)."
+  },
+  "bidding": {
+    "mode": "simultánea y oculta",
+    "range": "de 0 al número de cartas de la ronda",
+    "reveal": "Cuando el último jugador apuesta, todas las apuestas se revelan a la vez. Mientras tanto se ve quién ya apostó, nunca cuánto.",
+    "changes": "Tras la revelación la apuesta no cambia, salvo por el poder de Harry (módulo pirate_powers).",
+    "timer": {
+      "default": null,
+      "options": [30, 60, 90],
+      "onExpiry": "El servidor apuesta por el jugador usando la estimación del bot (ver stack.md, Bots)."
+    }
+  },
+  "play": {
+    "leader": "Abre la primera baza el jugador a la izquierda de quien reparte. Después abre quien ganó la baza anterior.",
+    "turnOrder": "Sentido horario.",
+    "leadSuit": {
+      "definition": "Se mira la primera carta de la baza que NO sea Huida (Huida, Botín o Tigresa-huida).",
+      "ifSuitCard": "Su palo es el palo de salida de la baza, aunque entre medias se hayan jugado especiales.",
+      "ifCharacter": "Si es Pirata, Tigresa-pirata, Skull King, Sirena, Kraken o Ballena, no hay palo de salida en esa baza y todos pueden jugar lo que quieran.",
+      "ifNone": "Si solo hay Huidas, tampoco hay palo de salida."
+    },
+    "followRule": [
+      "Si hay palo de salida y tienes alguna carta de ese palo, debes jugar una carta de ese palo o una carta especial.",
+      "Si no tienes el palo de salida, puedes jugar cualquier carta (incluido el Jolly Roger).",
+      "Las cartas especiales (Pirata, Tigresa, Skull King, Sirena, Huida, y Botín/Kraken/Ballena si están en juego) se pueden jugar siempre.",
+      "Con el Jolly Roger como palo de salida se sigue igual: debes jugar Jolly Roger o una especial.",
+      "Si tienes el palo de salida NO puedes jugar un Jolly Roger a menos que el palo de salida sea el Jolly Roger."
+    ],
+    "trickResolution": {
+      "order": [
+        {
+          "step": 1,
+          "when": "Hay Kraken y/o Ballena en la baza. Cuenta solo la que se jugó DESPUÉS.",
+          "kraken": "La baza se destruye (sin ganador ni bonos). Siguiente en abrir: el ganador que resultaría de resolver la baza sin Kraken y sin Ballena (pasos 2 a 6).",
+          "whale": "Las especiales se anulan. Gana la carta numérica más alta de cualquier palo; a igualdad, la primera jugada. Si no hay cartas numéricas, la baza se descarta y abre quien jugó la Ballena."
+        },
+        {
+          "step": 2,
+          "when": "Hay Sirena Y Skull King en la baza (con o sin Pirata).",
+          "winner": "La primera Sirena jugada.",
+          "bonus": "Solo +40 (Sirena captura Skull King). No hay +30 ni +20."
+        },
+        {
+          "step": 3,
+          "when": "Hay Skull King (y ninguna Sirena).",
+          "winner": "El Skull King.",
+          "bonus": "+30 por cada Pirata (Tigresa-pirata incluida) en la baza."
+        },
+        {
+          "step": 4,
+          "when": "Hay algún Pirata o Tigresa-pirata (sin Skull King).",
+          "winner": "El primer Pirata jugado.",
+          "bonus": "+20 por cada Sirena en la baza."
+        },
+        {
+          "step": 5,
+          "when": "Hay alguna Sirena (sin Pirata ni Skull King).",
+          "winner": "La primera Sirena jugada."
+        },
+        {
+          "step": 6,
+          "when": "Solo hay cartas de palo y Huidas/Botines.",
+          "winner": "Si hay Jolly Roger: el de número más alto. Si no: la carta más alta del palo de salida. Si no hay cartas de palo: la primera Huida/Botín jugada."
+        }
+      ],
+      "lootAlliance": "Por cada Botín en una baza ganada por OTRO jugador se forma una alianza (jugador del Botín, ganador). Si el Botín gana la baza (todo Huidas) no hay alianza.",
+      "tigressEscape": "La Tigresa jugada como Huida es una Huida a todos los efectos. Jugada como Pirata es un Pirata (puede capturar y ser capturada)."
+    },
+    "lastTrick": "La ronda de r cartas tiene r bazas. Con Kraken o Ballena puede haber bazas sin ganador: la suma de bazas ganadas puede ser menor que r."
+  },
+  "scoring": {
+    "success": {
+      "bidAtLeast1": "20 × apuesta",
+      "bidZero": "10 × número de ronda (no las cartas repartidas)"
+    },
+    "failure": {
+      "bidAtLeast1": "-10 × |bazas ganadas - apuesta|",
+      "bidZero": "-10 × número de ronda"
+    },
+    "bonusesOnlyIfBidMet": true,
+    "bonuses": [
+      {
+        "id": "high14_suit",
+        "text": "Cada 14 de Loros, Cofres o Mapas dentro de tus bazas ganadas",
+        "points": 10
+      },
+      {
+        "id": "high14_jolly",
+        "text": "El 14 de Jolly Roger dentro de tus bazas ganadas",
+        "points": 20
+      },
+      {
+        "id": "pirate_captures_mermaid",
+        "text": "Por cada Sirena capturada por un Pirata",
+        "points": 20
+      },
+      {
+        "id": "skullking_captures_pirate",
+        "text": "Por cada Pirata capturado por el Skull King",
+        "points": 30
+      },
+      { "id": "mermaid_captures_skullking", "text": "Sirena captura al Skull King", "points": 40 },
+      {
+        "id": "loot_alliance",
+        "text": "Por cada alianza de Botín (ambos aciertan)",
+        "points": 20,
+        "module": "loot"
+      },
+      {
+        "id": "rascal_wager",
+        "text": "Apuesta lateral de Rascal: + si aciertas, - si fallas (sí se aplica al fallar)",
+        "points": "0 | 10 | 20",
+        "module": "pirate_powers"
+      }
+    ],
+    "bonusAttribution": "Los bonos pertenecen al ganador de la baza, sea quien sea quien jugó la carta capturada. Los 14 cuentan aunque la baza se gane con una Sirena o un Pirata.",
+    "roundScoreIsFinalBid": "Se puntúa contra la apuesta final (tras Harry)."
+  },
+  "endOfGame": {
+    "winner": "Más puntos tras la ronda 10.",
+    "tie": "Victoria compartida (como en Board Game Arena). Desempate por rondas acertadas solo para ordenar la clasificación, no para quitar la victoria.",
+    "negativeScoresAllowed": true
+  },
+  "phases": [
+    "lobby",
+    "dealing",
+    "bidding",
+    "bids_revealed",
+    "playing",
+    "trick_done",
+    "power",
+    "round_scored",
+    "game_over"
+  ],
+  "onlineRules": {
+    "disconnect": "La partida se pausa; el anfitrión puede terminarla tras 120 s.",
+    "turnTimer": {
+      "default": null,
+      "options": [20, 30, 60],
+      "onExpiry": "El servidor juega por el jugador la carta legal que elija el bot (ver stack.md, Bots)."
+    },
+    "playedCardsAreVisible": "Cada jugador ve las cartas que ya salieron en la ronda (historial de bazas cerradas). No se filtra nada del mazo sobrante.",
+    "reconnect": "Se vuelve al mismo asiento con el token guardado."
+  }
+}

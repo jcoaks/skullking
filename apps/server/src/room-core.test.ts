@@ -7,8 +7,10 @@ import {
 } from '@skullking/engine';
 import { describe, expect, it } from 'vitest';
 import {
+  BOT_BID_MS,
   type Context,
   createRoom,
+  FAST_TIMING,
   handleCommand,
   isExpired,
   joinRoom,
@@ -447,5 +449,20 @@ describe('timers that cannot be gamed', () => {
     state = setConnected(state, 'p2', true, makeCtx(deadline + 60_000));
     expect(state.pausedAt).toBeNull();
     expect(state.humanDeadline).toBe(deadline + 60_000 + 5000);
+  });
+});
+
+describe('timing', () => {
+  it('uses the real pauses by default and the short ones only when asked', () => {
+    const start = (timing?: typeof FAST_TIMING) => {
+      let state = room('Ana');
+      state = join(state, 'Beto').state;
+      state = run(state, 'p1', { type: 'configure', config: { bots: 1 } }, 1000);
+      const result = handleCommand(state, 'p1', { type: 'start' }, { ...makeCtx(1000), timing });
+      if (!result.ok) throw new Error(result.code);
+      return result.state;
+    };
+    expect(start().botDueAt).toBe(1000 + BOT_BID_MS);
+    expect(start(FAST_TIMING).botDueAt).toBe(1000 + FAST_TIMING.botBidMs);
   });
 });

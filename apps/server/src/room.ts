@@ -11,6 +11,7 @@ import { randomSeatToken, secureRandom } from './crypto';
 import {
   type Context,
   createRoom,
+  FAST_TIMING,
   handleCommand,
   isExpired,
   joinRoom,
@@ -202,7 +203,14 @@ export class Room extends DurableObject<Env> {
   }
 
   private context(): Context {
-    return { now: Date.now(), random: secureRandom, token: randomSeatToken };
+    // FAST_TIMERS=1 only comes from the e2e suite's local Worker (`wrangler dev --var`).
+    const fast = (this.env as Env & { FAST_TIMERS?: string }).FAST_TIMERS === '1';
+    return {
+      now: Date.now(),
+      random: secureRandom,
+      token: randomSeatToken,
+      ...(fast ? { timing: FAST_TIMING } : {}),
+    };
   }
 
   private socketsOf(seatId: string): WebSocket[] {

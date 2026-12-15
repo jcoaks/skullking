@@ -54,6 +54,12 @@
   <section class="entrada">
     <header><h2>14 de diciembre de 2026</h2><span class="eti">Revisión técnica, interfaz y primer arte</span></header>
 
+    <h3><span class="tag">Pruebas</span> e2e en 30 segundos</h3>
+    <ul>
+      <li>Las pausas automáticas del servidor (revelación de apuestas, baza cerrada, retrasos de los bots) son configurables. El Worker del e2e arranca con <code>--var FAST_TIMERS:1</code> y usa pausas de 60–150 ms; producción no cambia. La suite pasa de unos 6 minutos a unos 30 segundos.</li>
+      <li>El e2e ya no reutiliza un servidor que esté en marcha, para asegurarse de que corre con las pausas cortas.</li>
+    </ul>
+
     <h3><span class="tag ui">Interfaz</span> Bonos a la vista y quién abre</h3>
     <ul>
       <li><b>Insignia de bono en las cartas:</b> 14 de palo +10, 14 de Jolly Roger +20, Pirata +20 (por Sirena), Skull King +30 (por Pirata), Sirena +40 (al Skull King) y Botín +20 (alianza).</li>

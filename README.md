@@ -24,12 +24,12 @@ pnpm --filter @skullking/server dev      # http://localhost:8787 (web + API + We
 
 Para desarrollar la web con recarga en caliente: `pnpm dev` (Worker en 8787, Vite en 5173).
 
-| Comando                                      | Qué hace                                                                                                                                                      |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm lint` / `typecheck` / `test` / `build` | Lo mismo que la CI                                                                                                                                            |
-| `pnpm e2e`                                   | Playwright: partidas en Chromium con bots (3 y 8 asientos), recarga, pausa por desconexión y módulos. Arranca su propio Worker en el puerto 8799 (unos 6 min) |
-| `pnpm --filter @skullking/server smoke`      | Partida completa por WebSocket contra un Worker en marcha (`BASE=<url>` para otro)                                                                            |
-| `pnpm --filter @skullking/server run deploy` | Publica en Cloudflare (ver [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md))                                                                          |
+| Comando                                      | Qué hace                                                                                                                                                                                              |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint` / `typecheck` / `test` / `build` | Lo mismo que la CI                                                                                                                                                                                    |
+| `pnpm e2e`                                   | Playwright: partidas en Chromium con bots (3 y 8 asientos), recarga, pausa por desconexión y módulos. Arranca su propio Worker en el puerto 8799 con pausas cortas (`FAST_TIMERS=1`); tarda unos 30 s |
+| `pnpm --filter @skullking/server smoke`      | Partida completa por WebSocket contra un Worker en marcha (`BASE=<url>` para otro)                                                                                                                    |
+| `pnpm --filter @skullking/server run deploy` | Publica en Cloudflare (ver [`docs/deploy-cloudflare.md`](docs/deploy-cloudflare.md))                                                                                                                  |
 
 La primera vez que corras el e2e: `pnpm --filter @skullking/e2e exec playwright install chromium`.
 

@@ -38,6 +38,24 @@ export const REVEAL_PAUSE_MS = 4000;
 export const TRICK_PAUSE_MS = 2500;
 export const BOT_BID_MS = 900;
 export const BOT_PLAY_MS = 1200;
+
+/** Pauses between automatic steps. Production uses the defaults; the e2e suite runs with FAST_TIMING. */
+export interface Timing {
+  revealMs: number;
+  trickMs: number;
+  botBidMs: number;
+  botPlayMs: number;
+}
+
+export const DEFAULT_TIMING: Timing = {
+  revealMs: REVEAL_PAUSE_MS,
+  trickMs: TRICK_PAUSE_MS,
+  botBidMs: BOT_BID_MS,
+  botPlayMs: BOT_PLAY_MS,
+};
+
+/** Short pauses for automated tests (Worker started with FAST_TIMERS=1). Human timers are unchanged. */
+export const FAST_TIMING: Timing = { revealMs: 150, trickMs: 120, botBidMs: 60, botPlayMs: 80 };
 export const LOBBY_GRACE_MS = 60_000;
 export const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 /** Time to read the score sheet before the next round starts on its own, with or without timers. */
@@ -84,6 +102,8 @@ export interface Context {
   random: Random;
   /** 32 hex characters from a cryptographic source. */
   token: () => string;
+  /** Pauses between automatic steps; DEFAULT_TIMING when absent. */
+  timing?: Timing;
 }
 
 export interface RoomFailure {
@@ -351,7 +371,7 @@ function startGame(state: RoomState, ctx: Context): Outcome {
   addLog(state, ctx.now, 'info', '¡Empieza la partida!');
   announceRound(state, ctx.now);
   reconcilePause(state, ctx);
-  schedule(state, null, ctx.now);
+  schedule(state, null, ctx);
   return { ok: true, state };
 }
 
@@ -388,7 +408,7 @@ function leaveRoom(state: RoomState, playerId: string, ctx: Context): Outcome<Ef
   if (humans(state).length === 0 && state.status !== 'lobby') backToLobby(state, ctx);
   reconcilePause(state, ctx);
   settleRoundAcks(state, ctx);
-  schedule(state, null, ctx.now);
+  schedule(state, null, ctx);
   return { ok: true, state, left: true };
 }
 
@@ -434,7 +454,7 @@ function step(
   if (!result.ok) return failure('game_error', result.error.message);
   state.game = result.value;
   logTransition(state, before, action, ctx);
-  schedule(state, before, ctx.now);
+  schedule(state, before, ctx);
   return null;
 }
 
@@ -594,7 +614,7 @@ function reconcilePause(state: RoomState, ctx: Context): void {
     const left = state.deadlineLeftMs ?? null;
     state.pausedAt = null;
     state.deadlineLeftMs = null;
-    schedule(state, null, ctx.now, true);
+    schedule(state, null, ctx, true);
     if (left !== null && state.humanDeadline !== null) state.humanDeadline = ctx.now + left;
   }
 }
@@ -607,7 +627,9 @@ function playerIsBot(state: RoomState, id: string): boolean {
  * Sets `botDueAt` and `humanDeadline` for the game's current phase.
  * `before` is the previous game state so timers restart only when the phase or turn changed.
  */
-function schedule(state: RoomState, before: GameState | null, now: number, force = false): void {
+function schedule(state: RoomState, before: GameState | null, ctx: Context, force = false): void {
+  const now = ctx.now;
+  const t = ctx.timing ?? DEFAULT_TIMING;
   const game = state.game;
   if (!game || state.status !== 'playing' || state.pausedAt !== null) {
     state.botDueAt = null;
@@ -629,23 +651,23 @@ function schedule(state: RoomState, before: GameState | null, now: number, force
   switch (game.phase) {
     case 'bidding': {
       const botPending = game.players.some((p) => p.bot && game.bids[p.id] === null);
-      if (botPending) botDue = now + BOT_BID_MS;
+      if (botPending) botDue = now + t.botBidMs;
       humanTimer = state.config.bidTimer;
       break;
     }
     case 'bids_revealed':
-      botDue = now + REVEAL_PAUSE_MS;
+      botDue = now + t.revealMs;
       break;
     case 'playing':
-      if (turnId && playerIsBot(state, turnId)) botDue = now + BOT_PLAY_MS;
+      if (turnId && playerIsBot(state, turnId)) botDue = now + t.botPlayMs;
       else humanTimer = state.config.turnTimer;
       break;
     case 'trick_done':
-      botDue = now + TRICK_PAUSE_MS;
+      botDue = now + t.trickMs;
       break;
     case 'power': {
       const owner = game.pendingPower?.playerId ?? '';
-      if (playerIsBot(state, owner)) botDue = now + BOT_PLAY_MS;
+      if (playerIsBot(state, owner)) botDue = now + t.botPlayMs;
       else humanTimer = state.config.turnTimer;
       break;
     }

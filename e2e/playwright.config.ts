@@ -14,9 +14,10 @@ export default defineConfig({
   },
   // Builds the web app and starts the Worker (with its Durable Objects) locally.
   webServer: {
-    command: `pnpm --filter @skullking/web build && pnpm --filter @skullking/server exec wrangler dev --port ${PORT}`,
+    command: `pnpm --filter @skullking/web build && pnpm --filter @skullking/server exec wrangler dev --port ${PORT} --var FAST_TIMERS:1`,
     url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a server: it must be started with the short test pauses (FAST_TIMERS).
+    reuseExistingServer: false,
     timeout: 120_000,
     cwd: '..',
   },

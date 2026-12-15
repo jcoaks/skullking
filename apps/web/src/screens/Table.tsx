@@ -492,8 +492,17 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
 
 const HIERARCHY: [string, string, string][] = [
   ['#9CCFC4', 'Sirena', 'captura al Skull King.'],
-  ['#D2A038', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
+  [
+    'linear-gradient(135deg, #17130F 50%, #D2A038 50%)',
+    'Skull King',
+    'vence a Piratas y a todo lo demás, salvo a la Sirena.',
+  ],
   ['#5E1414', 'Pirata', 'vence a Sirenas y a todos los palos.'],
+  [
+    'linear-gradient(to bottom, #5E1414 50%, #F4E9CC 50%)',
+    'Tigresa',
+    'se juega como Pirata o como Huida.',
+  ],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],
   [
     '#3D7A34',

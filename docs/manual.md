@@ -2,8 +2,6 @@
 
 Juego de bazas con apuestas para 3 a 8 piratas (los bots ocupan asientos). Se juegan diez rondas. En cada una recibes una carta más que en la anterior, apuestas cuántas bazas vas a ganar y luego intentas ganar **exactamente** esas. Acertar da puntos; fallar los quita.
 
-Fuente de verdad para el código: [`config/skullking-rules.json`](../config/skullking-rules.json). Si este manual y el JSON no coinciden, manda el JSON. Casos de prueba: [`config/skullking-test-vectors.json`](../config/skullking-test-vectors.json).
-
 ---
 
 ## Las cartas (70)

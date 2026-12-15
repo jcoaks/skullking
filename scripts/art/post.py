@@ -132,7 +132,16 @@ def process(file: str) -> None:
             img = img.crop((max(0, x0 - m), max(0, y0 - m), min(img.width, x1 + m), min(img.height, y1 + m)))
         img.thumbnail(size_for(file), Image.LANCZOS)
     else:
+        full = img
         img = fit(img, size_for(file))
+        if file.startswith('cartas/'):
+            # Fine engraving turns to mush when the browser shrinks it to a 60–100 px card: crisp it
+            # up, and also export a small pre-sharpened copy (`-s`) that small cards load via srcset.
+            img = img.convert('RGB').filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+            small = fit(full.convert('RGB'), (220, 293)).filter(ImageFilter.UnsharpMask(radius=0.9, percent=90, threshold=1))
+            small_out = os.path.join(OUT, os.path.splitext(file)[0] + '-s.webp')
+            os.makedirs(os.path.dirname(small_out), exist_ok=True)
+            small.save(small_out, 'WEBP', quality=88, method=6)
     out = os.path.join(OUT, file)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if out.endswith('.png'):
@@ -141,7 +150,8 @@ def process(file: str) -> None:
             img = img.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
         img.save(out, optimize=True)
     else:
-        img.convert('RGBA' if keyed else 'RGB').save(out, 'WEBP', quality=80, method=6)
+        quality = 86 if file.startswith('cartas/') else 80
+        img.convert('RGBA' if keyed else 'RGB').save(out, 'WEBP', quality=quality, method=6)
     print(f'{file}: {os.path.getsize(out) // 1024} KB')
 
 

@@ -9,14 +9,15 @@ const ICONS: Record<string, string> = {
   jolly: 'M12 3a8 8 0 0 0-5 14v3h10v-3a8 8 0 0 0-5-14z M9 11h.01 M15 11h.01 M10 16v4 M14 16v4',
   pirate: 'M5 5l14 14 M19 5L5 19 M4 9l5-5 M20 9l-5-5',
   tigress:
-    'M4 4l4 3h8l4-3v8a8 8 0 0 1-16 0z M9 12h.01 M15 12h.01 M10 16l2 1 2-1 M12 17v2 M8 8l1 2 M16 8l-1 2',
+    'M5.2 8.5L4.5 3.5l4 2.3h7l4-2.3-.7 5c1 1.3 1.6 2.9 1.6 4.6 0 4.7-3.8 8-8.4 8s-8.4-3.3-8.4-8c0-1.7.6-3.3 1.6-4.6z M9 11.8h.01 M15 11.8h.01 M10.8 15h2.4L12 16.4z M12 16.4v1.2 M10.2 18c1 .7 2.6.7 3.6 0 M12 6v2.6 M9.6 6.6l.8 2.2 M14.4 6.6l-.8 2.2 M3.8 12.6l2.8.4 M4.3 15.3l2.6-.9 M20.2 12.6l-2.8.4 M19.7 15.3l-2.6-.9',
   skullking: 'M4 19h16 M4.5 16L3 7l5 4 4-7 4 7 5-4-1.5 9z',
   mermaid: 'M3 9c3-3 6 3 9 0s6 3 9 0 M3 15c3-3 6 3 9 0s6 3 9 0',
   escape: 'M5 21V4 M5 5h12l-3 4 3 4H5',
   loot: 'M6 4h12l4 6-10 11L2 10z M2 10h20 M9 4l-2 6 5 11 5-11-2-6',
   kraken:
     'M6 12V9a6 6 0 0 1 12 0v3 M6 12c0 4-1 6-3 8 M10 14c0 3 0 5-2 7 M14 14c0 3 0 5 2 7 M18 12c0 4 1 6 3 8 M10 9h.01 M14 9h.01',
-  whale: 'M2 14c0-4 3-7 8-7 6 0 11 2 12 6-3 5-14 6-20 1z M18 7c1-2 3-3 4-3-1 2-1 4-1 5 M8 11h.01',
+  whale:
+    'M2 13.5C2 9.8 4.8 8 9 8h4.5c2.6 0 4.3 1.4 5 3.4L19 13c-.9 2.4-3.4 4-7 4H6.2C3.8 17 2 15.6 2 13.5z M18.6 12.2c.7-1.6 1.9-2.8 3.4-3.2-.2 1.5-.8 2.7-1.6 3.6.8.7 1.4 1.8 1.6 3.2-1.5-.3-2.7-1.4-3.4-2.6 M6 11.2h.01 M3 14.6h4 M7.5 8V6 M7.5 6C7 4.6 6 3.8 5 3.6 M7.5 6c.5-1.4 1.5-2.2 2.5-2.4',
 };
 
 /** Illustration of a character card, framed by the colour of its kind (`apps/web/public/art`). */
@@ -121,6 +122,8 @@ export function Card({
           <img
             className="retrato"
             src={art(portrait)}
+            srcSet={`${art(portrait.replace('.webp', '-s.webp'))} 220w, ${art(portrait)} 360w`}
+            sizes={small ? '64px' : '96px'}
             alt=""
             draggable={false}
             onError={() => setBroken(true)}
@@ -129,7 +132,7 @@ export function Card({
           glyph
         )}
       </div>
-      <span className={`indice${card.kind === 'suit' ? '' : ' simbolo'}`} aria-hidden="true">
+      <span className="indice" aria-hidden="true">
         {card.kind === 'suit' ? card.rank : glyph}
       </span>
       {badge && (

@@ -67,6 +67,8 @@
       <li>Nuevos colores de palo: <strong>Loros verde</strong>, <strong>Cofres amarillo</strong> y <strong>Mapas morado claro</strong>.</li>
       <li>En cartas pequeñas el arte se ve más nítido (el zoom ya no es un <code>transform</code>, que emborronaba) y el símbolo de las especiales es más pequeño para no tapar la cara.</li>
       <li>El manual (página de Reglas) muestra las cartas dibujadas: una fila con cada tipo y cada ejemplo de baza con sus cartas y la ganadora marcada; también en Kraken, Ballena, Botín y los cinco piratas.</li>
+      <li>Ajustes tras revisarlo en producción: el número y el símbolo van en una franja propia encima de la ilustración (ya no tapan la cabeza del loro ni las caras) y todos los recuadros miden lo mismo; Tigresa mitad roja y mitad blanca (Pirata o Huida); Skull King en negro y dorado; Mapas en morado más oscuro; iconos nuevos de Ballena y Tigresa.</li>
+      <li>Nitidez: cada ilustración de carta tiene una copia pequeña afinada (<code>-s.webp</code>, 220 px) que las cartas cargan con <code>srcset</code>, y la grande también se afina al exportarla.</li>
       <li>Todas las medidas internas van en <code>em</code>: cada tamaño de carta (mano, mesa, móvil, chica) solo fija un <code>font-size</code>, así los cuatro tamaños no se desalinean.</li>
     </ul>
   </section>

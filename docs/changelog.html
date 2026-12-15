@@ -70,6 +70,7 @@
       <li>Ajustes tras revisarlo en producción: el número y el símbolo van en una franja propia encima de la ilustración (ya no tapan la cabeza del loro ni las caras) y todos los recuadros miden lo mismo; Tigresa mitad roja y mitad blanca (Pirata o Huida); Skull King en negro y dorado; Mapas en morado más oscuro; iconos nuevos de Ballena y Tigresa.</li>
       <li>Nitidez: cada ilustración de carta tiene una copia pequeña afinada (<code>-s.webp</code>, 220 px) que las cartas cargan con <code>srcset</code>, y la grande también se afina al exportarla.</li>
       <li>Cartas a sangre: la ilustración ocupa casi toda la carta (marco fino del color del tipo) y el número, el bono y el nombre van encima. Se retira la copia pequeña <code>-s.webp</code>, que se veía peor. Loro regenerado con la cabeza a media altura, lejos de la esquina del número. Tigresa dividida en diagonal, de esquina a esquina, con degradado de rojo a blanco.</li>
+      <li>Sin bordes a los lados: al exportar, cada ilustración se recorta justo por dentro del marco impreso que dibuja Gemini, así ninguna carta muestra la línea del marco ni el papel.</li>
       <li>Todas las medidas internas van en <code>em</code>: cada tamaño de carta (mano, mesa, móvil, chica) solo fija un <code>font-size</code>, así los cuatro tamaños no se desalinean.</li>
     </ul>
   </section>

@@ -132,6 +132,11 @@ def process(file: str) -> None:
             img = img.crop((max(0, x0 - m), max(0, y0 - m), min(img.width, x1 + m), min(img.height, y1 + m)))
         img.thumbnail(size_for(file), Image.LANCZOS)
     else:
+        if file.startswith('cartas/'):
+            # Gemini draws each card with a paper margin and a printed frame line (about 10% on the
+            # sides, 7% top, 6% bottom). Cut just past it so no stray edge shows inside the card.
+            w, h = img.size
+            img = img.crop((int(w * 0.12), int(h * 0.085), int(w * 0.88), int(h * 0.925)))
         img = fit(img, size_for(file))
         if file.startswith('cartas/'):
             # Fine engraving turns to mush when the browser shrinks it to a card: crisp it up a little.

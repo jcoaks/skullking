@@ -13,16 +13,25 @@ export function seatIndex(game: PlayerView, id: string): number {
 }
 
 /**
- * Position (1 = opens) of a player in the trick being played, or in the next one.
- * Known from the deal on: whoever sits after the dealer opens the first trick.
+ * Seat ids in the order they play the current trick, or the next one from the deal on: whoever
+ * sits after the dealer opens the first. While a closed trick is still on the table (and its
+ * pirate power is used) the order stays that of the trick, so the route does not reshuffle.
  */
-export function playOrder(game: PlayerView, id: string): number {
+export function turnOrder(game: PlayerView): string[] {
+  if ((game.phase === 'trick_done' || game.phase === 'power') && game.lastTrick) {
+    return game.lastTrick.plays.map((p) => p.playerId);
+  }
   const n = game.players.length;
   const leader = seatIndex(game, game.leaderId);
-  return ((seatIndex(game, id) - leader + n) % n) + 1;
+  return Array.from({ length: n }, (_, i) => game.players[(leader + i) % n]?.id ?? '');
 }
 
-/** Players sorted in the order they play the current (or next) trick. */
+/** Position (1 = opens) of a player in that order. */
+export function playOrder(game: PlayerView, id: string): number {
+  return turnOrder(game).indexOf(id) + 1;
+}
+
+/** Players sorted in that order. */
 export function inPlayOrder<T extends { id: string }>(game: PlayerView, players: T[]): T[] {
   return [...players].sort((a, b) => playOrder(game, a.id) - playOrder(game, b.id));
 }

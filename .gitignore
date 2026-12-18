@@ -17,3 +17,6 @@ assets-src/art/raw/
 __pycache__/
 .venv/
 *.tsbuildinfo
+
+# Material de referencia de terceros: no se sube
+cards/

@@ -66,17 +66,26 @@ function Breakdown({ row, game }: { row: RoundRow; game: PlayerView }) {
   );
 }
 
-export function HistoryTable({ view, game }: { view: RoomView; game: PlayerView }) {
+export function HistoryTable({
+  view,
+  game,
+  compact = false,
+}: {
+  view: RoomView;
+  game: PlayerView;
+  /** For the side drawer: no fixed width, only the round's points and the running total. */
+  compact?: boolean;
+}) {
   const players = game.players;
   return (
-    <div className="tabla">
-      <table style={{ minWidth: 120 + players.length * 110 }}>
+    <div className={`tabla${compact ? ' compacta' : ''}`}>
+      <table style={compact ? undefined : { minWidth: 120 + players.length * 110 }}>
         <thead>
           <tr>
             <th scope="col">Ronda</th>
             {players.map((p) => (
               <th scope="col" key={p.id}>
-                {seatName(view, p.id)}
+                {compact ? seatName(view, p.id).replace(/^Bot /, '') : seatName(view, p.id)}
               </th>
             ))}
           </tr>
@@ -84,7 +93,7 @@ export function HistoryTable({ view, game }: { view: RoomView; game: PlayerView 
         <tbody>
           {game.history.map((round) => (
             <tr key={round.round}>
-              <th scope="row">Ronda {round.round}</th>
+              <th scope="row">{compact ? round.round : `Ronda ${round.round}`}</th>
               {players.map((p) => {
                 const row = round.rows.find((r) => r.playerId === p.id);
                 return (
@@ -92,13 +101,15 @@ export function HistoryTable({ view, game }: { view: RoomView; game: PlayerView 
                     {row ? (
                       <>
                         {sign(row.delta)}
-                        <small
-                          style={{ display: 'block', fontWeight: 400, color: 'var(--apagado)' }}
-                        >
-                          apostó {row.bid} · ganó {row.won}
-                        </small>
+                        {!compact && (
+                          <small
+                            style={{ display: 'block', fontWeight: 400, color: 'var(--apagado)' }}
+                          >
+                            apostó {row.bid} · ganó {row.won}
+                          </small>
+                        )}
                         <small style={{ display: 'block', fontWeight: 700, color: 'var(--tinta)' }}>
-                          acumulado {row.total}
+                          {compact ? row.total : `acumulado ${row.total}`}
                         </small>
                       </>
                     ) : (

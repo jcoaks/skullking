@@ -4,13 +4,14 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Card } from './components/Card';
+import { Drawer } from './components/Panels';
 import { renderMarkdown } from './lib/markdown';
 import { clearSeat, loadSeat, saveSeat } from './lib/session';
 import { Home } from './screens/Home';
 import { Lobby } from './screens/Lobby';
 import { PowerPanel } from './screens/Power';
 import { Final, ScoreSheet } from './screens/Scores';
-import { Table } from './screens/Table';
+import { LogList, Table } from './screens/Table';
 import { reduceServerMessage, useRoom } from './store/room';
 import { makeGame, makeView } from './test-fixtures';
 
@@ -172,23 +173,53 @@ describe('Table', () => {
     const leader = pv.players.find((p) => p.id === pv.leaderId);
     const opens = screen.getByText('Abre la primera baza:', { exact: false });
     expect(opens).toHaveTextContent(pv.leaderId === pv.me ? 'tú' : (leader?.name ?? '?'));
-    // Every seat gets its place, 1º to 3º, and the chips follow that order.
-    for (const n of [1, 2, 3])
-      expect(screen.getAllByText(`Turno ${n} de 3`).length).toBeGreaterThan(0);
+    // The route lists every seat, me included, from the one who opens: 1º, 2º, 3º.
+    const route = [...document.querySelectorAll('.ruta-juego li')];
+    expect(route.map((li) => li.querySelector('.n-ruta')?.textContent)).toEqual(['1º', '2º', '3º']);
+    expect(route[0]).toHaveAttribute('data-testid', `rival-${pv.leaderId}`);
     const chips = [...document.querySelectorAll('.quien .n-orden')].map((el) => el.textContent);
     expect(chips).toEqual(['1º', '2º', '3º']);
   });
 
-  it('keeps the log closed and opens the score table in a dialog', async () => {
+  it('keeps the closed trick order on the route until the next trick starts', () => {
     const game = makeGame('playing');
     const view = makeView(game);
-    render(<Table view={view} game={view.game as NonNullable<typeof view.game>} />);
-    expect(screen.getByRole('log').closest('details')).not.toHaveAttribute('open');
-    await userEvent.click(screen.getByRole('button', { name: 'Ver tabla de puntos' }));
-    const dialog = screen.getByRole('dialog', { name: 'Tabla de puntos' });
-    expect(dialog).toHaveTextContent('Todavía no ha terminado ninguna ronda.');
-    await userEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
+    const pv = view.game as NonNullable<typeof view.game>;
+    pv.phase = 'trick_done';
+    pv.lastTrick = {
+      plays: [
+        { playerId: 'p3', card: parseCard('parrot-3') },
+        { playerId: 'p1', card: parseCard('parrot-9') },
+        { playerId: 'p2', card: parseCard('parrot-5') },
+      ],
+      winnerId: 'p1',
+      destroyed: false,
+      bonus: 0,
+      bonusItems: [],
+    };
+    pv.leaderId = 'p1'; // the winner opens the next one, but the route waits
+    render(<Table view={view} game={pv} />);
+    const ids = [...document.querySelectorAll('.ruta-juego li')].map((li) =>
+      li.getAttribute('data-testid'),
+    );
+    expect(ids).toEqual(['rival-p3', 'rival-p1', 'rival-p2']);
+  });
+
+  it('the side drawer is not modal and closes with Escape', async () => {
+    const game = makeGame('playing');
+    const view = makeView(game);
+    const onClose = vi.fn();
+    render(
+      <Drawer title="Bitácora" onClose={onClose}>
+        <LogList view={view} />
+      </Drawer>,
+    );
+    const drawer = screen.getByRole('complementary', { name: 'Bitácora' });
+    expect(drawer).not.toHaveAttribute('aria-modal');
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(within(drawer).getByRole('log')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalled();
   });
 
   it('plays a legal card on my turn and rejects the illegal ones', async () => {

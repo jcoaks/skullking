@@ -16,7 +16,10 @@ OUT = os.path.join(REPO, 'apps/web/public/art')
 
 # Final pixel size per category (about 2× the largest place it is drawn).
 SIZES = {
-    'cartas': (540, 765),  # the card's own 6:8.5 ratio, sharp on 2× screens
+    'cartas': (540, 765),
+    'cartas-pintadas': (540, 765),
+    'propuestas/b-fondo': (1376, 768),
+    'propuestas/b-portada': (1376, 768),  # the card's own 6:8.5 ratio, sharp on 2× screens
     'reverso': (320, 480),
     'palos': (192, 192),
     'avatares': (128, 128),
@@ -132,6 +135,11 @@ def process(file: str) -> None:
             img = img.crop((max(0, x0 - m), max(0, y0 - m), min(img.width, x1 + m), min(img.height, y1 + m)))
         img.thumbnail(size_for(file), Image.LANCZOS)
     else:
+        if file.startswith('cartas-pintadas/'):
+            # Painted art is full bleed: trim a hair off the edges, where the model sometimes fades
+            # to paper, and keep the subject; no frame line to remove.
+            w, h = img.size
+            img = img.crop((int(w * 0.02), int(h * 0.015), int(w * 0.98), int(h * 0.97)))
         if file.startswith('cartas/'):
             # Gemini draws each card with a paper margin and a printed frame line (about 10% on the
             # sides, 7% top, 6% bottom). Cut just past it so no stray edge shows inside the card.
@@ -143,7 +151,10 @@ def process(file: str) -> None:
             # contrast and some sharpening keep the lines crisp.
             img = ImageEnhance.Contrast(img.convert('RGB')).enhance(1.08)
             img = img.filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2))
-    out = os.path.join(OUT, file)
+    # Painted cards replace the engraved ones under cartas/; the chart art goes to mesa/ and inicio/.
+    out = os.path.join(OUT, file.replace('cartas-pintadas/', 'cartas/')
+                       .replace('propuestas/b-fondo', 'mesa/carta-fondo')
+                       .replace('propuestas/b-portada', 'inicio/portada-carta'))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if out.endswith('.png'):
         if file.startswith(('mesa/rosa', 'estados/')):
@@ -151,7 +162,7 @@ def process(file: str) -> None:
             img = img.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
         img.save(out, optimize=True)
     else:
-        quality = 92 if file.startswith('cartas/') else 80
+        quality = 92 if file.startswith(('cartas/', 'cartas-pintadas/')) else 84
         img.convert('RGBA' if keyed else 'RGB').save(out, 'WEBP', quality=quality, method=6)
     print(f'{file}: {os.path.getsize(out) // 1024} KB')
 

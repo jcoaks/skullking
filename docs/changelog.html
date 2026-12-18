@@ -52,6 +52,33 @@
   </div>
 
   <section class="entrada">
+    <header><h2>18 de diciembre de 2026 · tarde</h2><span class="eti">Diseño «Carta náutica» y cartas pintadas</span></header>
+
+    <h3><span class="tag ui">Interfaz</span> Diseño «Carta náutica»</h3>
+    <ul>
+      <li>Toda la app pasa a tinta azul y lacre sobre una carta náutica: fondo y portada nuevos (Gemini), títulos en <strong>Pirata One</strong>, texto en <strong>Spectral</strong>. Los números van en Spectral negrita (los de Pirata One se confundían) y las cartas conservan su tipografía.</li>
+      <li>El tapete verde es ahora un cartucho de pergamino.</li>
+      <li><strong>Ruta de turnos</strong> arriba de la mesa: todos los jugadores, tú incluido, en el orden en que juegan la baza (1º abre), con bazas ganadas / apuesta. Mientras la baza cerrada sigue en la mesa, el orden no cambia.</li>
+      <li><strong>Tabla de puntos</strong> y <strong>Bitácora</strong> pasan al menú superior y se abren en un cajón lateral que no cierra la mesa: se puede seguir jugando con él abierto. En el móvil van en una barra inferior (Mesa, Puntos, Bitácora, Reglas).</li>
+      <li>La columna derecha queda con el Marcador (y lo apostado) y «Qué carta gana».</li>
+      <li>Barras de cuenta atrás en las pausas automáticas: apuestas reveladas (8 s) y baza cerrada (5 s). El servidor envía <code>autoAdvance</code> con el momento y la duración de la pausa.</li>
+      <li>Portada: el galeón sobre la carta ocupa toda la pantalla y el formulario queda a la izquierda.</li>
+    </ul>
+
+    <h3><span class="tag ui">Arte</span> Cartas pintadas</h3>
+    <ul>
+      <li>Las 18 ilustraciones de carta pasan de grabado a <strong>pintura semirrealista</strong> propia, generadas solo a partir de texto con la Sirena como referencia de estilo. Se repitieron tres: Rascal (bloqueada por los dados), el mapa (tenía letras) y Rosie (borde blanco).</li>
+      <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
+      <li>Carta con el diseño de la maqueta: ilustración a sangre dentro de un borde del color del tipo, degradado hacia ese color al pie, número grande en Pirata One con el palo debajo; los personajes llevan solo su nombre centrado.</li>
+    </ul>
+
+    <h3><span class="tag ui">Interfaz</span> Jugar una carta</h3>
+    <ul>
+      <li>Al jugar, tu carta sale de la mano, se agranda sobre la mesa durante medio segundo para verla bien y se coloca en su sitio de la baza. Si la baza ya se cerró, se desvanece. Con «reducir movimiento» del sistema, no se anima.</li>
+    </ul>
+  </section>
+
+  <section class="entrada">
     <header><h2>18 de diciembre de 2026</h2><span class="eti">Orden de juego y pausas más largas</span></header>
 
     <h3><span class="tag ui">Interfaz</span> Quién abre y en qué orden se juega</h3>
@@ -201,10 +228,148 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">44 peticiones a Gemini (44 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">67 peticiones a Gemini (66 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Prueba pintada · Pirata Rosie</b><br><code>cartas-pintadas/pirata-rosie.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas de pirata</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:08:42 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Half-length portrait of a pirate ship's cook, a fierce young woman with flame-red hair tied up under a faded green bandana, freckles, icy pale blue eyes and a defiant grin. Flour-dusted apron over a battered navy pirate coat with brass buttons, a steaming meat pie in one hand and a rolling pin held like a cutlass in the other. Behind her a ship's galley: a blazing brick oven, hanging copper pots, garlic and a lantern, warm orange firelight against cool blue shadows. Centered vertical composition, head in the upper third, the painting continues all the way to every edge, no white or paper area, no vignette to white.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Palo · Mapas</b><br><code>cartas-pintadas/palo-mapas.webp</code><br><span class="uso">Ilustración de las cartas de Mapas (1–14) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:08:34 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>(The map shows only drawings: islands, dotted routes, a red X, sea monsters. Absolutely no writing, labels or letters anywhere on it.) An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Rascal de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:08:24 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Half-length portrait of a cheerful, roguish pirate with a feathered tricorn hat, a neat moustache and a confident wink, flipping a single gold doubloon into the air with his thumb, a green parrot on his shoulder. Rich burgundy coat with gold trim, lantern-lit tavern of a harbour behind him. Charming, lucky, a little mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Palo · Loros</b><br><code>cartas-pintadas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:44 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A large green pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; bright leaf-green feathers with touches of teal and yellow. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Palo · Mapas</b><br><code>cartas-pintadas/palo-mapas.webp</code><br><span class="uso">Ilustración de las cartas de Mapas (1–14) (estilo pintado)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:07:35 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Ballena Blanca</b><br><code>cartas-pintadas/ballena.webp</code><br><span class="uso">Módulo Ballena Blanca (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine lines. Majestic, calm, pale cream against deep sea green. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Kraken</b><br><code>cartas-pintadas/kraken.webp</code><br><span class="uso">Módulo Kraken (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:19 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, towering dark waves. Terrifying, dramatic, dark blue and deep sea tones. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Botín (variante B)</b><br><code>cartas-pintadas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:11 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Botín (variante A)</b><br><code>cartas-pintadas/botin-a.webp</code><br><span class="uso">Módulo Botín (2 cartas) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:03 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Huida</b><br><code>cartas-pintadas/huida.webp</code><br><span class="uso">Carta Huida (5 cartas) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:54 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Sirena (variante B)</b><br><code>cartas-pintadas/sirena-b.webp</code><br><span class="uso">Segunda carta Sirena, con otra pose (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:45 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a mermaid sitting alone on a rock under a full moon, singing with her head tilted back, long wavy hair with a little coral in it, a scaled tail curling over the rock into calm water, a lost pirate hat floating on the waves beside the rock. No fish, no birds, no creatures, nothing flying in the air: only the mermaid, the rock, the sea and the moon. Dreamy, mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Tigresa</b><br><code>cartas-pintadas/tigresa.webp</code><br><span class="uso">Carta Tigresa (se juega como Pirata o Huida) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:35 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a tiger-woman pirate: a fierce tigress with bold stripes wearing a bandana and a cutlass in one hand and a small white flag in the other, her pose split between attack and retreat. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Harry el Gigante</b><br><code>cartas-pintadas/pirata-harry.webp</code><br><span class="uso">Carta Pirata (poder: sube o baja la apuesta) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:28 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a gigantic gentle pirate, taller than the ship's mast, with huge shoulders and a tiny hat, holding a ship's anchor like a walking stick, small sailors dwarfed beside him. Friendly, enormous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Juanita Jade</b><br><code>cartas-pintadas/pirata-juanita.webp</code><br><span class="uso">Carta Pirata (poder: ve cartas sin repartir) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:20 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a pirate fortune-teller standing on the deck of a pirate ship: a woman pirate in a battered tricorn hat with a feather, a long buccaneer coat with brass buttons, gold hoop earrings and jade beads. She holds a glowing crystal ball with BOTH hands at chest height; a tiny ship is visible inside it. Her cutlass is sheathed in a leather scabbard that hangs from her belt at her hip, clearly attached. Nothing floats in the air: every object is held or worn. Ropes, rigging and a stormy sea behind her. Mysterious but clearly a swashbuckling pirate. Anatomically correct hands. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Rascal de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag mal">no_image</span><br><span class="eti">2026-12-18 22:06:12 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a cheerful rogue pirate gambler with a feathered hat, tossing a gold coin in one hand and holding a pair of dice in the other, a parrot on his shoulder. Mischievous, lucky. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details><p class="nota">['PROHIBITED_CONTENT']</p></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bendt el Bandido</b><br><code>cartas-pintadas/pirata-bendt.webp</code><br><span class="uso">Carta Pirata (poder: roba 2 y descarta 2) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:04 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of a sly male pirate bandit with an eye patch and a pencil moustache, fanning out a handful of playing cards behind his back with a crooked grin, a stolen purse at his hip. Cunning, theatrical. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Skull King</b><br><code>cartas-pintadas/skullking.webp</code><br><span class="uso">Carta Skull King (1 carta) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:05:56 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him with towering waves. Imposing, regal, a little absurd. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Prueba pintada · Palo Jolly Roger</b><br><code>cartas-pintadas/palo-jolly.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas numeradas de Jolly Roger, el triunfo (1–14)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:01:39 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>No people. A tattered black pirate flag with a white skull and two crossed cutlasses, snapping in a strong wind at the top of a mast, seen from slightly below. Dark storm clouds split by a shaft of golden light, lightning far away, rigging and ropes framing the flag, sea spray. Mostly black, charcoal and stormy grey with small warm gold highlights: powerful and ominous, clearly the strongest suit. The flag is the clear subject, in the upper and middle part of the image; the lower-left corner is calm, dark cloud with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Prueba pintada · Palo Cofres</b><br><code>cartas-pintadas/palo-cofres.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas numeradas de Cofres (1–14)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:01:31 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Still life, no people. A sturdy treasure chest bound with brass bands and a heavy padlock, its lid slightly ajar with warm golden light spilling out, standing on the sunlit wooden deck of a ship among barrels and coiled rope, a few gold coins and a pearl necklace scattered on the planks. Dominant warm yellow and gold palette with deep brown shadows, a strip of blue sea and white sails behind. The chest is the clear subject, in the upper and middle part of the image; the lower-left corner is calm, darker planks with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Prueba pintada · Sirena</b><br><code>cartas-pintadas/sirena-a.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas de Sirena</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 21:58:31 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4</td>
+  <td><details><summary>Ver prompt</summary><pre>A mermaid rising waist-deep from a turquoise sea at dusk, long wet dark-copper hair with strands of seaweed and small shells, green-gold eyes and a sly, knowing smile. Her shimmering teal and violet scaled tail curls out of the water behind her. In her hands she turns a sunken king's tarnished gold crown, studying it with amusement. Behind her a distant shipwreck on rocks and a low amber sun, spray and glittering reflections on the waves. Beautiful and a little dangerous. Centered vertical composition, head in the upper third, calm water at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Prueba pintada · Pirata Rosie</b><br><code>cartas-pintadas/pirata-rosie.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas de pirata</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 21:58:23 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4</td>
+  <td><details><summary>Ver prompt</summary><pre>Half-length portrait of a pirate ship's cook, a fierce young woman with flame-red hair tied up under a faded green bandana, freckles, icy pale blue eyes and a defiant grin. Flour-dusted apron over a battered navy pirate coat with brass buttons, a steaming meat pie in one hand and a rolling pin held like a cutlass in the other. Behind her a ship's galley: a blazing brick oven, hanging copper pots, garlic and a lantern, warm orange firelight against cool blue shadows. Centered vertical composition, head in the upper third, some calm space at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Propuesta B · Portada</b><br><code>propuestas/b-portada.webp</code><br><span class="uso">Ilustración de la pantalla de inicio en la propuesta B</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 21:52:56 UTC</span><br><code>gemini-3.1-flash-image</code> · 16:9</td>
+  <td><details><summary>Ver prompt</summary><pre>A three-masted pirate galleon under full sail crossing an engraved sea chart, seen from three-quarters, its black flag drawn in red ink. Behind it a dotted course line curves across the chart toward a small island marked with a red X. Stylised engraved waves, a sea serpent's coils breaking the water far in the distance, a large ornate compass rose in the upper-left. Composition weighted to the right half; the left third stays mostly plain parchment for a title. Landscape, full bleed, no border.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Propuesta B · Fondo carta náutica</b><br><code>propuestas/b-fondo.webp</code><br><span class="uso">Fondo de toda la app en la propuesta B (carta náutica)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 21:52:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 16:9</td>
+  <td><details><summary>Ver prompt</summary><pre>A very quiet, low-contrast background sheet of an old sea chart. Faint rhumb lines radiating from two small compass roses placed near the left and right edges, a pale lat/long grid, a fragment of coastline with tiny engraved hills only along the bottom-left corner and the top-right corner, a few faint depth soundings drawn as dots, gentle paper stains and fold creases. The whole middle area must stay almost empty and light so text and cards can sit on top. Ink lines thin and pale (about 20% strength). Landscape, full bleed, no border, no frame.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><img src="../apps/web/public/art/cartas/palo-loros.webp" alt="" loading="lazy"></td>
   <td><b>Palo · Loros</b><br><code>cartas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14)</span></td>

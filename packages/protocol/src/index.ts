@@ -147,6 +147,11 @@ export interface RoomView {
   paused: PauseView | null;
   /** Epoch ms at which the bid, turn or score-sheet timer runs out, if there is one. */
   deadline: number | null;
+  /**
+   * When the table moves on by itself after the revealed bids or a closed trick: epoch ms and
+   * the pause's full length, to draw a countdown. Null otherwise.
+   */
+  autoAdvance?: { at: number; totalMs: number } | null;
   /** Server clock when this view was built, to correct clock drift. */
   now: number;
   game: PlayerView | null;

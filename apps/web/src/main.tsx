@@ -1,12 +1,8 @@
-import '@fontsource/alegreya/400.css';
-import '@fontsource/alegreya/400-italic.css';
-import '@fontsource/alegreya/500.css';
-import '@fontsource/alegreya/700.css';
-import '@fontsource/alegreya-sc/500.css';
-import '@fontsource/alegreya-sc/700.css';
-import '@fontsource/grenze-gotisch/500.css';
-import '@fontsource/grenze-gotisch/700.css';
-import '@fontsource/grenze-gotisch/900.css';
+import '@fontsource/pirata-one/400.css';
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/spectral/600.css';
+import '@fontsource/spectral/700.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';

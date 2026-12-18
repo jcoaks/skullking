@@ -1,6 +1,7 @@
 import { roomCodeSchema } from '@skullking/protocol';
 import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Drawer, PanelButton, PanelIcon, type PanelId } from '../components/Panels';
 import { Shell } from '../components/Shell';
 import { clock, Dialog } from '../components/ui';
 import { ApiError, fetchRoomInfo } from '../lib/api';
@@ -8,8 +9,8 @@ import { loadName, loadSeat, saveName } from '../lib/session';
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 import { Lobby } from './Lobby';
-import { Final, ScoreSheet } from './Scores';
-import { Table } from './Table';
+import { Final, HistoryTable, ScoreSheet } from './Scores';
+import { LogList, Table } from './Table';
 
 export function RoomPage() {
   const params = useParams();
@@ -189,6 +190,8 @@ function RoomScreen({ link }: { link: string }) {
   const leave = useRoom((s) => s.leave);
   const navigate = useNavigate();
   const [confirm, setConfirm] = useState(false);
+  const [panel, setPanel] = useState<PanelId | null>(null);
+  const toggle = (id: PanelId) => setPanel((open) => (open === id ? null : id));
 
   useTurnTitle(view);
 
@@ -201,6 +204,7 @@ function RoomScreen({ link }: { link: string }) {
   if (!view) return null;
   const game = view.game;
   const playing = view.status !== 'lobby';
+  const atTable = !!game && playing;
 
   return (
     <Shell
@@ -215,7 +219,23 @@ function RoomScreen({ link }: { link: string }) {
               Ronda {game.round}/{game.rounds}
             </span>
           )}
-          <a className="btn sec peq" href="/reglas" target="_blank" rel="noreferrer">
+          {atTable && (
+            <>
+              <PanelButton id="puntos" open={panel === 'puntos'} onToggle={toggle}>
+                Tabla de puntos
+              </PanelButton>
+              <PanelButton id="bitacora" open={panel === 'bitacora'} onToggle={toggle}>
+                Bitácora <span className="cuantas">({view.log.length})</span>
+              </PanelButton>
+            </>
+          )}
+          <a
+            className={atTable ? 'btn-panel' : 'btn sec peq'}
+            href="/reglas"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {atTable && <PanelIcon id="reglas" />}
             Reglas
           </a>
           <button type="button" className="btn sec peq" onClick={() => setConfirm(true)}>
@@ -245,6 +265,45 @@ function RoomScreen({ link }: { link: string }) {
         )}
         {game && view.status === 'game_over' && <Final view={view} game={game} />}
       </main>
+
+      {atTable && game && panel === 'puntos' && (
+        <Drawer
+          title="Tabla de puntos"
+          wide={game.players.length > 4}
+          onClose={() => setPanel(null)}
+        >
+          {game.history.length === 0 ? (
+            <p>Todavía no ha terminado ninguna ronda.</p>
+          ) : (
+            <HistoryTable view={view} game={game} compact />
+          )}
+        </Drawer>
+      )}
+      {atTable && panel === 'bitacora' && (
+        <Drawer title="Bitácora" onClose={() => setPanel(null)}>
+          <LogList view={view} />
+        </Drawer>
+      )}
+      {atTable && (
+        <nav className="barra-movil" aria-label="Secciones de la mesa">
+          <button type="button" aria-pressed={panel === null} onClick={() => setPanel(null)}>
+            Mesa
+          </button>
+          <button type="button" aria-pressed={panel === 'puntos'} onClick={() => toggle('puntos')}>
+            Puntos
+          </button>
+          <button
+            type="button"
+            aria-pressed={panel === 'bitacora'}
+            onClick={() => toggle('bitacora')}
+          >
+            Bitácora
+          </button>
+          <a href="/reglas" target="_blank" rel="noreferrer">
+            Reglas
+          </a>
+        </nav>
+      )}
 
       {confirm && (
         <Dialog title="¿Salir de la sala?" onClose={() => setConfirm(false)}>

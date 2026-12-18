@@ -91,6 +91,8 @@ export interface RoomState {
   botDueAt: number | null;
   /** When the bid/turn timer of the humans (or the score sheet) runs out. */
   humanDeadline: number | null;
+  /** Full length of the automatic pause `botDueAt` ends (reveal or closed trick), for the countdown. */
+  autoPauseMs?: number | null;
   /** Time left on `humanDeadline` when the game paused, given back on resume. Absent in old rooms. */
   deadlineLeftMs?: number | null;
   log: LogEntry[];
@@ -639,6 +641,7 @@ function schedule(state: RoomState, before: GameState | null, ctx: Context, forc
 
   let botDue: number | null = null;
   let humanTimer: number | null = null; // seconds, restarted when the phase or turn changes
+  let autoPause: number | null = null;
   const turnId = game.phase === 'playing' ? turnPlayer(game).id : null;
   const changed =
     force ||
@@ -657,6 +660,7 @@ function schedule(state: RoomState, before: GameState | null, ctx: Context, forc
     }
     case 'bids_revealed':
       botDue = now + t.revealMs;
+      autoPause = t.revealMs;
       break;
     case 'playing':
       if (turnId && playerIsBot(state, turnId)) botDue = now + t.botPlayMs;
@@ -664,6 +668,7 @@ function schedule(state: RoomState, before: GameState | null, ctx: Context, forc
       break;
     case 'trick_done':
       botDue = now + t.trickMs;
+      autoPause = t.trickMs;
       break;
     case 'power': {
       const owner = game.pendingPower?.playerId ?? '';
@@ -680,6 +685,7 @@ function schedule(state: RoomState, before: GameState | null, ctx: Context, forc
   }
 
   state.botDueAt = botDue;
+  state.autoPauseMs = autoPause;
   const humanPending =
     game.phase === 'bidding'
       ? game.players.some((p) => !p.bot && game.bids[p.id] === null)
@@ -690,6 +696,15 @@ function schedule(state: RoomState, before: GameState | null, ctx: Context, forc
           : game.phase === 'playing' && turnId !== null && !playerIsBot(state, turnId);
   if (!humanPending || humanTimer === null) state.humanDeadline = null;
   else if (changed || state.humanDeadline === null) state.humanDeadline = now + humanTimer * 1000;
+}
+
+/** The automatic pause after the reveal or a closed trick, for the client's countdown. */
+function autoAdvanceOf(state: RoomState): { at: number; totalMs: number } | null {
+  const phase = state.game?.phase;
+  if (state.pausedAt !== null || state.botDueAt === null) return null;
+  if (phase !== 'bids_revealed' && phase !== 'trick_done') return null;
+  const fallback = phase === 'bids_revealed' ? REVEAL_PAUSE_MS : TRICK_PAUSE_MS;
+  return { at: state.botDueAt, totalMs: state.autoPauseMs ?? fallback };
 }
 
 /** Runs everything that is due: bot moves, automatic steps and expired human timers. */
@@ -874,6 +889,7 @@ export function roomViewFor(state: RoomState, playerId: string, now: number): Ro
             canEndAt: state.pausedAt + DISCONNECT_END_AFTER_MS,
           },
     deadline: state.pausedAt === null ? state.humanDeadline : null,
+    autoAdvance: autoAdvanceOf(state),
     now,
     game: state.game && inGame ? viewFor(state.game, playerId) : null,
     log: state.log.slice(-60),

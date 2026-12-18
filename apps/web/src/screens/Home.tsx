@@ -1,48 +1,9 @@
 import { NAME_MAX, ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '@skullking/protocol';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Card } from '../components/Card';
 import { Shell } from '../components/Shell';
 import { ApiError, createRoom } from '../lib/api';
 import { loadName, saveName, saveSeat } from '../lib/session';
-
-const FAN = [
-  { id: 'mermaid-1', kind: 'mermaid' },
-  { id: 'jolly-14', kind: 'suit', suit: 'jolly', rank: 14 },
-  { id: 'skullking', kind: 'skullking' },
-  { id: 'pirate-rosie', kind: 'pirate', pirate: 'rosie' },
-] as const;
-const FAN_STYLE = [
-  { transform: 'rotate(-16deg) translateY(16px)' },
-  { marginLeft: -26, transform: 'rotate(-5deg)' },
-  { marginLeft: -26, transform: 'rotate(6deg)' },
-  { marginLeft: -26, transform: 'rotate(17deg) translateY(18px)' },
-];
-
-/** Hero art; the card fan stays as the fallback when the image cannot load. */
-function Cover() {
-  const [broken, setBroken] = useState(false);
-  if (!broken) {
-    return (
-      <img
-        className="portada"
-        src="/art/inicio/portada.webp"
-        alt=""
-        aria-hidden="true"
-        onError={() => setBroken(true)}
-      />
-    );
-  }
-  return (
-    <div className="abanico-inicio" aria-hidden="true">
-      {FAN.map((card, i) => (
-        <div key={card.id} style={FAN_STYLE[i]}>
-          <Card card={card} />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function Home() {
   const navigate = useNavigate();
@@ -152,8 +113,9 @@ export function Home() {
               </form>
             </div>
           </div>
-          <Cover />
         </div>
+        {/* The galleon on the chart, full bleed behind the page (decorative). */}
+        <div className="fondo-portada" aria-hidden="true" />
       </main>
     </Shell>
   );

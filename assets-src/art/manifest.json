@@ -1482,5 +1482,787 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "propuestas/b-fondo.webp",
+    "name": "Propuesta B · Fondo carta náutica",
+    "use": "Fondo de toda la app en la propuesta B (carta náutica)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "16:9",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: engraved line work, fine hatching, two-colour print in navy ink #1C2B36 and wax-seal red #7A1F14 on warm parchment #E8DCC0, no gradients, no soft glow, no photorealism, no 3D render. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A very quiet, low-contrast background sheet of an old sea chart. Faint rhumb lines radiating from two small compass roses placed near the left and right edges, a pale lat/long grid, a fragment of coastline with tiny engraved hills only along the bottom-left corner and the top-right corner, a few faint depth soundings drawn as dots, gentle paper stains and fold creases. The whole middle area must stay almost empty and light so text and cards can sit on top. Ink lines thin and pale (about 20% strength). Landscape, full bleed, no border, no frame.",
+    "ref": null,
+    "at": "2026-12-18T21:52:48+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/propuestas/b-fondo.jpg",
+    "seconds": 7.5,
+    "usage": {
+      "promptTokenCount": 232,
+      "candidatesTokenCount": 1423,
+      "totalTokenCount": 1655,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 232
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "propuestas/b-portada.webp",
+    "name": "Propuesta B · Portada",
+    "use": "Ilustración de la pantalla de inicio en la propuesta B",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "16:9",
+    "prompt": "Original illustration in the style of an antique nautical chart printed in ink on aged parchment: engraved line work, fine hatching, two-colour print in navy ink #1C2B36 and wax-seal red #7A1F14 on warm parchment #E8DCC0, no gradients, no soft glow, no photorealism, no 3D render. Original design, not based on any existing card game or franchise. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A three-masted pirate galleon under full sail crossing an engraved sea chart, seen from three-quarters, its black flag drawn in red ink. Behind it a dotted course line curves across the chart toward a small island marked with a red X. Stylised engraved waves, a sea serpent's coils breaking the water far in the distance, a large ornate compass rose in the upper-left. Composition weighted to the right half; the left third stays mostly plain parchment for a title. Landscape, full bleed, no border.",
+    "ref": null,
+    "at": "2026-12-18T21:52:56+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/propuestas/b-portada.jpg",
+    "seconds": 9.9,
+    "usage": {
+      "promptTokenCount": 216,
+      "candidatesTokenCount": 1561,
+      "totalTokenCount": 1777,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 216
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rosie.webp",
+    "name": "Prueba pintada · Pirata Rosie",
+    "use": "Prueba de estilo pintado para las cartas de pirata",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Half-length portrait of a pirate ship's cook, a fierce young woman with flame-red hair tied up under a faded green bandana, freckles, icy pale blue eyes and a defiant grin. Flour-dusted apron over a battered navy pirate coat with brass buttons, a steaming meat pie in one hand and a rolling pin held like a cutlass in the other. Behind her a ship's galley: a blazing brick oven, hanging copper pots, garlic and a lantern, warm orange firelight against cool blue shadows. Centered vertical composition, head in the upper third, some calm space at the bottom of the image.",
+    "ref": null,
+    "at": "2026-12-18T21:58:23+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rosie.jpg",
+    "seconds": 8.7,
+    "usage": {
+      "promptTokenCount": 243,
+      "candidatesTokenCount": 1609,
+      "totalTokenCount": 1852,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 243
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/sirena-a.webp",
+    "name": "Prueba pintada · Sirena",
+    "use": "Prueba de estilo pintado para las cartas de Sirena",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A mermaid rising waist-deep from a turquoise sea at dusk, long wet dark-copper hair with strands of seaweed and small shells, green-gold eyes and a sly, knowing smile. Her shimmering teal and violet scaled tail curls out of the water behind her. In her hands she turns a sunken king's tarnished gold crown, studying it with amusement. Behind her a distant shipwreck on rocks and a low amber sun, spray and glittering reflections on the waves. Beautiful and a little dangerous. Centered vertical composition, head in the upper third, calm water at the bottom of the image.",
+    "ref": null,
+    "at": "2026-12-18T21:58:31+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "seconds": 6.5,
+    "usage": {
+      "promptTokenCount": 235,
+      "candidatesTokenCount": 1555,
+      "totalTokenCount": 1790,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 235
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/palo-cofres.webp",
+    "name": "Prueba pintada · Palo Cofres",
+    "use": "Prueba de estilo pintado para las cartas numeradas de Cofres (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Still life, no people. A sturdy treasure chest bound with brass bands and a heavy padlock, its lid slightly ajar with warm golden light spilling out, standing on the sunlit wooden deck of a ship among barrels and coiled rope, a few gold coins and a pearl necklace scattered on the planks. Dominant warm yellow and gold palette with deep brown shadows, a strip of blue sea and white sails behind. The chest is the clear subject, in the upper and middle part of the image; the lower-left corner is calm, darker planks with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:01:31+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-cofres.jpg",
+    "seconds": 8.0,
+    "usage": {
+      "promptTokenCount": 519,
+      "candidatesTokenCount": 1463,
+      "totalTokenCount": 1982,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 261
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/palo-jolly.webp",
+    "name": "Prueba pintada · Palo Jolly Roger",
+    "use": "Prueba de estilo pintado para las cartas numeradas de Jolly Roger, el triunfo (1–14)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: No people. A tattered black pirate flag with a white skull and two crossed cutlasses, snapping in a strong wind at the top of a mast, seen from slightly below. Dark storm clouds split by a shaft of golden light, lightning far away, rigging and ropes framing the flag, sea spray. Mostly black, charcoal and stormy grey with small warm gold highlights: powerful and ominous, clearly the strongest suit. The flag is the clear subject, in the upper and middle part of the image; the lower-left corner is calm, dark cloud with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:01:39+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-jolly.jpg",
+    "seconds": 7.7,
+    "usage": {
+      "promptTokenCount": 520,
+      "candidatesTokenCount": 1454,
+      "totalTokenCount": 1974,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 262
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/skullking.webp",
+    "name": "Pintada · Skull King",
+    "use": "Carta Skull King (1 carta) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him with towering waves. Imposing, regal, a little absurd. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:05:56+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/skullking.jpg",
+    "seconds": 8.5,
+    "usage": {
+      "promptTokenCount": 485,
+      "candidatesTokenCount": 1517,
+      "totalTokenCount": 2002,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 227
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-bendt.webp",
+    "name": "Pintada · Pirata · Bendt el Bandido",
+    "use": "Carta Pirata (poder: roba 2 y descarta 2) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a sly male pirate bandit with an eye patch and a pencil moustache, fanning out a handful of playing cards behind his back with a crooked grin, a stolen purse at his hip. Cunning, theatrical. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:04+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-bendt.jpg",
+    "seconds": 8.1,
+    "usage": {
+      "promptTokenCount": 466,
+      "candidatesTokenCount": 1544,
+      "totalTokenCount": 2010,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 208
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rascal.webp",
+    "name": "Pintada · Pirata · Rascal de Roatán",
+    "use": "Carta Pirata (poder: apuesta lateral) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a cheerful rogue pirate gambler with a feathered hat, tossing a gold coin in one hand and holding a pair of dice in the other, a parrot on his shoulder. Mischievous, lucky. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:12+00:00",
+    "status": "no_image",
+    "error": "['PROHIBITED_CONTENT']",
+    "seconds": 7.4,
+    "usage": {
+      "promptTokenCount": 463,
+      "totalTokenCount": 463,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 205
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-juanita.webp",
+    "name": "Pintada · Pirata · Juanita Jade",
+    "use": "Carta Pirata (poder: ve cartas sin repartir) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a pirate fortune-teller standing on the deck of a pirate ship: a woman pirate in a battered tricorn hat with a feather, a long buccaneer coat with brass buttons, gold hoop earrings and jade beads. She holds a glowing crystal ball with BOTH hands at chest height; a tiny ship is visible inside it. Her cutlass is sheathed in a leather scabbard that hangs from her belt at her hip, clearly attached. Nothing floats in the air: every object is held or worn. Ropes, rigging and a stormy sea behind her. Mysterious but clearly a swashbuckling pirate. Anatomically correct hands. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:20+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-juanita.jpg",
+    "seconds": 7.9,
+    "usage": {
+      "promptTokenCount": 552,
+      "candidatesTokenCount": 1479,
+      "totalTokenCount": 2031,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 294
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-harry.webp",
+    "name": "Pintada · Pirata · Harry el Gigante",
+    "use": "Carta Pirata (poder: sube o baja la apuesta) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a gigantic gentle pirate, taller than the ship's mast, with huge shoulders and a tiny hat, holding a ship's anchor like a walking stick, small sailors dwarfed beside him. Friendly, enormous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:28+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-harry.jpg",
+    "seconds": 7.9,
+    "usage": {
+      "promptTokenCount": 467,
+      "candidatesTokenCount": 1532,
+      "totalTokenCount": 1999,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 209
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/tigresa.webp",
+    "name": "Pintada · Tigresa",
+    "use": "Carta Tigresa (se juega como Pirata o Huida) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a tiger-woman pirate: a fierce tigress with bold stripes wearing a bandana and a cutlass in one hand and a small white flag in the other, her pose split between attack and retreat. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:35+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/tigresa.jpg",
+    "seconds": 9.4,
+    "usage": {
+      "promptTokenCount": 464,
+      "candidatesTokenCount": 1586,
+      "totalTokenCount": 2050,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 206
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/sirena-b.webp",
+    "name": "Pintada · Sirena (variante B)",
+    "use": "Segunda carta Sirena, con otra pose (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Portrait of a mermaid sitting alone on a rock under a full moon, singing with her head tilted back, long wavy hair with a little coral in it, a scaled tail curling over the rock into calm water, a lost pirate hat floating on the waves beside the rock. No fish, no birds, no creatures, nothing flying in the air: only the mermaid, the rock, the sea and the moon. Dreamy, mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:45+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/sirena-b.jpg",
+    "seconds": 8.8,
+    "usage": {
+      "promptTokenCount": 509,
+      "candidatesTokenCount": 1467,
+      "totalTokenCount": 1976,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 251
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/huida.webp",
+    "name": "Pintada · Huida",
+    "use": "Carta Huida (5 cartas) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:06:54+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/huida.jpg",
+    "seconds": 9.5,
+    "usage": {
+      "promptTokenCount": 461,
+      "candidatesTokenCount": 1528,
+      "totalTokenCount": 1989,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 203
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/botin-a.webp",
+    "name": "Pintada · Botín (variante A)",
+    "use": "Módulo Botín (2 cartas) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:03+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/botin-a.jpg",
+    "seconds": 7.7,
+    "usage": {
+      "promptTokenCount": 461,
+      "candidatesTokenCount": 1603,
+      "totalTokenCount": 2064,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 203
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/botin-b.webp",
+    "name": "Pintada · Botín (variante B)",
+    "use": "Segunda carta de Botín (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:11+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/botin-b.jpg",
+    "seconds": 8.2,
+    "usage": {
+      "promptTokenCount": 451,
+      "candidatesTokenCount": 1503,
+      "totalTokenCount": 1954,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 193
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/kraken.webp",
+    "name": "Pintada · Kraken",
+    "use": "Módulo Kraken (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A colossal kraken rising from the sea, tentacles wrapped around a small sailing ship and dragging it down, one huge eye staring, towering dark waves. Terrifying, dramatic, dark blue and deep sea tones. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:19+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/kraken.jpg",
+    "seconds": 8.3,
+    "usage": {
+      "promptTokenCount": 464,
+      "candidatesTokenCount": 1441,
+      "totalTokenCount": 1905,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 206
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/ballena.webp",
+    "name": "Pintada · Ballena Blanca",
+    "use": "Módulo Ballena Blanca (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine lines. Majestic, calm, pale cream against deep sea green. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:27+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/ballena.jpg",
+    "seconds": 8.0,
+    "usage": {
+      "promptTokenCount": 466,
+      "candidatesTokenCount": 1510,
+      "totalTokenCount": 1976,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 208
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/palo-mapas.webp",
+    "name": "Pintada · Palo · Mapas",
+    "use": "Ilustración de las cartas de Mapas (1–14) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:35+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-mapas.jpg",
+    "seconds": 9.1,
+    "usage": {
+      "promptTokenCount": 485,
+      "candidatesTokenCount": 1658,
+      "totalTokenCount": 2143,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 227
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/palo-loros.webp",
+    "name": "Pintada · Palo · Loros",
+    "use": "Ilustración de las cartas de Loros (1–14) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large green pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; bright leaf-green feathers with touches of teal and yellow. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:07:44+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-loros.jpg",
+    "seconds": 10.5,
+    "usage": {
+      "promptTokenCount": 559,
+      "candidatesTokenCount": 1590,
+      "totalTokenCount": 2149,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 301
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rascal.webp",
+    "name": "Pintada · Pirata · Rascal de Roatán",
+    "use": "Carta Pirata (poder: apuesta lateral) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Half-length portrait of a cheerful, roguish pirate with a feathered tricorn hat, a neat moustache and a confident wink, flipping a single gold doubloon into the air with his thumb, a green parrot on his shoulder. Rich burgundy coat with gold trim, lantern-lit tavern of a harbour behind him. Charming, lucky, a little mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:08:24+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rascal.jpg",
+    "seconds": 9.7,
+    "usage": {
+      "promptTokenCount": 495,
+      "candidatesTokenCount": 1565,
+      "totalTokenCount": 2060,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 237
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/palo-mapas.webp",
+    "name": "Pintada · Palo · Mapas",
+    "use": "Ilustración de las cartas de Mapas (1–14) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: (The map shows only drawings: islands, dotted routes, a red X, sea monsters. Absolutely no writing, labels or letters anywhere on it.) An unrolled antique treasure map spread flat on a captain's wooden table, held down by a dagger and a brass compass, a dotted route across islands to an X, a candle and a quill beside it. The map is the clear, dominant subject. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:08:34+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-mapas.jpg",
+    "seconds": 7.5,
+    "usage": {
+      "promptTokenCount": 515,
+      "candidatesTokenCount": 1555,
+      "totalTokenCount": 2070,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 257
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rosie.webp",
+    "name": "Prueba pintada · Pirata Rosie",
+    "use": "Prueba de estilo pintado para las cartas de pirata",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Half-length portrait of a pirate ship's cook, a fierce young woman with flame-red hair tied up under a faded green bandana, freckles, icy pale blue eyes and a defiant grin. Flour-dusted apron over a battered navy pirate coat with brass buttons, a steaming meat pie in one hand and a rolling pin held like a cutlass in the other. Behind her a ship's galley: a blazing brick oven, hanging copper pots, garlic and a lantern, warm orange firelight against cool blue shadows. Centered vertical composition, head in the upper third, the painting continues all the way to every edge, no white or paper area, no vignette to white.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:08:42+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rosie.jpg",
+    "seconds": 7.0,
+    "usage": {
+      "promptTokenCount": 537,
+      "candidatesTokenCount": 1413,
+      "totalTokenCount": 1950,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 279
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

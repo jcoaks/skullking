@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-pergamino: #e6d5ae;
-  --color-papel: #efe2c2;
-  --color-papel-claro: #f7edd2;
-  --color-tinta: #2a1d12;
-  --color-apagado: #5c4a33;
-  --color-lacre: #8e2018;
-  --color-verde: #1f6b4f;
+  --color-pergamino: #e8dcc0;
+  --color-papel: #f4ebd6;
+  --color-papel-claro: #fffbf0;
+  --color-tinta: #1c2b36;
+  --color-apagado: #5a4e3c;
+  --color-lacre: #7a1f14;
+  --color-verde: #1e6b4f;
   --color-laton: #e3b84f;
-  --color-tapete: #1d3336;
-  --font-titulo: "Grenze Gotisch", "Alegreya", Georgia, serif;
-  --font-texto: "Alegreya", Georgia, serif;
-  --font-etiqueta: "Alegreya SC", "Alegreya", Georgia, serif;
+  --color-tapete: #f4ebd6;
+  --font-titulo: "Pirata One", "Spectral", Georgia, serif;
+  --font-texto: "Spectral", Georgia, serif;
+  --font-etiqueta: "Spectral", Georgia, serif;
 }
 
 :root {
-  --pergamino: #e6d5ae;
-  --papel: #efe2c2;
-  --papel-claro: #f7edd2;
-  --tinta: #2a1d12;
-  --tinta-suave: #3d2d1c;
-  --apagado: #5c4a33;
-  --punteada: #8a775a;
-  --lacre: #8e2018;
-  --verde: #1f6b4f;
+  /* «Carta náutica»: navy ink and wax-seal red on a sea chart. */
+  --pergamino: #e8dcc0;
+  --papel: #f4ebd6;
+  --papel-claro: #fffbf0;
+  --tinta: #1c2b36;
+  --tinta-suave: #2e3f4c;
+  --apagado: #5a4e3c;
+  --punteada: #8a7b60;
+  --lacre: #7a1f14;
+  --verde: #1e6b4f;
   --laton: #e3b84f;
-  --tapete: #1d3336;
-  --tapete-sombra: #0c1819;
-  --tapete-texto: #f4e9cc;
-  --tapete-suave: #d8cdb0;
-  --off-bg: #cdbe9a;
-  --off-fg: #4a3c2a;
-  --titulo: "Grenze Gotisch", "Alegreya", Georgia, serif;
-  --texto: "Alegreya", Georgia, serif;
-  --etiqueta: "Alegreya SC", "Alegreya", Georgia, serif;
+  --mar: #1e4e6b;
+  /* The felt is now a parchment cartouche: same names, ink on paper. */
+  --tapete: #f4ebd6;
+  --tapete-sombra: #1c2b36;
+  --tapete-texto: #1c2b36;
+  --tapete-suave: #5a4e3c;
+  --off-bg: #d8ccb0;
+  --off-fg: #4a4234;
+  --titulo: "Pirata One", "Spectral", Georgia, serif;
+  --texto: "Spectral", Georgia, serif;
+  --etiqueta: "Spectral", Georgia, serif;
+  /* Pirata One digits read badly (0 like 8, 11 like ll): numbers use Spectral bold. */
+  --numeros: "Spectral", Georgia, serif;
+  /* Cards keep the typeface of their approved design. */
   --dura: 3px 3px 0 var(--tinta);
 }
 
@@ -50,18 +56,13 @@ body,
 
 body {
   margin: 0;
-  background-color: var(--pergamino);
-  background-image:
-    radial-gradient(900px 500px at 12% 6%, rgba(255, 248, 225, 0.6), transparent 70%),
-    radial-gradient(800px 520px at 94% 98%, rgba(140, 90, 30, 0.22), transparent 70%),
-    url("/art/mesa/pergamino.webp");
-  background-size: auto, auto, 512px;
-  background-blend-mode: normal, normal, multiply;
-  background-attachment: fixed;
+  background: var(--pergamino);
   color: var(--tinta);
   font-family: var(--texto);
   font-size: 17px;
   line-height: 1.4;
+  /* Pirata One has a single weight: never fake a bold one. */
+  font-synthesis-weight: none;
 }
 
 h1,
@@ -515,7 +516,7 @@ summary:focus-visible {
   background: var(--papel-claro);
 }
 .codigo-caja .cod {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 60px;
   font-weight: 900;
   letter-spacing: 0.05em;
@@ -651,7 +652,7 @@ summary:focus-visible {
 }
 .rival .num b {
   display: block;
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 28px;
   line-height: 1;
 }
@@ -685,9 +686,9 @@ summary:focus-visible {
   padding: 26px 24px;
   border: 2px solid var(--tinta);
   border-radius: 4px;
-  outline: 2px dashed rgba(244, 233, 204, 0.4);
-  outline-offset: -12px;
-  background: var(--tapete) url("/art/mesa/tapete.webp") 0 0 / 512px repeat;
+  outline: 1px solid var(--tinta);
+  outline-offset: -9px;
+  background: rgba(244, 235, 214, 0.94);
   color: var(--tapete-texto);
   display: flex;
   flex-direction: column;
@@ -745,7 +746,7 @@ summary:focus-visible {
   border: 3px solid transparent;
 }
 .jug.gana .marco {
-  border-color: var(--laton);
+  border-color: var(--lacre);
 }
 .jug .q {
   font-family: var(--etiqueta);
@@ -755,7 +756,7 @@ summary:focus-visible {
   text-align: center;
 }
 .jug.gana .q {
-  color: var(--laton);
+  color: var(--lacre);
 }
 /* A closed trick: the winning card rises with a brass frame, the rest step back. */
 .jug {
@@ -823,12 +824,12 @@ summary:focus-visible {
   padding: 6px 12px 6px 8px;
   border: 2px solid var(--tapete-sombra);
   border-radius: 3px;
-  background: var(--tapete-texto);
+  background: var(--papel-claro);
   color: var(--tinta);
   box-shadow: 3px 3px 0 var(--tapete-sombra);
 }
 .apuestas li.yo {
-  outline: 3px solid var(--laton);
+  outline: 3px solid var(--lacre);
 }
 .apuestas .n {
   font-family: var(--etiqueta);
@@ -836,7 +837,7 @@ summary:focus-visible {
 }
 .apuestas b {
   min-width: 1.2em;
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 30px;
   line-height: 1;
   color: var(--lacre);
@@ -862,14 +863,14 @@ summary:focus-visible {
   font-size: 12px;
 }
 .jug.mini.gana .carta {
-  outline: 3px solid var(--laton);
+  outline: 3px solid var(--lacre);
   outline-offset: 2px;
 }
 .hueco {
   width: 96px;
   height: 136px;
   border-radius: 7px;
-  border: 2px dashed #c9bfa3;
+  border: 2px dashed var(--tinta);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -880,12 +881,12 @@ summary:focus-visible {
   color: var(--tapete-suave);
 }
 .tapete .chip {
-  background: rgba(247, 237, 210, 0.12);
-  border-color: rgba(244, 233, 204, 0.5);
-  color: var(--tapete-texto);
+  background: var(--papel-claro);
+  border-color: var(--tinta);
+  color: var(--apagado);
 }
 .tapete .chip b {
-  color: var(--laton);
+  color: var(--tinta);
 }
 
 .apuesta-in {
@@ -914,18 +915,18 @@ summary:focus-visible {
   height: 56px;
   border: 2px solid var(--tapete-sombra);
   border-radius: 3px;
-  background: var(--tapete-texto);
+  background: var(--papel-claro);
   color: var(--tinta);
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 30px;
   font-weight: 700;
   box-shadow: 3px 3px 0 var(--tapete-sombra);
   cursor: pointer;
 }
 .nums button[aria-pressed="true"] {
-  background: var(--lacre);
-  color: var(--papel-claro);
-  border-color: var(--tapete-texto);
+  background: var(--tinta);
+  color: var(--laton);
+  border-color: var(--tinta);
 }
 .btn.t {
   border-color: var(--tapete-sombra);
@@ -1002,7 +1003,7 @@ summary:focus-visible {
   color: var(--apagado);
 }
 .dato b {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 24px;
   color: var(--tinta);
 }
@@ -1061,15 +1062,15 @@ summary:focus-visible {
   width: 6em;
   height: 8.5em;
   flex: none;
-  border-radius: 0.44em;
+  border-radius: 0.3em;
   font-family: var(--titulo);
   background: var(--bg);
   color: var(--fg);
-  border: 0.17em solid var(--bg);
-  /* A hairline outside keeps light cards (Huida, Sirena) visible on parchment. */
+  border: 0.15em solid var(--bg);
+  /* A hairline outside keeps light cards (Huida, Ballena) visible on parchment. */
   box-shadow:
-    0 0 0 1px rgba(23, 19, 15, 0.35),
-    2px 3px 0 rgba(23, 19, 15, 0.45);
+    0 0 0 1px rgba(23, 19, 15, 0.3),
+    0 0.25em 0.55em rgba(28, 43, 54, 0.35);
 }
 .carta svg {
   fill: none;
@@ -1085,20 +1086,21 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.28em;
+  border-radius: 0.15em;
   background: var(--ventana) url("/art/mesa/pergamino.webp") center / 12em;
   color: var(--bg);
 }
+/* The art fades into the card's colour at the foot: deeper on number cards, under the big rank. */
 .carta .ventana::after {
   content: "";
   position: absolute;
-  inset: 56% 0 0;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--bg) 85%, transparent) 45%,
-    var(--bg) 70%
-  );
+  inset: auto 0 0;
+  height: 26.5%;
+  background: linear-gradient(to top, var(--bg) 35%, transparent);
+}
+.carta.num .ventana::after {
+  height: 35.5%;
+  background: linear-gradient(to top, var(--bg) 40%, transparent);
 }
 .carta .ventana .retrato {
   /* The art is exported already cropped past its printed frame (scripts/art/post.py). */
@@ -1107,7 +1109,10 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 20%;
+}
+.carta.num .ventana .retrato {
+  object-position: center;
 }
 .carta .ventana svg {
   width: 2.6em;
@@ -1117,13 +1122,14 @@ summary:focus-visible {
 .carta .indice {
   position: absolute;
   z-index: 1;
-  left: 0.3em;
-  bottom: 0.6em;
-  font-size: 2em;
-  font-weight: 700;
+  left: 0.19em;
+  bottom: 0.42em;
+  font-family: var(--titulo);
+  font-size: 1.8em;
+  font-weight: 400;
   line-height: 1;
-  color: var(--fg);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  color: var(--num, #fff2c2);
+  text-shadow: 0 0.04em 0 rgba(0, 0, 0, 0.55);
 }
 .carta .indice svg {
   display: block;
@@ -1134,32 +1140,38 @@ summary:focus-visible {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
 }
 .carta .et {
+  /* Characters: the name centred at the foot. Number cards: the suit under the rank. */
   position: absolute;
   z-index: 1;
-  left: 0.35em;
-  right: 0.35em;
-  bottom: 0.22em;
-  color: var(--fg);
-  font-family: var(--etiqueta);
-  font-size: 0.75em;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-align: left;
-  line-height: 1.2;
+  left: 0.2em;
+  right: 0.2em;
+  bottom: 0.3em;
+  color: var(--et, #fff7e6);
+  font-family: var(--titulo);
+  font-size: max(0.7em, 10px);
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.15;
+  text-shadow: 0 0.07em 0 rgba(0, 0, 0, 0.5);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.carta.num .et {
+  left: 0.4em;
+  bottom: 0.25em;
+  font-size: max(0.55em, 9px);
+  text-align: left;
+}
 .carta.chica {
   font-size: 10.67px;
-  border-radius: 5px;
 }
 .k-parrot {
   --bg: #3d7a34;
   --fg: #f4e9cc;
 }
 .k-chest {
-  --bg: #ecc73c;
+  --bg: #d9b33a;
   --fg: #2a1d12;
 }
 .k-map {
@@ -1169,6 +1181,7 @@ summary:focus-visible {
 .k-jolly {
   --bg: #17130f;
   --fg: #e3b84f;
+  --num: #e3b84f;
 }
 .k-pirate {
   --bg: #5e1414;
@@ -1184,7 +1197,8 @@ summary:focus-visible {
   background: linear-gradient(to bottom, transparent, #5e1414 50%, #f4e9cc 100%);
 }
 .k-tigress .et {
-  color: #5e1414;
+  --et: #5e1414;
+  text-shadow: none;
 }
 .k-skullking {
   /* Orange: no other card uses it (black is the trump suit, red the Pirates, yellow the Chests). */
@@ -1192,12 +1206,13 @@ summary:focus-visible {
   --fg: #fff3d6;
 }
 .k-mermaid {
-  --bg: #9ccfc4;
+  --bg: #5fafa0;
   --fg: #173b3a;
 }
 .k-escape {
   --bg: #f4e9cc;
   --fg: #5c4a33;
+  --et: #5c4a33;
 }
 .k-loot {
   --bg: #e3b84f;
@@ -1210,6 +1225,7 @@ summary:focus-visible {
 .k-whale {
   --bg: #dce6e4;
   --fg: #1d3336;
+  --et: #1d3336;
 }
 .k-back {
   --bg: #27466b;
@@ -1251,7 +1267,7 @@ summary:focus-visible {
 }
 .marc .p {
   width: 18px;
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 20px;
   font-weight: 700;
   color: var(--apagado);
@@ -1263,7 +1279,7 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 .marc .s {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 24px;
   font-weight: 700;
   line-height: 1;
@@ -1382,7 +1398,7 @@ details.plegable > summary::-webkit-details-marker {
   padding: 2px 0;
 }
 .desglose b {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   white-space: nowrap;
 }
 .desglose .perdido {
@@ -1427,7 +1443,7 @@ details.plegable > summary::-webkit-details-marker {
   vertical-align: middle;
 }
 .abrio {
-  color: var(--laton);
+  color: var(--lacre);
 }
 /* Play order in the trick: 1º opens. Known from the deal, so it helps to bid. */
 .orden {
@@ -1455,14 +1471,14 @@ details.plegable > summary::-webkit-details-marker {
 }
 .abre-ronda b,
 .n-orden {
-  color: var(--laton);
+  color: var(--lacre);
 }
 .siguiente-abre {
   color: var(--tapete-suave);
   font-size: 15px;
 }
 .siguiente-abre b {
-  color: var(--laton);
+  color: var(--lacre);
 }
 .bonos-baza {
   display: flex;
@@ -1473,8 +1489,8 @@ details.plegable > summary::-webkit-details-marker {
   font-size: 15px;
 }
 .bonos-baza b {
-  color: var(--laton);
-  font-family: var(--titulo);
+  color: var(--lacre);
+  font-family: var(--numeros);
 }
 .res .det {
   font-size: 15px;
@@ -1488,7 +1504,7 @@ details.plegable > summary::-webkit-details-marker {
   gap: 8px;
 }
 .res .d {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 48px;
   font-weight: 900;
   line-height: 1;
@@ -1506,7 +1522,7 @@ details.plegable > summary::-webkit-details-marker {
   color: var(--apagado);
 }
 .res .tot b {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 24px;
   color: var(--tinta);
 }
@@ -1560,7 +1576,7 @@ tfoot th,
 tfoot td {
   border-top: 4px double var(--tinta);
   border-bottom: 0;
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
@@ -1594,7 +1610,7 @@ tfoot th {
 }
 .podio .pos {
   width: 28px;
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 28px;
   font-weight: 900;
 }
@@ -1604,7 +1620,7 @@ tfoot th {
   font-weight: 700;
 }
 .podio .s {
-  font-family: var(--titulo);
+  font-family: var(--numeros);
   font-size: 32px;
   font-weight: 900;
   color: var(--lacre);
@@ -1614,7 +1630,8 @@ tfoot th {
 .velo {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  /* Above the sticky header, the side drawer and the mobile bar. */
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1623,32 +1640,6 @@ tfoot th {
 }
 .dialogo {
   width: min(460px, 100%);
-}
-.dialogo.ancho {
-  width: min(900px, 100%);
-  max-height: calc(100vh - 40px);
-  overflow-y: auto;
-}
-.marc-h {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.bit-n {
-  font-size: 15px;
-  color: var(--apagado);
-}
-.bit-ultima {
-  display: block;
-  margin-top: 6px;
-  font-size: 15px;
-  font-style: italic;
-  color: var(--tinta-suave);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .aviso-pausa {
   display: flex;
@@ -1778,8 +1769,8 @@ tfoot th {
     display: none;
   }
   .cartas .carta .indice {
-    bottom: 0.15em;
-    font-size: 2.3em;
+    bottom: 0.1em;
+    font-size: 2.2em;
   }
 
   .mano {
@@ -1962,7 +1953,7 @@ fieldset {
   gap: 4px;
 }
 .reglas .ej-carta.gana .carta {
-  outline: 3px solid var(--laton);
+  outline: 3px solid var(--lacre);
   outline-offset: 2px;
 }
 .reglas .ej-carta figcaption {
@@ -1982,4 +1973,356 @@ fieldset {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
+}
+
+/* ==== «Carta náutica» (diseño B): ruta de turnos, cajones y barra móvil ==== */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(232, 220, 192, 0.94);
+  border-bottom: 2px solid var(--tinta);
+}
+.marca {
+  font-weight: 400;
+  color: var(--lacre);
+}
+
+/* The route: every seat in the order they play, joined by a dotted course line. */
+.ruta-juego ol {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+.ruta-juego ol::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  border-top: 2px dotted var(--mar);
+}
+.asiento-ruta {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--tinta);
+  background: var(--papel);
+}
+.asiento-ruta.yo {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.asiento-ruta.turno {
+  border-color: var(--lacre);
+  box-shadow: 0 0 0 4px rgba(122, 31, 20, 0.35);
+}
+.asiento-ruta.fuera {
+  opacity: 0.6;
+}
+.n-ruta {
+  flex: none;
+  font-family: var(--titulo);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--tinta);
+}
+.asiento-ruta:first-child .n-ruta {
+  color: var(--lacre);
+}
+.asiento-ruta.yo .n-ruta {
+  color: var(--laton);
+}
+.asiento-ruta .inf {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.asiento-ruta .nom {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.asiento-ruta .pis {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--apagado);
+}
+.asiento-ruta.yo .pis {
+  color: #d8cbae;
+}
+.asiento-ruta.yo .ins {
+  background: var(--papel);
+  color: var(--tinta);
+}
+.asiento-ruta .cuenta {
+  flex: none;
+  font-family: var(--numeros);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Automatic pause countdown (revealed bids, closed trick). */
+.pausa-auto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(440px, 100%);
+  font-size: 15px;
+  color: var(--apagado);
+}
+.pausa-auto .barra {
+  flex: 1;
+  height: 6px;
+  border: 1px solid var(--tinta);
+  background: var(--pergamino);
+}
+.pausa-auto .barra span {
+  display: block;
+  height: 100%;
+  background: var(--mar);
+  transition: width 0.2s linear;
+}
+
+.marc-pie {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--pergamino);
+  font-size: 15px;
+}
+
+/* Header buttons that open the drawers. */
+.btn-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--tinta);
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-panel[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+.btn-panel .cuantas {
+  font-weight: 400;
+}
+
+/* Side drawer: over the right column, below the sticky header. Not modal. */
+.cajon {
+  position: fixed;
+  z-index: 25;
+  top: var(--alto-cab, 74px);
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--papel);
+  border-left: 2px solid var(--tinta);
+  box-shadow: -18px 0 36px rgba(28, 43, 54, 0.28);
+}
+.cajon.ancho {
+  width: min(680px, 100vw);
+}
+.cajon-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cajon-h h2 {
+  font-size: 34px;
+  font-weight: 400;
+}
+.cajon .cerrar {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--tinta);
+  background: none;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.cajon-cuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.cajon .bit {
+  max-height: none;
+}
+
+.barra-movil {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .cabecera .btn-panel {
+    display: none;
+  }
+  .barra-movil {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    background: var(--papel);
+    border-top: 2px solid var(--tinta);
+  }
+  .barra-movil > * {
+    flex: 1;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-top: 3px solid transparent;
+    background: none;
+    color: var(--apagado);
+    font-family: var(--texto);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .barra-movil > [aria-pressed="true"] {
+    color: var(--lacre);
+    border-top-color: var(--lacre);
+  }
+  .app:has(.barra-movil) {
+    padding-bottom: 60px;
+  }
+  .cajon {
+    bottom: 60px;
+    width: 100vw;
+    border-left: 0;
+    border-top: 2px solid var(--tinta);
+  }
+  .asiento-ruta {
+    flex-basis: 140px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .asiento-ruta .pis {
+    display: none;
+  }
+  /* Narrow seats: the number and the score say enough; names wrap between words only. */
+  .asiento-ruta .dob {
+    display: none;
+  }
+  .asiento-ruta .nom {
+    font-size: 15px;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+  .ruta-juego ol {
+    gap: 6px;
+  }
+}
+
+/* Home: the chart with the galleon fills the window; the form sits on its plain left side. */
+.fondo-portada {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(232, 220, 192, 0.97) 0%,
+      rgba(232, 220, 192, 0.9) 34%,
+      rgba(232, 220, 192, 0) 58%
+    ),
+    var(--pergamino) url("/art/inicio/portada-carta.webp") right center / cover no-repeat;
+}
+.inicio .portada,
+.inicio .abanico-inicio {
+  visibility: hidden;
+}
+.inicio .titulo-grande {
+  font-weight: 400;
+  color: var(--lacre);
+  text-shadow: none;
+}
+@media (max-width: 760px) {
+  .fondo-portada {
+    background:
+      linear-gradient(rgba(232, 220, 192, 0.9), rgba(232, 220, 192, 0.9)),
+      var(--pergamino) url("/art/inicio/portada-carta.webp") 70% center / cover no-repeat;
+  }
+  .inicio .portada,
+  .inicio .abanico-inicio {
+    display: none;
+  }
+}
+
+/* Numbers set in Spectral are bold and tabular so columns line up. */
+.codigo-caja .cod,
+.rival .num b,
+.apuestas b,
+.nums button,
+.dato b,
+.marc .p,
+.marc .s,
+.desglose b,
+.bonos-baza b,
+.res .d,
+.res .tot b,
+tfoot td,
+.podio .pos,
+.podio .s,
+.asiento-ruta .cuenta {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The chart behind every page. A fixed layer, not background-attachment: fixed (iOS ignores it). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--pergamino) url("/art/mesa/carta-fondo.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+.tabla.compacta th,
+.tabla.compacta td {
+  padding: 6px 8px;
+  font-size: 15px;
+}
+.k-escape .et,
+.k-whale .et {
+  text-shadow: none;
+}
+
+/* Your played card on its way to the table (components/Flight.tsx). Above the drawer, under dialogs. */
+.vuelo {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform;
+}
+.vuelo .carta {
+  font-size: var(--fs);
+  box-shadow:
+    0 0 0 1px rgba(23, 19, 15, 0.3),
+    0 0.6em 1.4em rgba(28, 43, 54, 0.45);
 }

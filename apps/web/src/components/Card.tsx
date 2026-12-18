@@ -113,7 +113,7 @@ export function Card({
   );
   return (
     <div
-      className={`carta ${cardClass(card)}${small ? ' chica' : ''}`}
+      className={`carta ${cardClass(card)}${card.kind === 'suit' ? ' num' : ''}${small ? ' chica' : ''}`}
       role="img"
       aria-label={`${cardLabel(card)}${tigressAs ? (tigressAs === 'pirate' ? ', como Pirata' : ', como Huida') : ''}`}
     >
@@ -130,9 +130,18 @@ export function Card({
           glyph
         )}
       </div>
-      <span className="indice" aria-hidden="true">
-        {card.kind === 'suit' ? card.rank : glyph}
-      </span>
+      {card.kind === 'suit' ? (
+        <span className="indice" aria-hidden="true">
+          {card.rank}
+        </span>
+      ) : (
+        // Characters carry only their name; the glyph stands in when the art is missing.
+        !portrait && (
+          <span className="indice" aria-hidden="true">
+            {glyph}
+          </span>
+        )
+      )}
       {badge && (
         <span className="bono" title={badge.title} aria-hidden="true">
           {badge.text}

@@ -36,14 +36,11 @@ importers:
 
   apps/web:
     dependencies:
-      '@fontsource/alegreya':
-        specifier: ^5.3.0
+      '@fontsource/pirata-one':
+        specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/alegreya-sc':
-        specifier: ^5.3.0
-        version: 5.3.1
-      '@fontsource/grenze-gotisch':
-        specifier: ^5.3.0
+      '@fontsource/spectral':
+        specifier: ^5.3.1
         version: 5.3.1
       '@skullking/engine':
         specifier: workspace:*
@@ -501,14 +498,11 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/alegreya-sc@5.3.1':
-    resolution: {integrity: sha512-DVpJayIgxIrQc5CeZZjB3FbjzOl7TNovQK8fBacDZskgJBYVyrSr5+uGyF0nKl6FbDpJ+hopbo+iWuPHlB2e8Q==}
+  '@fontsource/pirata-one@5.3.1':
+    resolution: {integrity: sha512-+6+OJsJJefD/NDa2uXmY3/OGv4xRnAytRAwTIGrZPsdfOxKKZg/gY5zX52oQkkvF1sft4amvkfAxgs4FD0QlNA==}
 
-  '@fontsource/alegreya@5.3.1':
-    resolution: {integrity: sha512-KT3tcvvMKftMdxqDAwjb8j6Xy/ww/yvmbcfxKMIDeGzbG0vF4Ago7vzpIj6b8IgVWU9emOHlIowC23ZEgYRHdA==}
-
-  '@fontsource/grenze-gotisch@5.3.1':
-    resolution: {integrity: sha512-Safdi6uymCVD1GUrPfFAnIh92+m71gqu+Et5GjlVqlTKL41E93b5/p3/UDAsY4zuzU+Ts2o+8vO7uHcNk1T+Pg==}
+  '@fontsource/spectral@5.3.1':
+    resolution: {integrity: sha512-WPB3I9NPvcM3JtgF7n06qC5G1xjC7DzeWHjVNSiTLZcgiO40ukGPupVPAerTYYTEM6/lPpKSD+8ate4TKsJHNw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2114,11 +2108,9 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/alegreya-sc@5.3.1': {}
+  '@fontsource/pirata-one@5.3.1': {}
 
-  '@fontsource/alegreya@5.3.1': {}
-
-  '@fontsource/grenze-gotisch@5.3.1': {}
+  '@fontsource/spectral@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

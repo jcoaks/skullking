@@ -8,8 +8,9 @@ import {
 } from '@skullking/engine';
 import type { RoomView } from '@skullking/protocol';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
+import { CardFlight, type Flight } from '../components/Flight';
 import { Avatar, clock, Dialog, Rosa } from '../components/ui';
 import {
   bonusLabel,
@@ -23,74 +24,126 @@ import {
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 import { PowerPanel } from './Power';
-import { HistoryTable } from './Scores';
 
 const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
 export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
-  const rivals = game.players.filter((p) => p.id !== game.me);
-  const pausedIds = view.paused?.playerIds ?? [];
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const landed = useCallback(() => setFlight(null), []);
   return (
     <div className="mesa-grid">
       <div className={`col fase-${game.phase}`}>
-        <section className="rivales" aria-label="Rivales">
-          {rivals.map((p) => {
-            const turn = game.phase === 'playing' && game.turnId === p.id;
-            const seat = view.seats.find((s) => s.id === p.id);
-            const away = pausedIds.includes(p.id) || seat?.connected === false;
-            const revealed = game.phase !== 'bidding';
-            const note = away
-              ? 'Desconectado'
-              : game.phase === 'bidding'
-                ? p.hasBid
-                  ? 'Ya apostó'
-                  : 'Pensando su apuesta…'
-                : turn
-                  ? 'Jugando…'
-                  : `${p.cardsInHand} ${p.cardsInHand === 1 ? 'carta' : 'cartas'} en mano`;
-            return (
-              <div
-                key={p.id}
-                className={`rival${turn ? ' turno' : ''}${away ? ' fuera' : ''}`}
-                data-testid={`rival-${p.id}`}
-              >
-                <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} />
-                <div className="inf">
-                  <div className="nom">
-                    <OrderBadge game={game} id={p.id} />
-                    <span className="nom-txt">{p.name}</span>
-                    {p.id === game.dealerId && (
-                      <span className="ins" title="Reparte esta ronda">
-                        R
-                      </span>
-                    )}
-                    {p.bot && !p.name.startsWith('Bot ') && <span className="ins">Bot</span>}
-                    {leads(game, p.id) && (
-                      <span className="abre" title="Abre la baza">
-                        Abre
-                      </span>
-                    )}
-                  </div>
-                  <div className="pis">{note}</div>
-                </div>
-                <div className="num" title="Bazas ganadas / apuesta">
-                  <b>{revealed ? `${p.tricksWon} / ${p.bid ?? 0}` : '–'}</b>
-                  <span>{revealed ? 'ganadas / apuesta' : 'apuesta oculta'}</span>
-                </div>
-              </div>
-            );
-          })}
-        </section>
-
-        <Felt view={view} game={game} />
-        <Hand view={view} game={game} />
+        <Route view={view} game={game} />
+        <Felt view={view} game={game} flying={flight?.card.id} />
+        <Hand view={view} game={game} onLaunch={setFlight} flying={flight?.card.id} />
       </div>
       <Side view={view} game={game} />
+      {flight && <CardFlight key={flight.card.id} flight={flight} onDone={landed} />}
     </div>
   );
 }
 
-function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
+/** Every seat, you included, in the order they play this trick: the "sea route" of the chart. */
+function Route({ view, game }: { view: RoomView; game: PlayerView }) {
+  const pausedIds = view.paused?.playerIds ?? [];
+  const revealed = game.phase !== 'bidding';
+  return (
+    <section className="ruta-juego" aria-label="Orden de juego">
+      <ol>
+        {inPlayOrder(game, game.players).map((p, i) => {
+          const me = p.id === game.me;
+          const turn =
+            (game.phase === 'playing' && game.turnId === p.id) ||
+            (game.phase === 'power' && game.pendingPower?.playerId === p.id);
+          const seat = view.seats.find((s) => s.id === p.id);
+          const away = pausedIds.includes(p.id) || seat?.connected === false;
+          const note = away
+            ? 'Desconectado'
+            : game.phase === 'bidding'
+              ? p.hasBid
+                ? me
+                  ? 'Ya apostaste'
+                  : 'Ya apostó'
+                : me
+                  ? 'Te toca apostar'
+                  : 'Pensando su apuesta…'
+              : turn
+                ? me
+                  ? 'Te toca'
+                  : 'Jugando…'
+                : `${p.cardsInHand} ${p.cardsInHand === 1 ? 'carta' : 'cartas'} en mano`;
+          return (
+            <li
+              key={p.id}
+              className={`asiento-ruta${me ? ' yo' : ''}${turn ? ' turno' : ''}${away ? ' fuera' : ''}`}
+              data-testid={`rival-${p.id}`}
+            >
+              <span className="n-ruta" title={`Juega en ${i + 1}º lugar`}>
+                {i + 1}º
+              </span>
+              <Avatar
+                name={p.name}
+                index={seatIndex(game, p.id)}
+                playerId={p.id}
+                bot={p.bot}
+                small
+              />
+              <span className="inf">
+                <span className="nom">
+                  <span className="nom-txt">{me ? 'Tú' : p.name}</span>
+                  {p.id === game.dealerId && (
+                    <span className="ins" title="Reparte esta ronda">
+                      R
+                    </span>
+                  )}
+                  {leads(game, p.id) && (
+                    <span className="abre" title="Abre la baza">
+                      Abre
+                    </span>
+                  )}
+                </span>
+                <span className="pis">{note}</span>
+              </span>
+              <span className="cuenta" title="Bazas ganadas / apuesta">
+                {revealed ? `${p.tricksWon}/${p.bid ?? 0}` : '–'}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+/** Countdown for the automatic pauses (revealed bids, closed trick). */
+function Pause({ view, label }: { view: RoomView; label: string }) {
+  const now = useServerNow(200);
+  const auto = view.autoAdvance;
+  if (!auto) return <p className="pausa-auto">{label}</p>;
+  const left = Math.max(0, auto.at - now);
+  const share = Math.min(1, left / auto.totalMs);
+  return (
+    <div className="pausa-auto">
+      <span className="barra" aria-hidden="true">
+        <span style={{ width: `${share * 100}%` }} />
+      </span>
+      <span>
+        {label} en {Math.ceil(left / 1000)} s
+      </span>
+    </div>
+  );
+}
+
+function Felt({
+  view,
+  game,
+  flying,
+}: {
+  view: RoomView;
+  game: PlayerView;
+  /** Your card still in the air: its spot on the table waits, empty, for it to land. */
+  flying?: string;
+}) {
   const now = useServerNow();
   const left = view.deadline ? view.deadline - now : null;
   const lead =
@@ -118,14 +171,6 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
                 Palo de salida · <b>{suitLabel(lead)}</b>
               </span>
             )}
-            {game.phase !== 'bids_revealed' && (
-              <span
-                className="chip"
-                title="Suma de todas las apuestas frente a las bazas de la ronda"
-              >
-                Apostado · <b>{totalBid(game)}</b> de {game.cardsInRound}
-              </span>
-            )}
             {left !== null && (
               <span className="chip" role="timer">
                 Tiempo · <b>{clock(left)}</b>
@@ -144,8 +189,14 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
               {game.trick.map((play, index) => (
                 <motion.div
                   key={`${game.round}-${game.trickNumber}-${play.card.id}`}
+                  data-jugada={play.card.id}
                   className={`jug${winnerId === play.playerId ? ' gana' : ''}`}
-                  initial={{ opacity: 0, y: -24, scale: 0.9 }}
+                  style={flying === play.card.id ? { visibility: 'hidden' } : undefined}
+                  initial={
+                    play.playerId === game.me
+                      ? { opacity: 1, y: 0, scale: 1 }
+                      : { opacity: 0, y: -24, scale: 0.9 }
+                  }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.22 }}
@@ -190,11 +241,17 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
               <i>si cumple su apuesta</i>
             </p>
           ) : null}
-          {game.phase === 'trick_done' && game.trickNumber < game.cardsInRound && (
-            <p className="siguiente-abre">
-              Abre la siguiente:{' '}
-              <b>{game.leaderId === game.me ? 'tú' : seatName(view, game.leaderId)}</b>
-            </p>
+          {game.phase === 'trick_done' && (
+            <Pause
+              view={view}
+              label={
+                game.trickNumber >= game.cardsInRound
+                  ? 'Puntos de la ronda'
+                  : game.leaderId === game.me
+                    ? 'Abres tú la siguiente'
+                    : `Abre ${seatName(view, game.leaderId)} la siguiente`
+              }
+            />
           )}
           {previous && <PreviousTrick view={view} game={game} trick={previous} />}
           {game.phase === 'power' && <PowerPanel view={view} game={game} />}
@@ -260,10 +317,10 @@ function BidsReveal({ view, game }: { view: RoomView; game: PlayerView }) {
       <p>
         Se apostaron <b>{total}</b> de {tricks} {tricks === 1 ? 'baza' : 'bazas'}. {verdict}
       </p>
-      <p>
-        Abre la primera baza:{' '}
-        <b>{game.leaderId === game.me ? 'tú' : seatName(view, game.leaderId)}</b>
-      </p>
+      <Pause
+        view={view}
+        label={game.leaderId === game.me ? 'Abres tú' : `Abre ${seatName(view, game.leaderId)}`}
+      />
     </div>
   );
 }
@@ -367,7 +424,19 @@ function BidPanel({ view, game, left }: { view: RoomView; game: PlayerView; left
   );
 }
 
-function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
+function Hand({
+  view,
+  game,
+  onLaunch,
+  flying,
+}: {
+  view: RoomView;
+  game: PlayerView;
+  /** Starts the card's flight to the table from where it sits in the hand. */
+  onLaunch: (flight: Flight) => void;
+  flying?: string;
+}) {
+  const hand = useRef<HTMLDivElement>(null);
   const send = useRoom((s) => s.send);
   const [tigress, setTigress] = useState<CardData | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -384,6 +453,15 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
 
   function play(card: CardData, tigressAs?: TigressChoice) {
     setSelected(null);
+    const el = hand.current?.querySelector(`[data-carta="${CSS.escape(card.id)}"] .carta`);
+    if (el) {
+      const r = el.getBoundingClientRect();
+      onLaunch({
+        card,
+        tigressAs,
+        from: { left: r.left, top: r.top, width: r.width, height: r.height },
+      });
+    }
     send({
       type: 'action',
       action: tigressAs
@@ -453,7 +531,7 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
         </div>
       </div>
 
-      <div className="cartas">
+      <div className="cartas" ref={hand}>
         {game.hand.map((card) => {
           const legal = myTurn && game.legalCardIds.includes(card.id);
           const cls = !myTurn ? 'ver' : legal ? (selected === card.id ? 'sel' : 'si') : 'no';
@@ -461,6 +539,8 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
             <button
               key={card.id}
               type="button"
+              data-carta={card.id}
+              style={flying === card.id ? { visibility: 'hidden' } : undefined}
               className={`slot ${cls}`}
               aria-label={`${cardLabel(card)}${legal ? ', jugable' : ''}`}
               aria-disabled={myTurn && !legal}
@@ -572,15 +652,10 @@ function moduleLines(modules: string[]): [string, string, string][] {
 
 export function Scoreboard({ view, game }: { view: RoomView; game: PlayerView }) {
   const ranked = [...game.players].sort((a, b) => b.score - a.score);
-  const [sheet, setSheet] = useState(false);
+  const revealed = game.phase !== 'bidding';
   return (
     <section className="panel" aria-label="Marcador">
-      <div className="marc-h">
-        <h3>Marcador</h3>
-        <button type="button" className="enlace" onClick={() => setSheet(true)}>
-          Ver tabla de puntos
-        </button>
-      </div>
+      <h3>Marcador</h3>
       <ol className="marc" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {ranked.map((p, i) => (
           <li key={p.id}>
@@ -591,33 +666,44 @@ export function Scoreboard({ view, game }: { view: RoomView; game: PlayerView })
           </li>
         ))}
       </ol>
-      {sheet && (
-        <Dialog title="Tabla de puntos" wide onClose={() => setSheet(false)}>
-          {game.history.length === 0 ? (
-            <p>Todavía no ha terminado ninguna ronda.</p>
-          ) : (
-            <HistoryTable view={view} game={game} />
-          )}
-          <button type="button" className="btn sec" onClick={() => setSheet(false)}>
-            Cerrar
-          </button>
-        </Dialog>
-      )}
+      <p className="marc-pie">
+        {revealed ? (
+          <>
+            Apostado <b>{totalBid(game)}</b> de {game.cardsInRound} · baza{' '}
+            <b>{Math.min(game.trickNumber, game.cardsInRound)}</b> de {game.cardsInRound}
+          </>
+        ) : (
+          <>
+            Las apuestas se ven al revelarse · <b>{game.cardsInRound}</b>{' '}
+            {game.cardsInRound === 1 ? 'baza' : 'bazas'} en juego
+          </>
+        )}
+      </p>
     </section>
   );
 }
 
-function Side({ view, game }: { view: RoomView; game: PlayerView }) {
-  const logBox = useRef<HTMLDivElement>(null);
-  const [logOpen, setLogOpen] = useState(false);
-  const wide = typeof matchMedia === 'function' ? matchMedia('(min-width: 981px)').matches : true;
-  const latest = view.log.at(-1);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll when a new entry arrives or it opens
+/** The log, for the drawer the header opens. Follows the newest entry. */
+export function LogList({ view }: { view: RoomView }) {
+  const box = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll when a new entry arrives
   useEffect(() => {
-    const box = logBox.current;
-    if (box) box.scrollTop = box.scrollHeight;
-  }, [view.log.length, logOpen]);
+    const el = box.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [view.log.length]);
+  return (
+    <div ref={box} className="bit" role="log" aria-live="polite">
+      {view.log.map((entry) => (
+        <div key={entry.id} className={entry.kind}>
+          {entry.text}
+        </div>
+      ))}
+    </div>
+  );
+}
 
+function Side({ view, game }: { view: RoomView; game: PlayerView }) {
+  const wide = typeof matchMedia === 'function' ? matchMedia('(min-width: 981px)').matches : true;
   return (
     <aside className="lado">
       <Scoreboard view={view} game={game} />
@@ -635,25 +721,9 @@ function Side({ view, game }: { view: RoomView; game: PlayerView }) {
             </li>
           ))}
         </ol>
-      </details>
-      {/* Closed by default: the last entry shows under the title. */}
-      <details
-        className="panel plegable"
-        open={logOpen}
-        onToggle={(e) => setLogOpen(e.currentTarget.open)}
-      >
-        <summary>
-          <h3 style={{ display: 'inline' }}>Bitácora</h3>{' '}
-          <span className="bit-n">({view.log.length})</span>
-          {!logOpen && latest && <span className="bit-ultima">{latest.text}</span>}
-        </summary>
-        <div ref={logBox} className="bit" role="log" aria-live="polite" style={{ marginTop: 10 }}>
-          {view.log.map((entry) => (
-            <div key={entry.id} className={entry.kind}>
-              {entry.text}
-            </div>
-          ))}
-        </div>
+        <p className="nota" style={{ marginTop: 8 }}>
+          Las especiales siempre se pueden jugar, tengas o no el palo.
+        </p>
       </details>
     </aside>
   );

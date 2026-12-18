@@ -141,7 +141,7 @@ export function Lobby({ view }: { view: RoomView }) {
               >
                 −
               </button>
-              <strong style={{ fontFamily: 'var(--titulo)', fontSize: 28 }}>
+              <strong style={{ fontFamily: 'var(--numeros)', fontSize: 28 }}>
                 {view.config.bots}
               </strong>
               <button

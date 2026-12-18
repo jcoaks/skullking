@@ -1400,24 +1400,25 @@ details.plegable > summary::-webkit-details-marker {
 }
 /* Bonus printed in the corner of the cards that carry one. */
 .carta .bono {
-  /* Bonus coin in the top-right corner. */
+  /* Bonus pennant: a small strip of gold leaf hanging from the top edge, with a notched tail. */
   position: absolute;
   z-index: 1;
-  top: 0.4em;
-  right: 0.4em;
-  width: 2.3em;
-  height: 2.3em;
+  top: 0;
+  right: 0.45em;
+  min-width: 1.75em;
+  padding: 0.28em 0.3em 0.62em;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: max(1.5px, 0.14em) solid var(--fg);
-  background: var(--bg);
-  color: var(--fg);
-  box-shadow: 0 1px 3px rgba(23, 19, 15, 0.55);
-  font-family: var(--etiqueta);
-  font-size: 0.75em;
+  background: linear-gradient(160deg, #f7e3a1 0%, #e0b955 45%, #b8892a 100%);
+  color: #3a2508;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  font-family: var(--numeros);
+  font-size: max(0.56em, 9px);
   font-weight: 700;
+  font-variant-numeric: lining-nums;
   line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
 }
 /* Who opens the trick: a brass tag next to the name, and on the felt. */
 .abre {

@@ -1188,17 +1188,9 @@ summary:focus-visible {
   --fg: #f4e9cc;
 }
 .k-tigress {
-  /* Half Pirate red, half Huida white: she plays as either. */
+  /* Red like every Pirate; the choice (Pirata or Huida) is said under the card when played. */
   --bg: #5e1414;
   --fg: #f4e9cc;
-  border-color: #5e1414 #f4e9cc #f4e9cc #5e1414;
-}
-.k-tigress .ventana::after {
-  background: linear-gradient(to bottom, transparent, #5e1414 50%, #f4e9cc 100%);
-}
-.k-tigress .et {
-  --et: #5e1414;
-  text-shadow: none;
 }
 .k-skullking {
   /* Orange: no other card uses it (black is the trump suit, red the Pirates, yellow the Chests). */

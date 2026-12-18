@@ -607,11 +607,7 @@ const HIERARCHY: [string, string, string][] = [
   ['#9CCFC4', 'Sirena', 'captura al Skull King.'],
   ['#C4561A', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
   ['#5E1414', 'Pirata', 'vence a Sirenas y a todos los palos.'],
-  [
-    'linear-gradient(to bottom right, #5E1414 38%, #F4E9CC 62%)',
-    'Tigresa',
-    'se juega como Pirata o como Huida.',
-  ],
+  ['#5E1414', 'Tigresa', 'se juega como Pirata o como Huida.'],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],
   [
     '#3D7A34',

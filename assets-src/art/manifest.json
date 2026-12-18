@@ -2264,5 +2264,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/huida.webp",
+    "name": "Pintada · Huida",
+    "use": "Carta Huida (5 cartas) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A big tattered white flag of surrender is the hero of the image: it fills most of the frame, billowing dramatically in the wind against a stormy dusk sky, glowing with warm rim light, painted with rich folds and texture. It is tied to a long oar held up high by a sheepish sailor seen small in a tiny rowboat at the bottom, splashing on dark waves. Far behind, a pirate ship's silhouette. Funny, humble. Vertical composition: the white flag dominates the upper two thirds and the centre, the sea calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:34:52+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/huida.jpg",
+    "seconds": 8.7,
+    "usage": {
+      "promptTokenCount": 517,
+      "candidatesTokenCount": 1639,
+      "totalTokenCount": 2156,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 259
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

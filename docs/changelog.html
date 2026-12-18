@@ -69,6 +69,8 @@
     <ul>
       <li>Las 18 ilustraciones de carta pasan de grabado a <strong>pintura semirrealista</strong> propia, generadas solo a partir de texto con la Sirena como referencia de estilo. Se repitieron tres: Rascal (bloqueada por los dados), el mapa (tenía letras) y Rosie (borde blanco).</li>
       <li><strong>Rosie</strong> vuelve a la imagen de la prueba aprobada: la regenerada salió con tres manos. Se recuperó de la copia local de la prueba (el bruto se había sobrescrito) y se exportó con el mismo encuadre que la maqueta.</li>
+      <li>La <strong>Tigresa</strong> deja de ser mitad roja y mitad blanca: es roja como cualquier Pirata, también en la leyenda «Qué carta gana». Cómo se jugó (Pirata o Huida) sigue escrito bajo la carta en la mesa.</li>
+      <li>Nueva ilustración de la <strong>Huida</strong>: la bandera blanca, grande, es ahora la protagonista; el marinero en su bote queda abajo, pequeño.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
       <li>Carta con el diseño de la maqueta: ilustración a sangre dentro de un borde del color del tipo, degradado hacia ese color al pie, número grande en Pirata One con el palo debajo; los personajes llevan solo su nombre centrado.</li>
     </ul>
@@ -229,10 +231,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">67 peticiones a Gemini (66 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">68 peticiones a Gemini (67 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Huida</b><br><code>cartas-pintadas/huida.webp</code><br><span class="uso">Carta Huida (5 cartas) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:34:52 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A big tattered white flag of surrender is the hero of the image: it fills most of the frame, billowing dramatically in the wind against a stormy dusk sky, glowing with warm rim light, painted with rich folds and texture. It is tied to a long oar held up high by a sheepish sailor seen small in a tiny rowboat at the bottom, splashing on dark waves. Far behind, a pirate ship's silhouette. Funny, humble. Vertical composition: the white flag dominates the upper two thirds and the centre, the sea calm and simple at the bottom of the image.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Prueba pintada · Pirata Rosie</b><br><code>cartas-pintadas/pirata-rosie.webp</code><br><span class="uso">Prueba de estilo pintado para las cartas de pirata</span></td>
@@ -290,7 +298,7 @@
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Huida</b><br><code>cartas-pintadas/huida.webp</code><br><span class="uso">Carta Huida (5 cartas) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:06:54 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:06:54 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>A small rowboat fleeing a pirate ship at dusk, the sailor waving a white flag of surrender on a stick, oars splashing, the large ship's shadow looming behind. Funny, humble. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

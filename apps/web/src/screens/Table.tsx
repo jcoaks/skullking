@@ -23,6 +23,7 @@ import {
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 import { PowerPanel } from './Power';
+import { HistoryTable } from './Scores';
 
 const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
@@ -571,9 +572,15 @@ function moduleLines(modules: string[]): [string, string, string][] {
 
 export function Scoreboard({ view, game }: { view: RoomView; game: PlayerView }) {
   const ranked = [...game.players].sort((a, b) => b.score - a.score);
+  const [sheet, setSheet] = useState(false);
   return (
     <section className="panel" aria-label="Marcador">
-      <h3>Marcador</h3>
+      <div className="marc-h">
+        <h3>Marcador</h3>
+        <button type="button" className="enlace" onClick={() => setSheet(true)}>
+          Ver tabla de puntos
+        </button>
+      </div>
       <ol className="marc" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {ranked.map((p, i) => (
           <li key={p.id}>
@@ -584,18 +591,32 @@ export function Scoreboard({ view, game }: { view: RoomView; game: PlayerView })
           </li>
         ))}
       </ol>
+      {sheet && (
+        <Dialog title="Tabla de puntos" wide onClose={() => setSheet(false)}>
+          {game.history.length === 0 ? (
+            <p>Todavía no ha terminado ninguna ronda.</p>
+          ) : (
+            <HistoryTable view={view} game={game} />
+          )}
+          <button type="button" className="btn sec" onClick={() => setSheet(false)}>
+            Cerrar
+          </button>
+        </Dialog>
+      )}
     </section>
   );
 }
 
 function Side({ view, game }: { view: RoomView; game: PlayerView }) {
   const logBox = useRef<HTMLDivElement>(null);
+  const [logOpen, setLogOpen] = useState(false);
   const wide = typeof matchMedia === 'function' ? matchMedia('(min-width: 981px)').matches : true;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll when a new entry arrives
+  const latest = view.log.at(-1);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll when a new entry arrives or it opens
   useEffect(() => {
     const box = logBox.current;
     if (box) box.scrollTop = box.scrollHeight;
-  }, [view.log.length]);
+  }, [view.log.length, logOpen]);
 
   return (
     <aside className="lado">
@@ -615,9 +636,16 @@ function Side({ view, game }: { view: RoomView; game: PlayerView }) {
           ))}
         </ol>
       </details>
-      <details className="panel plegable" open={wide}>
+      {/* Closed by default: the last entry shows under the title. */}
+      <details
+        className="panel plegable"
+        open={logOpen}
+        onToggle={(e) => setLogOpen(e.currentTarget.open)}
+      >
         <summary>
-          <h3 style={{ display: 'inline' }}>Bitácora</h3>
+          <h3 style={{ display: 'inline' }}>Bitácora</h3>{' '}
+          <span className="bit-n">({view.log.length})</span>
+          {!logOpen && latest && <span className="bit-ultima">{latest.text}</span>}
         </summary>
         <div ref={logBox} className="bit" role="log" aria-live="polite" style={{ marginTop: 10 }}>
           {view.log.map((entry) => (

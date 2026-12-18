@@ -1624,6 +1624,32 @@ tfoot th {
 .dialogo {
   width: min(460px, 100%);
 }
+.dialogo.ancho {
+  width: min(900px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+.marc-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bit-n {
+  font-size: 15px;
+  color: var(--apagado);
+}
+.bit-ultima {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--tinta-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .aviso-pausa {
   display: flex;
   flex-wrap: wrap;

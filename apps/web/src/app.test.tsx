@@ -179,6 +179,18 @@ describe('Table', () => {
     expect(chips).toEqual(['1º', '2º', '3º']);
   });
 
+  it('keeps the log closed and opens the score table in a dialog', async () => {
+    const game = makeGame('playing');
+    const view = makeView(game);
+    render(<Table view={view} game={view.game as NonNullable<typeof view.game>} />);
+    expect(screen.getByRole('log').closest('details')).not.toHaveAttribute('open');
+    await userEvent.click(screen.getByRole('button', { name: 'Ver tabla de puntos' }));
+    const dialog = screen.getByRole('dialog', { name: 'Tabla de puntos' });
+    expect(dialog).toHaveTextContent('Todavía no ha terminado ninguna ronda.');
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('plays a legal card on my turn and rejects the illegal ones', async () => {
     const game = makeGame('playing');
     game.turnIndex = 0;

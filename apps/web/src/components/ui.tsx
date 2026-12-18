@@ -152,10 +152,13 @@ export function Dialog({
   title,
   children,
   onClose,
+  wide = false,
 }: {
   title: string;
   children: ReactNode;
   onClose?: () => void;
+  /** For tables: up to 900 px instead of 460. */
+  wide?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -175,7 +178,7 @@ export function Dialog({
     <div className="velo">
       <div
         ref={box}
-        className="panel dialogo pila"
+        className={`panel dialogo pila${wide ? ' ancho' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

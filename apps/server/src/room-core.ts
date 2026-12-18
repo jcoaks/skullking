@@ -33,9 +33,9 @@ import {
 /** Pure room logic: no WebSockets, storage or clock. `room.ts` adapts it to Cloudflare. */
 
 /** How long the revealed bids stay on the felt before the first card. */
-export const REVEAL_PAUSE_MS = 4000;
+export const REVEAL_PAUSE_MS = 8000;
 /** How long a closed trick stays on the felt: enough to see every card and who took it. */
-export const TRICK_PAUSE_MS = 2500;
+export const TRICK_PAUSE_MS = 5000;
 export const BOT_BID_MS = 900;
 export const BOT_PLAY_MS = 1200;
 

@@ -11,7 +11,15 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { Avatar, clock, Dialog, Rosa } from '../components/ui';
-import { bonusLabel, illegalReason, seatIndex, seatName, statusText } from '../lib/game';
+import {
+  bonusLabel,
+  illegalReason,
+  inPlayOrder,
+  playOrder,
+  seatIndex,
+  seatName,
+  statusText,
+} from '../lib/game';
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
 import { PowerPanel } from './Power';
@@ -48,6 +56,7 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
                 <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} />
                 <div className="inf">
                   <div className="nom">
+                    <OrderBadge game={game} id={p.id} />
                     <span className="nom-txt">{p.name}</span>
                     {p.id === game.dealerId && (
                       <span className="ins" title="Reparte esta ronda">
@@ -194,12 +203,29 @@ function Felt({ view, game }: { view: RoomView; game: PlayerView }) {
   );
 }
 
-/** Whether this player opens the trick being played (or the first one, right after the reveal). */
+/** Whether this player opens the trick being played (or the first one, from the deal on). */
 function leads(game: PlayerView, id: string): boolean {
   return (
-    (game.phase === 'playing' || game.phase === 'bids_revealed') &&
+    (game.phase === 'playing' || game.phase === 'bids_revealed' || game.phase === 'bidding') &&
     game.trick.length < game.players.length &&
     game.leaderId === id
+  );
+}
+
+/** "1º", "2º"…: where this player plays in the current trick (or the next one, between tricks). */
+function OrderBadge({ game, id }: { game: PlayerView; id: string }) {
+  if (game.phase === 'round_scored' || game.phase === 'game_over') return null;
+  const n = playOrder(game, id);
+  return (
+    <span
+      className={`orden${n === 1 ? ' primero' : ''}`}
+      title={`Juega en ${n}º lugar de ${game.players.length}`}
+    >
+      <span aria-hidden="true">{n}º</span>
+      <span className="sr-only">
+        Turno {n} de {game.players.length}
+      </span>
+    </span>
   );
 }
 
@@ -221,8 +247,9 @@ function BidsReveal({ view, game }: { view: RoomView; game: PlayerView }) {
     <div className="revelacion" role="status">
       <h2>Apuestas de la ronda {game.round}</h2>
       <ul className="apuestas">
-        {game.players.map((p) => (
+        {inPlayOrder(game, game.players).map((p) => (
           <li key={p.id} className={p.id === game.me ? 'yo' : undefined}>
+            <OrderBadge game={game} id={p.id} />
             <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} small />
             <span className="n">{p.id === game.me ? 'Tú' : seatName(view, p.id)}</span>
             <b>{p.bid ?? 0}</b>
@@ -317,10 +344,15 @@ function BidPanel({ view, game, left }: { view: RoomView; game: PlayerView; left
           <strong>Apostaste {me?.bid}.</strong> Esperando a los demás…
         </p>
       )}
+      <p className="abre-ronda">
+        Abre la primera baza:{' '}
+        <b>{game.leaderId === game.me ? 'tú' : seatName(view, game.leaderId)}</b>
+      </p>
       <div className="quien">
-        <span className="sr-only">Quién ya apostó:</span>
-        {game.players.map((p) => (
+        <span className="sr-only">Orden de juego y quién ya apostó:</span>
+        {inPlayOrder(game, game.players).map((p) => (
           <span className="chip" key={p.id}>
+            <b className="n-orden">{playOrder(game, p.id)}º</b>{' '}
             {p.id === game.me ? 'Tú' : seatName(view, p.id)} {p.hasBid ? '✓' : '· pensando…'}
           </span>
         ))}
@@ -396,6 +428,7 @@ function Hand({ view, game }: { view: RoomView; game: PlayerView }) {
           />
           <div>
             <div className="nom">
+              <OrderBadge game={game} id={game.me} />
               {seatName(view, game.me)} <i>· tu mano</i>
               {leads(game, game.me) && (
                 <span className="abre" title="Abres la baza">

@@ -164,6 +164,21 @@ describe('Table', () => {
     expect(send).toHaveBeenCalledWith({ type: 'action', action: { type: 'bid', amount: 1 } });
   });
 
+  it('shows who opens and the play order before anyone bids', () => {
+    const game = makeGame('bidding');
+    const view = makeView(game);
+    const pv = view.game as NonNullable<typeof view.game>;
+    render(<Table view={view} game={pv} />);
+    const leader = pv.players.find((p) => p.id === pv.leaderId);
+    const opens = screen.getByText('Abre la primera baza:', { exact: false });
+    expect(opens).toHaveTextContent(pv.leaderId === pv.me ? 'tú' : (leader?.name ?? '?'));
+    // Every seat gets its place, 1º to 3º, and the chips follow that order.
+    for (const n of [1, 2, 3])
+      expect(screen.getAllByText(`Turno ${n} de 3`).length).toBeGreaterThan(0);
+    const chips = [...document.querySelectorAll('.quien .n-orden')].map((el) => el.textContent);
+    expect(chips).toEqual(['1º', '2º', '3º']);
+  });
+
   it('plays a legal card on my turn and rejects the illegal ones', async () => {
     const game = makeGame('playing');
     game.turnIndex = 0;

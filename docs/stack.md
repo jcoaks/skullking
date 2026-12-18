@@ -55,9 +55,9 @@ bidding → bids_revealed → playing ⟲ (trick_done → [power]) → round_sco
 | `lobby`         | Sala de espera: jugadores, bots, módulos, temporizadores.                              |
 | `dealing`       | Baraja con semilla, reparte `cardsInRound` cartas, fija quién abre. Interludio breve.  |
 | `bidding`       | Apuestas simultáneas y ocultas. La vista pública muestra `hasBid`, nunca el valor.     |
-| `bids_revealed` | Pausa (≈4 s, la da la alarma) con todas las apuestas visibles.                         |
+| `bids_revealed` | Pausa (≈8 s, la da la alarma) con todas las apuestas visibles.                         |
 | `playing`       | Un turno a la vez en sentido horario.                                                  |
-| `trick_done`    | Pausa (≈2,5 s) mostrando la baza y su ganador.                                         |
+| `trick_done`    | Pausa (≈5 s) mostrando la baza y su ganador.                                           |
 | `power`         | Solo con poderes de piratas: el ganador resuelve el poder de su Pirata.                |
 | `round_scored`  | Hoja de puntos. Todos reconocen para seguir (bots, automático); a los 60 s sigue sola. |
 | `game_over`     | Clasificación; el anfitrión puede iniciar otra partida.                                |

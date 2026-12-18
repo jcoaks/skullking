@@ -12,6 +12,21 @@ export function seatIndex(game: PlayerView, id: string): number {
   );
 }
 
+/**
+ * Position (1 = opens) of a player in the trick being played, or in the next one.
+ * Known from the deal on: whoever sits after the dealer opens the first trick.
+ */
+export function playOrder(game: PlayerView, id: string): number {
+  const n = game.players.length;
+  const leader = seatIndex(game, game.leaderId);
+  return ((seatIndex(game, id) - leader + n) % n) + 1;
+}
+
+/** Players sorted in the order they play the current (or next) trick. */
+export function inPlayOrder<T extends { id: string }>(game: PlayerView, players: T[]): T[] {
+  return [...players].sort((a, b) => playOrder(game, a.id) - playOrder(game, b.id));
+}
+
 /** Text of the status banner over the felt. */
 export function statusText(view: RoomView, game: PlayerView): { text: string; hot: boolean } {
   const mine = game.turnId === game.me;

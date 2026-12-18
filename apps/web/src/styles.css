@@ -1429,6 +1429,34 @@ details.plegable > summary::-webkit-details-marker {
 .abrio {
   color: var(--laton);
 }
+/* Play order in the trick: 1º opens. Known from the deal, so it helps to bid. */
+.orden {
+  display: inline-block;
+  min-width: 1.9em;
+  margin-right: 6px;
+  padding: 0 4px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 3px;
+  background: var(--papel-claro);
+  color: var(--tinta);
+  font-family: var(--etiqueta);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  vertical-align: middle;
+}
+.orden.primero {
+  background: var(--laton);
+}
+.apuestas .orden {
+  margin-right: 0;
+}
+.abre-ronda b,
+.n-orden {
+  color: var(--laton);
+}
 .siguiente-abre {
   color: var(--tapete-suave);
   font-size: 15px;

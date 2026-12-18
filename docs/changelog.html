@@ -71,6 +71,7 @@
       <li><strong>Rosie</strong> vuelve a la imagen de la prueba aprobada: la regenerada salió con tres manos. Se recuperó de la copia local de la prueba (el bruto se había sobrescrito) y se exportó con el mismo encuadre que la maqueta.</li>
       <li>La <strong>Tigresa</strong> deja de ser mitad roja y mitad blanca: es roja como cualquier Pirata, también en la leyenda «Qué carta gana». Cómo se jugó (Pirata o Huida) sigue escrito bajo la carta en la mesa.</li>
       <li>Nueva ilustración de la <strong>Huida</strong>: la bandera blanca, grande, es ahora la protagonista; el marinero en su bote queda abajo, pequeño.</li>
+      <li>Nuevo <strong>Skull King</strong>: sentado en un trono de cofres con oro, abrigo naranja y copa en alto, en tonos que casan con el naranja de su carta.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
       <li>Carta con el diseño de la maqueta: ilustración a sangre dentro de un borde del color del tipo, degradado hacia ese color al pie, número grande en Pirata One con el palo debajo; los personajes llevan solo su nombre centrado.</li>
     </ul>
@@ -231,10 +232,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">68 peticiones a Gemini (67 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">69 peticiones a Gemini (68 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Skull King</b><br><code>cartas-pintadas/skullking.webp</code><br><span class="uso">Carta Skull King (1 carta) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:36:33 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>The Skull King, a grinning skeletal pirate monarch with a lot of swagger, lounging on a throne made of overflowing treasure chests and gold coins on the deck of his ship. He wears a heavy burnt-orange velvet coat with gold embroidery and a fur collar, a massive spiked golden crown set slightly askew on his skull, rings on his bony fingers, one hand raising a jewelled goblet in a toast, the other resting on a cutlass across his knees. Warm amber light from lanterns and a fiery orange sunset sky behind him, glowing gold eye sockets. Regal, menacing and charismatic, with a wicked sense of humour. Centered vertical composition, the king in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Huida</b><br><code>cartas-pintadas/huida.webp</code><br><span class="uso">Carta Huida (5 cartas) (estilo pintado)</span></td>
@@ -340,7 +347,7 @@
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Skull King</b><br><code>cartas-pintadas/skullking.webp</code><br><span class="uso">Carta Skull King (1 carta) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:05:56 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:05:56 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>Portrait of the Skull King: a towering skeletal pirate monarch in a tattered captain's coat and a tall jagged crown, hands resting on a cutlass planted in the deck, empty glowing eye sockets rendered as solid brass gold, stormy sea behind him with towering waves. Imposing, regal, a little absurd. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

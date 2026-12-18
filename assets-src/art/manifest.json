@@ -2299,5 +2299,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/skullking.webp",
+    "name": "Pintada · Skull King",
+    "use": "Carta Skull King (1 carta) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: The Skull King, a grinning skeletal pirate monarch with a lot of swagger, lounging on a throne made of overflowing treasure chests and gold coins on the deck of his ship. He wears a heavy burnt-orange velvet coat with gold embroidery and a fur collar, a massive spiked golden crown set slightly askew on his skull, rings on his bony fingers, one hand raising a jewelled goblet in a toast, the other resting on a cutlass across his knees. Warm amber light from lanterns and a fiery orange sunset sky behind him, glowing gold eye sockets. Regal, menacing and charismatic, with a wicked sense of humour. Centered vertical composition, the king in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/sirena-a.jpg",
+    "at": "2026-12-18T22:36:33+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/skullking.jpg",
+    "seconds": 7.9,
+    "usage": {
+      "promptTokenCount": 545,
+      "candidatesTokenCount": 1481,
+      "totalTokenCount": 2026,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 287
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

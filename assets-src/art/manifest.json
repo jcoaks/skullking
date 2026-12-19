@@ -3128,5 +3128,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/botin-b.webp",
+    "name": "Pintada · Botín (variante B)",
+    "use": "Segunda carta de Botín (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Two pirate allies celebrating a shared haul: two forearms reach in from the left and right edges and clink two big wooden, iron-banded tankards together in the centre of the image, foam splashing up. Each hand grips its own tankard by the handle, natural anatomy, exactly two hands, one from each side; one sleeve is deep red cloth, the other is dark blue cloth. The faces are out of frame. Below the tankards, on a worn wooden table, a bulging open leather sack spills a generous heap of gold doubloons, pearls and coloured gems. Dim ship's cabin behind with warm lantern light and a window onto a dusk sea. The clinking tankards and the gold are the clear, dominant subject. Absolutely no map, no scroll, no parchment, no compass, no treasure chest, no box anywhere in the image. Centered vertical composition, tankards in the upper half, gold in the middle, calm and simple bare table at the bottom of the image.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/botin-a-apreton.jpg",
+    "at": "2026-12-19T23:24:05+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/botin-b.jpg",
+    "seconds": 9.2,
+    "usage": {
+      "promptTokenCount": 603,
+      "candidatesTokenCount": 1639,
+      "totalTokenCount": 2242,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 345
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

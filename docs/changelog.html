@@ -110,6 +110,7 @@
       <li><strong>Bribón</strong> lanza ahora dos dados en vez de una moneda, como su poder de apostar, con la mano abierta y sin guante; su loro es verde corriente. Los dados se redujeron a mano sobre la imagen (al 60 %). Sus caras son las de un dado real (las opuestas suman 7 y ninguna se repite): uno muestra 5, 4 y 1, y el otro 1, 2 y 4.</li>
       <li>En el móvil, los nombres de los asientos ya no se parten con guion cuando llevan «Abre» al lado.</li>
       <li><strong>Bendt el Bandido</strong> ya no esconde cartas a la espalda: solo lleva las de la mano de delante. Retoque a mano sobre la misma imagen; lo demás no cambia.</li>
+      <li>La segunda carta de <strong>Botín</strong> ya no es un mapa enrollado (se confundía con las cartas de Mapas): dos piratas brindan con sus jarras sobre un saco de oro y joyas, en pareja con el apretón de manos de la primera.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -272,10 +273,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">92 peticiones a Gemini (90 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">93 peticiones a Gemini (91 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Botín (variante B)</b><br><code>cartas-pintadas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 23:24:05 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Two pirate allies celebrating a shared haul: two forearms reach in from the left and right edges and clink two big wooden, iron-banded tankards together in the centre of the image, foam splashing up. Each hand grips its own tankard by the handle, natural anatomy, exactly two hands, one from each side; one sleeve is deep red cloth, the other is dark blue cloth. The faces are out of frame. Below the tankards, on a worn wooden table, a bulging open leather sack spills a generous heap of gold doubloons, pearls and coloured gems. Dim ship's cabin behind with warm lantern light and a window onto a dusk sea. The clinking tankards and the gold are the clear, dominant subject. Absolutely no map, no scroll, no parchment, no compass, no treasure chest, no box anywhere in the image. Centered vertical composition, tankards in the upper half, gold in the middle, calm and simple bare table at the bottom of the image.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Pirata · Bendt el Bandido</b><br><code>cartas-pintadas/pirata-bendt.webp</code><br><span class="uso">Carta Pirata (poder: roba 2 y descarta 2) (estilo pintado)</span></td>
@@ -473,7 +480,7 @@ IMPORTANT: draw ONLY the seal as a cut-out sticker on a flat solid magenta #FF00
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Botín (variante B)</b><br><code>cartas-pintadas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:11 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:07:11 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>A rolled treasure map tied with a ribbon resting on a heap of gold coins and a single large ruby, a compass and a dagger beside it. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

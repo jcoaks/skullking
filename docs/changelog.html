@@ -92,6 +92,7 @@
       <li>El rojo de los <strong>Piratas</strong> y la Tigresa es un poco más vivo (#761818 en lugar de #5E1414), también en la leyenda «Qué carta gana».</li>
       <li>El naranja del <strong>Skull King</strong> pasa a un óxido más oscuro y serio (#9A4316 en lugar de #C4561A).</li>
       <li>El turquesa de la <strong>Sirena</strong> pasa a un azul marino verdoso más oscuro (#3F8796 en lugar de #5FAFA0), también en la leyenda.</li>
+      <li>La <strong>Ballena</strong> ya no tiene arpones clavados en el lomo: la misma escena con la ballena limpia.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -254,10 +255,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">80 peticiones a Gemini (79 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">81 peticiones a Gemini (80 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Ballena Blanca</b><br><code>cartas-pintadas/ballena.webp</code><br><span class="uso">Módulo Ballena Blanca (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 05:09:55 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A giant white whale breaching out of dark water, its smooth back clean and unharmed: no harpoons, no spears, no ropes or lines attached to it, a tiny wrecked rowboat beneath it, mist and spray drawn with fine lines. Majestic, calm, pale cream against deep sea green. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Botín (variante A)</b><br><code>cartas-pintadas/botin-a.webp</code><br><span class="uso">Módulo Botín (2 cartas) (estilo pintado)</span></td>
@@ -369,7 +376,7 @@
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Ballena Blanca</b><br><code>cartas-pintadas/ballena.webp</code><br><span class="uso">Módulo Ballena Blanca (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:07:27 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>A giant white whale breaching out of dark water, scarred harpoons in its back, a tiny wrecked rowboat beneath it, mist and spray drawn with fine lines. Majestic, calm, pale cream against deep sea green. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

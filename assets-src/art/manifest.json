@@ -2719,5 +2719,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/ballena.webp",
+    "name": "Pintada · Ballena Blanca",
+    "use": "Módulo Ballena Blanca (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A giant white whale breaching out of dark water, its smooth back clean and unharmed: no harpoons, no spears, no ropes or lines attached to it, a tiny wrecked rowboat beneath it, mist and spray drawn with fine lines. Majestic, calm, pale cream against deep sea green. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/ballena-arpones.jpg",
+    "at": "2026-12-19T05:09:55+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/ballena.jpg",
+    "seconds": 9.2,
+    "usage": {
+      "promptTokenCount": 481,
+      "candidatesTokenCount": 1515,
+      "totalTokenCount": 1996,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 223
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

@@ -1195,7 +1195,7 @@ summary:focus-visible {
 }
 .k-skullking {
   /* Orange: no other card uses it (black is the trump suit, red the Pirates, yellow the Chests). */
-  --bg: #c4561a;
+  --bg: #9a4316;
   --fg: #fff3d6;
 }
 .k-mermaid {

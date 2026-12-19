@@ -2579,5 +2579,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/palo-loros.webp",
+    "name": "Pintada · Palo · Loros",
+    "use": "Ilustración de las cartas de Loros (1–14) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large scarlet-macaw pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; plumage like a scarlet macaw: brilliant red head, chest and body, a band of yellow on the wings, wing feathers shading from green to deep royal blue, long red-and-blue tail, white face patch around the eye. Red, green and blue are all clearly visible; red dominates. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/loros-anterior.jpg",
+    "at": "2026-12-19T04:26:43+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-loros.jpg",
+    "seconds": 8.6,
+    "usage": {
+      "promptTokenCount": 610,
+      "candidatesTokenCount": 1541,
+      "totalTokenCount": 2151,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 352
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

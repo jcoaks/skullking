@@ -102,7 +102,8 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
           view={view}
           game={game}
           flying={flight?.card.id}
-          gathered={!!gather && gather.key === closedKey}
+          // Once carried off, the trick stays off the felt until the next one starts.
+          gathered={(!!gather && gather.key === closedKey) || arrived === closedKey}
         />
         <Hand
           view={view}

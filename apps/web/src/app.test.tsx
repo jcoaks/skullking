@@ -292,7 +292,7 @@ describe('Score sheet and final', () => {
     game.winners = ['p2'];
     const view = makeView(game, { status: 'game_over' });
     render(<Final view={view} game={view.game as NonNullable<typeof view.game>} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Gana Bot Calico');
+    expect(screen.getByRole('status')).toHaveTextContent('Gana Calico');
     await userEvent.click(screen.getByRole('button', { name: 'Jugar otra partida' }));
     expect(send).toHaveBeenCalledWith({ type: 'new_game' });
   });
@@ -316,14 +316,14 @@ describe('PowerPanel', () => {
   it('shows only a notice to the other players', () => {
     const { view, gv } = powerView('rosie', 'choose', 'p2');
     render(<PowerPanel view={view} game={gv} />);
-    expect(screen.getByRole('status')).toHaveTextContent('Bot Calico decide el poder de Rosie');
+    expect(screen.getByRole('status')).toHaveTextContent('Calico decide el poder de Rosie');
     expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('Rosie chooses who opens and can be skipped', async () => {
     const { view, gv } = powerView('rosie');
     render(<PowerPanel view={view} game={gv} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Abre Bot Vane' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Abre Vane' }));
     expect(send).toHaveBeenCalledWith({
       type: 'action',
       action: { type: 'use_power', target: 'p3' },

@@ -388,6 +388,17 @@ describe('a game with bots', () => {
     expect(state.game?.hands.p1?.length).toBe(handBefore - 1);
   });
 
+  it('names bots without a prefix and never like a person at the table', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      let state = room('morgan');
+      state = run(state, 'p1', { type: 'configure', config: { bots: 7 } }, seed);
+      state = run(state, 'p1', { type: 'start' }, seed);
+      const names = state.seats.map((s) => s.name.toLowerCase());
+      expect(new Set(names).size).toBe(8);
+      expect(names.some((n) => n.startsWith('bot '))).toBe(false);
+    }
+  });
+
   it('turns a leaving player into a bot and keeps playing', () => {
     let state = room('Ana');
     state = join(state, 'Beto').state;

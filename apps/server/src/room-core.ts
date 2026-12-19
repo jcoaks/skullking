@@ -352,13 +352,18 @@ function startGame(state: RoomState, ctx: Context): Outcome {
   }
   if (total > MAX_SEATS) return failure('too_many_players', `La mesa admite ${MAX_SEATS} asientos`);
 
-  const botNames = shuffle(BOT_NAMES, ctx.random);
+  // A bot never shares its name with a person at the table.
+  const humanNames = new Set(humanSeats.map((s) => s.name.toLowerCase()));
+  const botNames = shuffle(
+    BOT_NAMES.filter((n) => !humanNames.has(n.toLowerCase())),
+    ctx.random,
+  );
   const takenIds = new Set(state.seats.map((s) => s.id));
   const bots: Seat[] = [];
   for (let i = 0; i < state.config.bots; i++) {
     let id = `p${state.nextSeatNo++}`;
     while (takenIds.has(id)) id = `p${state.nextSeatNo++}`;
-    bots.push(newSeat(id, `Bot ${botNames[i]}`, ctx, true));
+    bots.push(newSeat(id, botNames[i] as string, ctx, true));
   }
   state.seats = shuffle([...humanSeats, ...bots], ctx.random);
   state.game = createGame(

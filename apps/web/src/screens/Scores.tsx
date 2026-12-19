@@ -1,6 +1,6 @@
 import type { PlayerView, RoundRow } from '@skullking/engine';
 import type { RoomView } from '@skullking/protocol';
-import { Avatar, clock } from '../components/ui';
+import { Avatar, BotTag, clock } from '../components/ui';
 import { bonusLabel, seatIndex, seatName } from '../lib/game';
 import { useServerNow } from '../lib/useNow';
 import { useRoom } from '../store/room';
@@ -85,7 +85,7 @@ export function HistoryTable({
             <th scope="col">Ronda</th>
             {players.map((p) => (
               <th scope="col" key={p.id}>
-                {compact ? seatName(view, p.id).replace(/^Bot /, '') : seatName(view, p.id)}
+                {seatName(view, p.id)}
               </th>
             ))}
           </tr>
@@ -187,6 +187,7 @@ export function ScoreSheet({ view, game }: { view: RoomView; game: PlayerView })
                 <div>
                   <div className="nom">
                     {row.playerId === game.me ? 'Tú' : seatName(view, row.playerId)}
+                    {game.players.find((p) => p.id === row.playerId)?.bot && <BotTag />}
                   </div>
                   <div className="det">
                     Apostó {row.bid} · ganó {row.won}
@@ -246,7 +247,10 @@ export function Final({ view, game }: { view: RoomView; game: PlayerView }) {
           <li key={p.id} className={`fila-p${game.winners.includes(p.id) ? ' gana' : ''}`}>
             <span className="pos">{i + 1}</span>
             <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} />
-            <span className="n">{p.id === game.me ? `${p.name} (tú)` : p.name}</span>
+            <span className="n">
+              {p.id === game.me ? `${p.name} (tú)` : p.name}
+              {p.bot && <BotTag />}
+            </span>
             <span className="s">{p.score}</span>
           </li>
         ))}

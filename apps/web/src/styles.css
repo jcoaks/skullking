@@ -1443,11 +1443,51 @@ details.plegable > summary::-webkit-details-marker {
   text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
 }
 .carta .bono.blanco {
-  /* Tigress as Escape: the same pennant in plain white, with no figure. */
-  background: linear-gradient(160deg, #ffffff 0%, #f1ece0 55%, #cfc6b2 100%);
+  /* Tigress as Escape: a white cloth pennant with soft folds and a gold hem, with no figure. */
+  background: linear-gradient(160deg, #f0d88c 0%, #c99a35 55%, #94691c 100%);
 }
 .carta .bono.blanco::before {
   content: "\00a0";
+}
+.carta .bono.blanco::after {
+  content: "";
+  position: absolute;
+  inset: 0 0.12em 0.2em;
+  background:
+    linear-gradient(to bottom, rgba(58, 37, 8, 0.4), transparent 22%),
+    linear-gradient(
+      96deg,
+      #d9d0bd 0%,
+      #ffffff 16%,
+      #f6f1e6 30%,
+      #c9bfa9 43%,
+      #fffdf8 56%,
+      #f3ecdd 72%,
+      #bdb29b 86%,
+      #ece4d3 100%
+    );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.es-bot {
+  /* Outline chip with a robot head: follows the text colour, so it also works on dark seats. */
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 18px;
+  margin-left: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.75;
+  vertical-align: middle;
+}
+.es-bot svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 /* Who opens the trick: a brass tag next to the name, and on the felt. */
 .abre {

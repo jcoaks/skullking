@@ -9,8 +9,8 @@ export function makeGame(
   let state = createGame(
     [
       { id: 'p1', name: 'Ana', bot: false },
-      { id: 'p2', name: 'Bot Calico', bot: true },
-      { id: 'p3', name: 'Bot Vane', bot: true },
+      { id: 'p2', name: 'Calico', bot: true },
+      { id: 'p3', name: 'Vane', bot: true },
     ],
     { rounds: 5 },
     random,

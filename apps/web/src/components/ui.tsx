@@ -56,6 +56,19 @@ export function Avatar({
   );
 }
 
+/** Marks a seat played by the computer, next to its name. */
+export function BotTag() {
+  return (
+    <span className="es-bot" role="img" aria-label="Bot" title="Bot">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5V8 M5 8h14v11H5z M2.5 12v3.5 M21.5 12v3.5 M9.5 16h5" />
+        <path d="M9 12.2v.1 M15 12.2v.1" strokeWidth="3" />
+        <circle cx="12" cy="3.2" r="1.2" />
+      </svg>
+    </span>
+  );
+}
+
 export function Rosa() {
   const [broken, setBroken] = useState(false);
   if (!broken) {

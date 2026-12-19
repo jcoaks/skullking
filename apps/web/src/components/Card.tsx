@@ -151,6 +151,11 @@ export function Card({
           </span>
         )
       )}
+      {card.kind === 'suit' && card.suit === 'jolly' && (
+        <span className="triunfo" aria-hidden="true">
+          Triunfo
+        </span>
+      )}
       {badge && (
         <span
           className={`bono${badge.white ? ' blanco' : ''}`}

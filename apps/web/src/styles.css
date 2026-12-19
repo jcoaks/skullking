@@ -667,6 +667,11 @@ summary:focus-visible {
   color: var(--apagado);
 }
 
+.datos-baza {
+  /* Keeps its height while empty, so the table does not jump when the lead suit appears. */
+  justify-content: center;
+  min-height: 38px;
+}
 .tapete {
   position: relative;
   overflow: hidden;
@@ -1157,6 +1162,18 @@ summary:focus-visible {
   bottom: 0.25em;
   font-size: max(0.55em, 9px);
   text-align: left;
+}
+.carta .triunfo {
+  /* The trump suit says so on the card itself, at the right of the rank. */
+  position: absolute;
+  z-index: 1;
+  right: 0.5em;
+  bottom: 1.75em;
+  color: var(--num);
+  font-family: var(--titulo);
+  font-size: max(0.55em, 9px);
+  line-height: 1;
+  text-shadow: 0 0.07em 0 rgba(0, 0, 0, 0.6);
 }
 .carta.chica {
   font-size: 10.67px;
@@ -1766,6 +1783,9 @@ tfoot th {
   .cartas .carta .indice {
     bottom: 0.1em;
     font-size: 2.2em;
+  }
+  .cartas .carta .triunfo {
+    bottom: 0.6em;
   }
 
   .mano {

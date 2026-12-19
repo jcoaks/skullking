@@ -285,10 +285,7 @@ function Felt({
         <BidPanel view={view} game={game} left={left} />
       ) : (
         <>
-          <div className="fila" style={{ justifyContent: 'center' }}>
-            <span className="chip">
-              Triunfo · <b>Jolly Roger</b>
-            </span>
+          <div className="fila datos-baza">
             {lead && (
               <span className="chip">
                 Palo de salida · <b>{suitLabel(lead)}</b>

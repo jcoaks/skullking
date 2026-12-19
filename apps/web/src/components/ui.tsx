@@ -118,8 +118,8 @@ export function Logo() {
         src="/art/inicio/logo.png"
         alt=""
         aria-hidden="true"
-        width={34}
-        height={34}
+        width={42}
+        height={42}
         onError={() => setBroken(true)}
       />
     );

@@ -8,7 +8,7 @@ Magenta (#FF00FF) backgrounds are keyed out with a soft edge and the pink fringe
 import os
 import sys
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(REPO, 'assets-src/art/raw')
@@ -60,6 +60,17 @@ def key_magenta(img: Image.Image) -> Image.Image:
     return img
 
 
+def cut_to_outline(img: Image.Image) -> Image.Image:
+    """Cuts everything outside the dark outline (background and white sticker border) to transparent."""
+    img = img.convert('RGB')
+    # Dark ink stops the fill, so light shapes inside the outline stay.
+    mask = img.convert('L').point(lambda v: 0 if v < 70 else 255)
+    ImageDraw.floodfill(mask, (0, 0), 128)
+    alpha = mask.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(5))
+    img.putalpha(alpha)
+    return img
+
+
 def paper_to_alpha(img: Image.Image) -> Image.Image:
     """The paper becomes transparent and the ink stays, so the art sits on any parchment (a baked multiply)."""
     img = img.convert('RGB')
@@ -107,7 +118,7 @@ def process(file: str) -> None:
     img = Image.open(src)
     keyed = file.startswith(KEYED)
     if keyed:
-        img = key_magenta(img)
+        img = cut_to_outline(img) if file.startswith('inicio/logo') else key_magenta(img)
         bbox = img.getbbox()
         if bbox:
             # Trim empty space, keep it square with a small margin.

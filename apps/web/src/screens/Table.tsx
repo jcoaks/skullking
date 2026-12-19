@@ -35,6 +35,8 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
   // The closed trick is carried off to its winner just before the next one starts.
   const closed = game.phase === 'trick_done' ? game.lastTrick : null;
   const closedKey = closed?.plays[0] ? `${game.round}-${closed.plays[0].card.id}` : null;
+  const last = game.lastTrick?.plays[0];
+  const lastKey = last ? `${game.round}-${last.card.id}` : null;
   const at = view.autoAdvance?.at;
   const [arrived, setArrived] = useState<string | null>(null);
   const [gather, setGather] = useState<{
@@ -102,8 +104,14 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
           view={view}
           game={game}
           flying={flight?.card.id}
-          // Once carried off, the trick stays off the felt until the next one starts.
-          gathered={(!!gather && gather.key === closedKey) || arrived === closedKey}
+          // Once carried off, the trick stays off the felt, also while its cards leave the DOM
+          // as the next trick starts.
+          gathered={
+            (!!gather && gather.key === closedKey) ||
+            (!!lastKey &&
+              arrived === lastKey &&
+              (game.phase === 'trick_done' || game.trick.length === 0))
+          }
         />
         <Hand
           view={view}
@@ -305,7 +313,7 @@ function Felt({
             hidden={game.phase === 'bids_revealed'}
             className={`jugadas${resolved ? ' resuelta' : ''}${destroyed ? ' destruida' : ''}${gathered ? ' recogida' : ''}`}
           >
-            <AnimatePresence initial={false}>
+            <AnimatePresence initial={false} custom={gathered}>
               {game.trick.map((play, index) => (
                 <motion.div
                   key={`${game.round}-${game.trickNumber}-${play.card.id}`}
@@ -318,7 +326,14 @@ function Felt({
                       : { opacity: 0, y: -24, scale: 0.9 }
                   }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
+                  variants={{
+                    // A trick already carried to its winner just goes, without showing again.
+                    out: (gone: boolean) =>
+                      gone
+                        ? { opacity: 0, transition: { duration: 0 } }
+                        : { opacity: 0, scale: 0.9 },
+                  }}
+                  exit="out"
                   transition={{ duration: 0.22 }}
                 >
                   {winnerId === play.playerId && <span className="sello-gana">Gana</span>}

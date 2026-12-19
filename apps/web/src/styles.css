@@ -2187,12 +2187,19 @@ fieldset {
   font-weight: 400;
 }
 .cajon .cerrar {
+  /* The X sits dead centre: no padding, no text baseline under the icon. */
+  display: grid;
+  place-items: center;
+  padding: 0;
   width: 44px;
   height: 44px;
   border: 2px solid var(--tinta);
   background: none;
   color: var(--tinta);
   cursor: pointer;
+}
+.cajon .cerrar svg {
+  display: block;
 }
 .cajon-cuerpo {
   flex: 1;

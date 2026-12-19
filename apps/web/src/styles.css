@@ -1210,7 +1210,7 @@ summary:focus-visible {
   --fg: #f4e9cc;
 }
 .k-tigress {
-  /* Red like every Pirate; the choice (Pirata or Huida) is said under the card when played. */
+  /* Red like every Pirate; played as an Escape the card takes `k-escape` instead (Card.tsx). */
   --bg: #761818;
   --fg: #f4e9cc;
 }
@@ -1443,8 +1443,38 @@ details.plegable > summary::-webkit-details-marker {
   text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
 }
 .carta .bono.blanco {
-  /* Tigress as Escape: a white cloth pennant with soft folds and a gold hem, with no figure. */
-  background: linear-gradient(160deg, #f0d88c 0%, #c99a35 55%, #94691c 100%);
+  /* Tigress as Escape: a strip of white linen with no figure. The edge is the same cloth, folded
+     over as a hem (a shade darker), and the cut is slightly uneven, like torn fabric. */
+  --tela: linear-gradient(
+    96deg,
+    #e2dac8 0%,
+    #ffffff 18%,
+    #f7f2e8 34%,
+    #d6cdb9 46%,
+    #fffdf8 58%,
+    #f5efe2 74%,
+    #cfc5b0 88%,
+    #eee7d8 100%
+  );
+  --corte: polygon(
+    0 0,
+    100% 0,
+    97% 22%,
+    100% 45%,
+    97% 70%,
+    100% 98%,
+    84% 91%,
+    72% 89%,
+    50% 78%,
+    31% 87%,
+    17% 92%,
+    1% 100%,
+    3% 72%,
+    0 48%,
+    3% 24%
+  );
+  background: linear-gradient(rgba(112, 96, 68, 0.42), rgba(112, 96, 68, 0.42)), var(--tela);
+  clip-path: var(--corte);
 }
 .carta .bono.blanco::before {
   content: "\00a0";
@@ -1452,21 +1482,9 @@ details.plegable > summary::-webkit-details-marker {
 .carta .bono.blanco::after {
   content: "";
   position: absolute;
-  inset: 0 0.12em 0.2em;
-  background:
-    linear-gradient(to bottom, rgba(58, 37, 8, 0.4), transparent 22%),
-    linear-gradient(
-      96deg,
-      #d9d0bd 0%,
-      #ffffff 16%,
-      #f6f1e6 30%,
-      #c9bfa9 43%,
-      #fffdf8 56%,
-      #f3ecdd 72%,
-      #bdb29b 86%,
-      #ece4d3 100%
-    );
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  inset: 0 0.13em 0.2em;
+  background: linear-gradient(to bottom, rgba(70, 58, 38, 0.35), transparent 22%), var(--tela);
+  clip-path: var(--corte);
 }
 .es-bot {
   /* Outline chip with a robot head: follows the text colour, so it also works on dark seats. */

@@ -75,6 +75,15 @@ describe('Card', () => {
     render(<Card card={parseCard('tigress')} tigressAs="pirate" />);
     expect(screen.getByRole('img', { name: 'Tigresa, como Pirata' })).toBeInTheDocument();
   });
+
+  it('turns the Tigress white only when played as an Escape', () => {
+    render(<Card card={parseCard('tigress')} tigressAs="escape" />);
+    expect(screen.getByRole('img', { name: 'Tigresa, como Huida' })).toHaveClass('k-escape');
+    render(<Card card={parseCard('tigress')} tigressAs="pirate" />);
+    expect(screen.getByRole('img', { name: 'Tigresa, como Pirata' })).toHaveClass('k-tigress');
+    render(<Card card={parseCard('tigress')} />);
+    expect(screen.getByRole('img', { name: 'Tigresa' })).toHaveClass('k-tigress');
+  });
 });
 
 describe('markdown', () => {

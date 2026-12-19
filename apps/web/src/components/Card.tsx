@@ -115,6 +115,9 @@ export function Card({
   const [broken, setBroken] = useState(false);
   const portrait = broken ? undefined : portraitOf(card);
   const badge = bonusBadge(card, tigressAs);
+  // Played as an Escape, the Tigress takes the Escape's white.
+  const kindClass =
+    card.kind === 'tigress' && tigressAs === 'escape' ? 'k-escape' : cardClass(card);
   const glyph = (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d={iconPath(card)} />
@@ -122,7 +125,7 @@ export function Card({
   );
   return (
     <div
-      className={`carta ${cardClass(card)}${card.kind === 'suit' ? ' num' : ''}${small ? ' chica' : ''}`}
+      className={`carta ${kindClass}${card.kind === 'suit' ? ' num' : ''}${small ? ' chica' : ''}`}
       role="img"
       aria-label={`${cardLabel(card)}${tigressAs ? (tigressAs === 'pirate' ? ', como Pirata' : ', como Huida') : ''}`}
     >

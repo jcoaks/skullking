@@ -2614,5 +2614,75 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/palo-loros.webp",
+    "name": "Pintada · Palo · Loros",
+    "use": "Ilustración de las cartas de Loros (1–14) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A large scarlet-macaw pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; plumage like a scarlet macaw: brilliant red head, chest and body, a band of yellow on the wings, wing feathers shading from green to deep royal blue, long red-and-blue tail, white face patch around the eye. Red, green and blue are all clearly visible; red dominates. A natural, wild bird: no eye patch, no necklace, no chains, no cords, no medals, no coins, no jewellery or accessories of any kind on the bird; both eyes visible and natural. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.",
+    "ref": "assets-src/art/raw/cartas-pintadas/palo-mapas.jpg",
+    "at": "2026-12-19T04:30:31+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/palo-loros.jpg",
+    "seconds": 8.5,
+    "usage": {
+      "promptTokenCount": 652,
+      "candidatesTokenCount": 1559,
+      "totalTokenCount": 2211,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 394
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/botin-a.webp",
+    "name": "Pintada · Botín (variante A)",
+    "use": "Módulo Botín (2 cartas) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: A pact between two pirates: two weathered hands clasped firmly in a handshake above a loose heap of gold coins, pearls, rings and jewels spilled across a rough wooden table, warm golden lantern light, glittering. Absolutely no treasure chest, no box, no casket, no trunk anywhere in the image. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.",
+    "ref": "assets-src/art/raw/cartas-pintadas/palo-mapas.jpg",
+    "at": "2026-12-19T04:32:01+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/botin-a.jpg",
+    "seconds": 7.8,
+    "usage": {
+      "promptTokenCount": 482,
+      "candidatesTokenCount": 1517,
+      "totalTokenCount": 1999,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 224
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

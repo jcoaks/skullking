@@ -84,7 +84,9 @@
       <li>Al cerrarse una baza, poco antes de la siguiente, sus cartas se juntan en un montón en el centro de la mesa y vuelan al marcador de quien la ganó (su asiento en la ruta, o tu «Ganadas»). Al llegar, el contador sube con un pequeño salto. Si el Kraken destruye la baza, las cartas se hunden.</li>
       <li>Los números de la apuesta se ordenan en filas equilibradas (por ejemplo 5 + 5 o 6 + 5) en vez de dejar uno solo abajo.</li>
       <li>Las cartas del manual de reglas, algo más grandes; y su texto explica el diseño nuevo de las cartas.</li>
-      <li>Nuevo <strong>loro</strong> en las cartas de Loros: un guacamayo rojo con franja amarilla y alas que pasan de verde a azul, con parche en el ojo; misma escena de barril y cubierta.</li>
+      <li>Nuevo <strong>loro</strong> en las cartas de Loros: un guacamayo rojo con franja amarilla y alas que pasan de verde a azul, sin cadenas ni parche, posado en un barril en cubierta.</li>
+      <li>El <strong>Botín</strong> ya no es un cofre (se confundía con las cartas de Cofres): dos piratas cierran un pacto con un apretón de manos sobre un montón de oro y joyas, como la alianza que forma la carta.</li>
+      <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
       <li>Carta con el diseño de la maqueta: ilustración a sangre dentro de un borde del color del tipo, degradado hacia ese color al pie, número grande en Pirata One con el palo debajo; los personajes llevan solo su nombre centrado.</li>
     </ul>
@@ -245,14 +247,26 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">77 peticiones a Gemini (76 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">79 peticiones a Gemini (78 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Botín (variante A)</b><br><code>cartas-pintadas/botin-a.webp</code><br><span class="uso">Módulo Botín (2 cartas) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 04:32:01 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A pact between two pirates: two weathered hands clasped firmly in a handshake above a loose heap of gold coins, pearls, rings and jewels spilled across a rough wooden table, warm golden lantern light, glittering. Absolutely no treasure chest, no box, no casket, no trunk anywhere in the image. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Palo · Loros</b><br><code>cartas-pintadas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 04:26:43 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 04:30:31 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>A large scarlet-macaw pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; plumage like a scarlet macaw: brilliant red head, chest and body, a band of yellow on the wings, wing feathers shading from green to deep royal blue, long red-and-blue tail, white face patch around the eye. Red, green and blue are all clearly visible; red dominates. A natural, wild bird: no eye patch, no necklace, no chains, no cords, no medals, no coins, no jewellery or accessories of any kind on the bird; both eyes visible and natural. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Palo · Loros</b><br><code>cartas-pintadas/palo-loros.webp</code><br><span class="uso">Ilustración de las cartas de Loros (1–14) (estilo pintado)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-19 04:26:43 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>A large scarlet-macaw pirate parrot seen in three-quarter view, perched low on a barrel on a ship's deck, its head and beak in the CENTRE-RIGHT of the image at mid height, facing right, wings folded, long tail feathers hanging down to the left; plumage like a scarlet macaw: brilliant red head, chest and body, a band of yellow on the wings, wing feathers shading from green to deep royal blue, long red-and-blue tail, white face patch around the eye. Red, green and blue are all clearly visible; red dominates. The top-left and top-right corners show only empty sky with a few clouds (they will be covered by labels). Ropes and a calm sea behind. The parrot is the clear, dominant subject and fills most of the frame. Full-bleed composition, no inner border, vertical. The subject is in the upper and middle part of the image; the lower-left corner is calm and plain, with no detail, to leave room for a large number.</pre></details></td>
 </tr>
 <tr>
@@ -360,7 +374,7 @@
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Botín (variante A)</b><br><code>cartas-pintadas/botin-a.webp</code><br><span class="uso">Módulo Botín (2 cartas) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:07:03 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:07:03 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>An overflowing open treasure chest full of gold coins, pearls and jewels, with a rope of pearls spilling over the edge, X-marked sand around it. Rich, glittering in flat brass gold. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

@@ -193,11 +193,6 @@ function Route({
               <span className="inf">
                 <span className="nom">
                   <span className="nom-txt">{me ? 'Tú' : p.name}</span>
-                  {p.id === game.dealerId && (
-                    <span className="ins" title="Reparte esta ronda">
-                      R
-                    </span>
-                  )}
                   {leads(game, p.id) && (
                     <span className="abre" title="Abre la baza">
                       Abre

@@ -666,18 +666,6 @@ summary:focus-visible {
   line-height: 1.1;
   color: var(--apagado);
 }
-.ins {
-  white-space: nowrap;
-  font-family: var(--etiqueta);
-  font-size: 12px;
-  font-weight: 700;
-  background: var(--tinta);
-  color: var(--papel-claro);
-  border-radius: 2px;
-  padding: 0 5px;
-  margin-left: 5px;
-  vertical-align: 2px;
-}
 
 .tapete {
   position: relative;
@@ -1157,6 +1145,12 @@ summary:focus-visible {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.carta.k-pirate .et {
+  /* Full names: the longest, «Rascal de Roatán», must also fit the small cards of a phone. */
+  left: 0;
+  right: 0;
+  font-size: max(0.7em, 9px);
 }
 .carta.num .et {
   left: 0.4em;
@@ -2100,10 +2094,6 @@ fieldset {
 }
 .asiento-ruta.yo .pis {
   color: #d8cbae;
-}
-.asiento-ruta.yo .ins {
-  background: var(--papel);
-  color: var(--tinta);
 }
 .asiento-ruta .cuenta {
   flex: none;

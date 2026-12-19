@@ -88,11 +88,11 @@ function iconPath(card: CardData): string {
 }
 
 const PIRATE_NAMES: Record<string, string> = {
-  rosie: 'Rosie',
-  bendt: 'Bendt',
-  rascal: 'Rascal',
-  juanita: 'Juanita',
-  harry: 'Harry',
+  rosie: "Rosie D'Laney",
+  bendt: 'Bendt el Bandido',
+  rascal: 'Rascal de Roatán',
+  juanita: 'Juanita Jade',
+  harry: 'Harry el Gigante',
 };
 
 function caption(card: CardData): string {

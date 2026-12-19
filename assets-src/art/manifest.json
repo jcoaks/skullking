@@ -2404,5 +2404,180 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/huida.webp",
+    "name": "Pintada · Huida",
+    "use": "Carta Huida (5 cartas) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Same scene as the reference image, same painting style, sky, light and sea: a sheepish sailor in a small wooden rowboat at stormy dusk, a pirate ship far behind. He holds up a tattered white flag of surrender on a pole, but the flag is smaller than in the reference: about a third of the image width, clearly visible and catching the warm light, with the sailor and his boat larger and closer, filling the lower half. Funny, humble. Centered vertical composition, calm and simple at the bottom of the image. A human with exactly two arms and two hands.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/huida-bandera-grande.jpg",
+    "at": "2026-12-19T02:13:10+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/huida.jpg",
+    "seconds": 8.5,
+    "usage": {
+      "promptTokenCount": 519,
+      "candidatesTokenCount": 1530,
+      "totalTokenCount": 2049,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 261
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-juanita.webp",
+    "name": "Pintada · Pirata · Juanita Jade",
+    "use": "Carta Pirata (poder: ve cartas sin repartir) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image exactly: the same woman pirate fortune-teller, same pose, face, hat, coat, hands, cutlass, ship deck, sea, sky, colours and lighting. The only change: the glowing crystal ball is empty, with no ship and nothing else inside it, just swirling soft blue-green mist and light. Anatomically correct hands, exactly two.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/juanita-con-barco.jpg",
+    "at": "2026-12-19T02:16:22+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-juanita.jpg",
+    "seconds": 8.4,
+    "usage": {
+      "promptTokenCount": 476,
+      "candidatesTokenCount": 1414,
+      "totalTokenCount": 1890,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 218
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rosie.webp",
+    "name": "Prueba pintada · Pirata Rosie",
+    "use": "Prueba de estilo pintado para las cartas de pirata",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image faithfully: the same red-haired woman pirate cook Rosie, same face, green bandana, blue coat, apron, the pie in her left hand, the ship's galley with the fire, pans, garlic and lantern, same colours and light. Two fixes only. First, the painting must continue all the way to the bottom edge and to every edge: no white or blank area, no faded vignette; paint the rest of her apron, coat and the galley floor at the bottom. Second, the rolling pin: a classic, well-made wooden rolling pin, a smooth straight cylinder with a small handle at each end, held firmly by one handle in her right hand and resting on her right shoulder. Anatomically correct hands, exactly two.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/rosie-aprobada.jpg",
+    "at": "2026-12-19T02:17:34+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rosie.jpg",
+    "seconds": 8.5,
+    "usage": {
+      "promptTokenCount": 553,
+      "candidatesTokenCount": 1597,
+      "totalTokenCount": 2150,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 295
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rosie.webp",
+    "name": "Prueba pintada · Pirata Rosie",
+    "use": "Prueba de estilo pintado para las cartas de pirata",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image faithfully: the same red-haired woman pirate cook Rosie, same face, green bandana, blue coat, apron, the pie in her left hand, the ship's galley with the fire, pans, garlic and lantern, the painting reaching every edge with no white area. One fix only, the rolling pin: it is a single straight wooden rolling pin with a small handle at each end, held up in her right hand and raised beside her head, tilted slightly outward, entirely in front of her and fully visible from end to end. It does not rest on her shoulder and does not pass behind her head; no part of it appears on the other side of her head. Anatomically correct hands, exactly two.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/rosie-v2-rodillo-partido.jpg",
+    "at": "2026-12-19T02:19:14+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rosie.jpg",
+    "seconds": 7.6,
+    "usage": {
+      "promptTokenCount": 547,
+      "candidatesTokenCount": 1471,
+      "totalTokenCount": 2018,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 289
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "file": "cartas-pintadas/pirata-rosie.webp",
+    "name": "Prueba pintada · Pirata Rosie",
+    "use": "Prueba de estilo pintado para las cartas de pirata",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Edit the reference image and keep everything else identical. Fix the rolling pin: right now a stray piece of it sticks out behind her head on the left side of her bandana, and it does not line up with the rolling pin in her right hand. Remove that stray piece completely and repaint the background there (the galley wall and pans). The rolling pin must be one single straight object: it starts at the handle in her right hand and goes diagonally up past her right shoulder, ending in a second small handle just beside her right ear, without passing behind her head. Same face, bandana, coat, apron, pie, galley, colours and light; the painting reaches every edge. Anatomically correct hands, exactly two.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/rosie-v2-rodillo-partido.jpg",
+    "at": "2026-12-19T02:19:31+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-rosie.jpg",
+    "seconds": 8.1,
+    "usage": {
+      "promptTokenCount": 542,
+      "candidatesTokenCount": 1506,
+      "totalTokenCount": 2048,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 284
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

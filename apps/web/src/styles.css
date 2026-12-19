@@ -905,10 +905,11 @@ summary:focus-visible {
   color: var(--tapete-suave);
 }
 .nums {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), auto);
   justify-content: center;
   gap: 12px;
+  min-width: 0;
 }
 .nums button {
   width: 56px;
@@ -1772,6 +1773,10 @@ tfoot th {
   .apuesta-in h2 {
     font-size: 32px;
   }
+  .nums {
+    grid-template-columns: repeat(var(--cols-m, 6), auto);
+    gap: 8px;
+  }
   .nums button {
     width: 48px;
     height: 48px;
@@ -1906,7 +1911,7 @@ fieldset {
   margin: 14px 0;
 }
 .reglas .carta.chica {
-  font-size: 14px;
+  font-size: 17px;
 }
 .reglas .ejemplo {
   display: grid;
@@ -1926,7 +1931,7 @@ fieldset {
 }
 /* A row with no text is a showcase: full-size cards. */
 .reglas .ejemplo.solo .carta.chica {
-  font-size: 16px;
+  font-size: 19px;
 }
 .reglas .ejemplo p {
   margin: 0;
@@ -1960,7 +1965,7 @@ fieldset {
 }
 @media (max-width: 700px) {
   .reglas .carta.chica {
-    font-size: 12.5px;
+    font-size: 14px;
   }
   .reglas .ejemplo {
     grid-template-columns: minmax(0, 1fr);
@@ -2318,4 +2323,31 @@ body::before {
   box-shadow:
     0 0 0 1px rgba(23, 19, 15, 0.3),
     0 0.6em 1.4em rgba(28, 43, 54, 0.45);
+}
+
+/* The closed trick, once picked up: its flying copies (components/Gather.tsx) take its place. */
+.jugadas.recogida .jug {
+  visibility: hidden;
+}
+/* A trick count going up as the cards arrive. */
+.sube {
+  display: inline-block;
+  animation: sube 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes sube {
+  0% {
+    transform: scale(1.9);
+    color: var(--verde);
+  }
+  60% {
+    color: var(--verde);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sube {
+    animation: none;
+  }
 }

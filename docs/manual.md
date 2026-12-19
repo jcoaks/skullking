@@ -20,7 +20,7 @@ Juego de bazas con apuestas para 3 a 8 piratas (los bots ocupan asientos). Se ju
 parrot-9 chest-12 map-5 jolly-14 pirate-harry tigress skullking mermaid-1 escape-1
 ```
 
-Todas las cartas comparten diseño: el **color del borde** y de la franja de abajo dice el tipo, abajo a la izquierda va el número (o el símbolo del tipo) con el nombre, y arriba a la derecha el bono que puede dar.
+Todas las cartas comparten diseño: el **color del borde**, que se funde con la ilustración abajo, dice el tipo. Las numeradas llevan el número grande y el palo abajo a la izquierda; los personajes, su nombre abajo al centro. El banderín dorado de arriba a la derecha es el bono que puede dar.
 
 Con módulos opcionales (se activan en la sala): **Kraken**, **Ballena Blanca**, 2 **Botines** y poderes de los piratas. Están al final de este manual.
 

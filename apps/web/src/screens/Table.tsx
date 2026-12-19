@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { CardFlight, type Flight } from '../components/Flight';
+import { GATHER_LEAD_MS, type Lying, TrickGather } from '../components/Gather';
 import { Avatar, clock, Dialog, Rosa } from '../components/ui';
 import {
   bonusLabel,
@@ -22,7 +23,7 @@ import {
   statusText,
 } from '../lib/game';
 import { useServerNow } from '../lib/useNow';
-import { useRoom } from '../store/room';
+import { serverNow, useRoom } from '../store/room';
 import { PowerPanel } from './Power';
 
 const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -30,21 +31,113 @@ const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: c
 export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
   const [flight, setFlight] = useState<Flight | null>(null);
   const landed = useCallback(() => setFlight(null), []);
+
+  // The closed trick is carried off to its winner just before the next one starts.
+  const closed = game.phase === 'trick_done' ? game.lastTrick : null;
+  const closedKey = closed?.plays[0] ? `${game.round}-${closed.plays[0].card.id}` : null;
+  const at = view.autoAdvance?.at;
+  const [arrived, setArrived] = useState<string | null>(null);
+  const [gather, setGather] = useState<{
+    key: string;
+    cards: Lying[];
+    target: DOMRect | null;
+    pile: DOMRect;
+  } | null>(null);
+  const closedRef = useRef(closed);
+  closedRef.current = closed;
+  useEffect(() => {
+    if (!closedKey || !at || arrived === closedKey) return;
+    const wait = at - serverNow() - GATHER_LEAD_MS;
+    if (wait < 400 - GATHER_LEAD_MS) {
+      setArrived(closedKey); // Too late to show it: just count the trick.
+      return;
+    }
+    const timer = setTimeout(
+      () => {
+        const trick = closedRef.current;
+        const felt = document.querySelector('.jugadas');
+        const cards: Lying[] = [];
+        for (const el of document.querySelectorAll<HTMLElement>('.jugadas [data-jugada]')) {
+          const play = trick?.plays.find((p) => p.card.id === el.dataset.jugada);
+          const r = el.querySelector('.carta')?.getBoundingClientRect();
+          if (play && r) cards.push({ card: play.card, tigressAs: play.tigressAs, rect: r });
+        }
+        if (!trick || !felt || cards.length === 0) {
+          setArrived(closedKey);
+          return;
+        }
+        const winner = trick.destroyed ? null : trick.winnerId;
+        const spot =
+          winner === game.me
+            ? document.querySelector('.mano .dato-ganadas b')
+            : winner
+              ? document.querySelector(`[data-testid="rival-${winner}"] .cuenta`)
+              : null;
+        setGather({
+          key: closedKey,
+          cards,
+          target: spot?.getBoundingClientRect() ?? null,
+          pile: felt.getBoundingClientRect(),
+        });
+      },
+      Math.max(0, wait),
+    );
+    return () => clearTimeout(timer);
+  }, [closedKey, at, arrived, game.me]);
+  const gathered = useCallback(() => {
+    setGather((g) => {
+      if (g) setArrived(g.key);
+      return null;
+    });
+  }, []);
+  // Until the cards get there, the winner's count does not show this trick yet.
+  const pendingWin =
+    closed && !closed.destroyed && at && arrived !== closedKey ? closed.winnerId : null;
+
   return (
     <div className="mesa-grid">
       <div className={`col fase-${game.phase}`}>
-        <Route view={view} game={game} />
-        <Felt view={view} game={game} flying={flight?.card.id} />
-        <Hand view={view} game={game} onLaunch={setFlight} flying={flight?.card.id} />
+        <Route view={view} game={game} pendingWin={pendingWin} />
+        <Felt
+          view={view}
+          game={game}
+          flying={flight?.card.id}
+          gathered={!!gather && gather.key === closedKey}
+        />
+        <Hand
+          view={view}
+          game={game}
+          onLaunch={setFlight}
+          flying={flight?.card.id}
+          pendingWin={pendingWin}
+        />
       </div>
       <Side view={view} game={game} />
       {flight && <CardFlight key={flight.card.id} flight={flight} onDone={landed} />}
+      {gather && (
+        <TrickGather
+          key={gather.key}
+          cards={gather.cards}
+          target={gather.target}
+          pile={gather.pile}
+          onDone={gathered}
+        />
+      )}
     </div>
   );
 }
 
 /** Every seat, you included, in the order they play this trick: the "sea route" of the chart. */
-function Route({ view, game }: { view: RoomView; game: PlayerView }) {
+function Route({
+  view,
+  game,
+  pendingWin,
+}: {
+  view: RoomView;
+  game: PlayerView;
+  /** Winner of the trick still on its way to them: their count waits for the cards. */
+  pendingWin: string | null;
+}) {
   const pausedIds = view.paused?.playerIds ?? [];
   const revealed = game.phase !== 'bidding';
   return (
@@ -105,13 +198,36 @@ function Route({ view, game }: { view: RoomView; game: PlayerView }) {
                 <span className="pis">{note}</span>
               </span>
               <span className="cuenta" title="Bazas ganadas / apuesta">
-                {revealed ? `${p.tricksWon}/${p.bid ?? 0}` : '–'}
+                {revealed ? (
+                  <>
+                    <Won n={p.tricksWon - (pendingWin === p.id ? 1 : 0)} />/{p.bid ?? 0}
+                  </>
+                ) : (
+                  '–'
+                )}
               </span>
             </li>
           );
         })}
       </ol>
     </section>
+  );
+}
+
+/** Columns for the bid buttons: all in one row up to `max`, else two balanced rows. */
+const bidCols = (count: number, max: number) => (count <= max ? count : Math.ceil(count / 2));
+
+/** A trick count that pops when it goes up. */
+function Won({ n }: { n: number }) {
+  const prev = useRef(n);
+  const up = n > prev.current;
+  useEffect(() => {
+    prev.current = n;
+  }, [n]);
+  return (
+    <span key={n} className={up ? 'sube' : undefined}>
+      {n}
+    </span>
   );
 }
 
@@ -138,11 +254,14 @@ function Felt({
   view,
   game,
   flying,
+  gathered = false,
 }: {
   view: RoomView;
   game: PlayerView;
   /** Your card still in the air: its spot on the table waits, empty, for it to land. */
   flying?: string;
+  /** The closed trick has been picked up (its copies are flying to the winner). */
+  gathered?: boolean;
 }) {
   const now = useServerNow();
   const left = view.deadline ? view.deadline - now : null;
@@ -183,7 +302,7 @@ function Felt({
           {game.phase === 'bids_revealed' && <BidsReveal view={view} game={game} />}
           <div
             hidden={game.phase === 'bids_revealed'}
-            className={`jugadas${resolved ? ' resuelta' : ''}${destroyed ? ' destruida' : ''}`}
+            className={`jugadas${resolved ? ' resuelta' : ''}${destroyed ? ' destruida' : ''}${gathered ? ' recogida' : ''}`}
           >
             <AnimatePresence initial={false}>
               {game.trick.map((play, index) => (
@@ -378,7 +497,14 @@ function BidPanel({ view, game, left }: { view: RoomView; game: PlayerView; left
       </p>
       {!done ? (
         <>
-          <fieldset className="nums">
+          <fieldset
+            className="nums"
+            // Balanced rows: one row while it fits, else two of (almost) equal length.
+            style={{
+              ['--cols' as string]: bidCols(game.cardsInRound + 1, 8),
+              ['--cols-m' as string]: bidCols(game.cardsInRound + 1, 6),
+            }}
+          >
             <legend className="sr-only">Tu apuesta</legend>
             {Array.from({ length: game.cardsInRound + 1 }, (_, n) => (
               <button key={n} type="button" aria-pressed={pick === n} onClick={() => setPick(n)}>
@@ -429,12 +555,14 @@ function Hand({
   game,
   onLaunch,
   flying,
+  pendingWin,
 }: {
   view: RoomView;
   game: PlayerView;
   /** Starts the card's flight to the table from where it sits in the hand. */
   onLaunch: (flight: Flight) => void;
   flying?: string;
+  pendingWin: string | null;
 }) {
   const hand = useRef<HTMLDivElement>(null);
   const send = useRoom((s) => s.send);
@@ -522,8 +650,11 @@ function Hand({
           <div className="dato">
             Apuesta <b>{me?.bid ?? '–'}</b>
           </div>
-          <div className="dato">
-            Ganadas <b>{me?.tricksWon ?? 0}</b>
+          <div className="dato dato-ganadas">
+            Ganadas{' '}
+            <b>
+              <Won n={(me?.tricksWon ?? 0) - (pendingWin === game.me ? 1 : 0)} />
+            </b>
           </div>
           <div className="dato">
             Puntos <b className="l">{me?.score ?? 0}</b>

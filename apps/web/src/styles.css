@@ -1185,12 +1185,12 @@ summary:focus-visible {
   --num: #e3b84f;
 }
 .k-pirate {
-  --bg: #5e1414;
+  --bg: #761818;
   --fg: #f4e9cc;
 }
 .k-tigress {
   /* Red like every Pirate; the choice (Pirata or Huida) is said under the card when played. */
-  --bg: #5e1414;
+  --bg: #761818;
   --fg: #f4e9cc;
 }
 .k-skullking {

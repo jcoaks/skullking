@@ -753,8 +753,8 @@ function Hand({
 const HIERARCHY: [string, string, string][] = [
   ['#9CCFC4', 'Sirena', 'captura al Skull King.'],
   ['#C4561A', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
-  ['#5E1414', 'Pirata', 'vence a Sirenas y a todos los palos.'],
-  ['#5E1414', 'Tigresa', 'se juega como Pirata o como Huida.'],
+  ['#761818', 'Pirata', 'vence a Sirenas y a todos los palos.'],
+  ['#761818', 'Tigresa', 'se juega como Pirata o como Huida.'],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],
   [
     '#3D7A34',
@@ -785,7 +785,7 @@ function moduleLines(modules: string[]): [string, string, string][] {
   }
   if (modules.includes('pirate_powers')) {
     lines.push([
-      '#5E1414',
+      '#761818',
       'Poderes de piratas',
       'el Pirata que gana una baza usa su poder (salvo en la última, excepto Harry).',
     ]);

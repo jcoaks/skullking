@@ -109,6 +109,7 @@
       <li>El robot que distingue a los <strong>bots</strong> pasa a ser su foto: ocupa el círculo donde estaba la inicial, también en la sala de espera, y deja de ir junto al nombre.</li>
       <li><strong>Bribón</strong> lanza ahora dos dados en vez de una moneda, como su poder de apostar, con la mano abierta y sin guante; su loro es verde corriente. Los dados se redujeron a mano sobre la imagen (al 60 %).</li>
       <li>En el móvil, los nombres de los asientos ya no se parten con guion cuando llevan «Abre» al lado.</li>
+      <li><strong>Bendt el Bandido</strong> ya no esconde cartas a la espalda: solo lleva las de la mano de delante. Retoque a mano sobre la misma imagen; lo demás no cambia.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -271,10 +272,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">91 peticiones a Gemini (90 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">92 peticiones a Gemini (90 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bendt el Bandido</b><br><code>cartas-pintadas/pirata-bendt.webp</code><br><span class="uso">Carta Pirata (poder: roba 2 y descarta 2) (estilo pintado)</span></td>
+  <td><span class="tag mal">no_image</span><br><span class="eti">2026-12-19 22:48:52 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same sly pirate bandit with eye patch, pencil moustache, shell-trimmed headscarf and braids, same face and crooked grin, same teal coat and crimson waistcoat, same purse of gold at his hip, same harbour at sunset, ships, house, colours, lighting and framing, and the same fan of playing cards in the hand on the right side of the image, with exactly the same fingers. Only one change: the fan of cards at the lower left, behind his back, is gone. That arm stays bent in the same position with the same sleeve and gold-buttoned cuff, and its hand is completely hidden behind his back, under the coat: no hand, no fingers and no cards at the lower left. Where they were, only the dark wooden wall planks and the edge of his coat are visible. The only cards in the whole image are the ones in the hand on the right.</pre></details><p class="nota">['PROHIBITED_CONTENT']</p></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>

@@ -3100,5 +3100,33 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/pirata-bendt.webp",
+    "name": "Pintada · Pirata · Bendt el Bandido",
+    "use": "Carta Pirata (poder: roba 2 y descarta 2) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image exactly: the same sly pirate bandit with eye patch, pencil moustache, shell-trimmed headscarf and braids, same face and crooked grin, same teal coat and crimson waistcoat, same purse of gold at his hip, same harbour at sunset, ships, house, colours, lighting and framing, and the same fan of playing cards in the hand on the right side of the image, with exactly the same fingers. Only one change: the fan of cards at the lower left, behind his back, is gone. That arm stays bent in the same position with the same sleeve and gold-buttoned cuff, and its hand is completely hidden behind his back, under the coat: no hand, no fingers and no cards at the lower left. Where they were, only the dark wooden wall planks and the edge of his coat are visible. The only cards in the whole image are the ones in the hand on the right.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/bendt-anterior.jpg",
+    "at": "2026-12-19T22:48:52+00:00",
+    "status": "no_image",
+    "error": "['PROHIBITED_CONTENT']",
+    "seconds": 8.2,
+    "usage": {
+      "promptTokenCount": 588,
+      "totalTokenCount": 588,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 330
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

@@ -1454,9 +1454,6 @@ details.plegable > summary::-webkit-details-marker {
   white-space: nowrap;
   vertical-align: middle;
 }
-.abrio {
-  color: var(--lacre);
-}
 /* Play order in the trick: 1º opens. Known from the deal, so it helps to bid. */
 .orden {
   display: inline-block;

@@ -306,7 +306,7 @@ function Felt({
             className={`jugadas${resolved ? ' resuelta' : ''}${destroyed ? ' destruida' : ''}${gathered ? ' recogida' : ''}`}
           >
             <AnimatePresence initial={false} custom={gathered}>
-              {game.trick.map((play, index) => (
+              {game.trick.map((play) => (
                 <motion.div
                   key={`${game.round}-${game.trickNumber}-${play.card.id}`}
                   data-jugada={play.card.id}
@@ -334,7 +334,6 @@ function Felt({
                   </div>
                   <div className="q">
                     {play.playerId === game.me ? 'Tú' : seatName(view, play.playerId)}
-                    {index === 0 && <span className="abrio"> · abrió</span>}
                     {play.tigressAs && (
                       <>
                         <br />

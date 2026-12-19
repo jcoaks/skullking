@@ -1051,6 +1051,7 @@ summary:focus-visible {
      Sized in em: a size variant only sets font-size (1em = 1/6 of the width). */
   --ventana: #efe2c0;
   position: relative;
+  container-type: inline-size;
   overflow: hidden;
   font-size: 16px;
   width: 6em;
@@ -1164,16 +1165,25 @@ summary:focus-visible {
   text-align: left;
 }
 .carta .triunfo {
-  /* The trump suit says so on the card itself, at the right of the rank. */
+  /* The trump suit says so on the card itself: the corner opposite the suit's name, same line. */
   position: absolute;
   z-index: 1;
-  right: 0.5em;
-  bottom: 1.75em;
+  right: 0.4em;
+  bottom: 0.25em;
   color: var(--num);
   font-family: var(--titulo);
   font-size: max(0.55em, 9px);
-  line-height: 1;
-  text-shadow: 0 0.07em 0 rgba(0, 0, 0, 0.6);
+  line-height: 1.15;
+  text-shadow: 0 0.07em 0 rgba(0, 0, 0, 0.5);
+}
+@container (max-width: 70px) {
+  /* Smallest cards (the table on a phone): no room for both on one line, so it goes one above. */
+  .carta .triunfo {
+    bottom: 1.5em;
+  }
+  .carta .indice {
+    bottom: 0.52em;
+  }
 }
 .carta.chica {
   font-size: 10.67px;
@@ -1782,7 +1792,7 @@ tfoot th {
     font-size: 2.2em;
   }
   .cartas .carta .triunfo {
-    bottom: 0.6em;
+    bottom: 0.25em;
   }
 
   .mano {

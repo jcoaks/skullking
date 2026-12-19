@@ -52,7 +52,11 @@ export class WsPlayer {
           this.token = msg.seatToken;
           resolve(this);
         } else if (msg.type === 'room') this.view = msg.view;
-        else if (msg.type === 'error' && !this.id) reject(new Error(msg.code));
+        else if (msg.type === 'error') {
+          if (!this.id) reject(new Error(msg.code));
+          // Rejected (e.g. the game was paused while the move was on its way): try again.
+          this.lastKey = '';
+        }
       };
       ws.onerror = () => reject(new Error(`${this.name}: sin conexión`));
     });

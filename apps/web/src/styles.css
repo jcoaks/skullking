@@ -1238,8 +1238,9 @@ summary:focus-visible {
   --et: #5c4a33;
 }
 .k-loot {
-  --bg: #e3b84f;
-  --fg: #2a1d12;
+  /* Dusty pink: gold looked like the Chests. Lighter than the Pirates' red, to tell them apart when small. */
+  --bg: #a85c6a;
+  --fg: #f4e9cc;
 }
 .k-kraken {
   --bg: #3a2a55;

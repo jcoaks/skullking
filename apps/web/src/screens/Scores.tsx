@@ -39,12 +39,13 @@ function breakdown(row: RoundRow, game: PlayerView): Line[] {
       points: 20 * row.won,
     });
     lines.push(...bonusLines);
-    if (row.allianceBonus > 0) lines.push({ label: 'Alianza de Botín', points: row.allianceBonus });
   } else {
     const off = Math.abs(row.bid - row.won);
     lines.push({ label: `Falló por ${off}: −10 × ${off}`, points: -10 * off });
     for (const b of bonusLines) lines.push({ ...b, lost: true });
   }
+  // Only paid when both partners met their bid, also to one who bid 0.
+  if (row.allianceBonus > 0) lines.push({ label: 'Alianza de Botín', points: row.allianceBonus });
   if (row.wager !== 0) lines.push({ label: 'Apuesta lateral de Bribón', points: row.wager });
   return lines;
 }

@@ -133,7 +133,7 @@ skullking chest-9! whale parrot-4 | **Ballena Blanca:** las especiales no cuenta
 
 ### Botín (+2 cartas)
 
-Funciona como una Huida. Si **otro** jugador gana la baza donde jugaste un Botín, forman alianza: si **ambos** aciertan su apuesta, cada uno gana **+20**. Si el Botín gana la baza (solo Huidas), no hay alianza.
+Funciona como una Huida. Si **otro** jugador gana la baza donde jugaste un Botín, forman alianza: si **ambos** aciertan su apuesta, cada uno gana **+20**, también quien apostó 0. Si el Botín gana la baza (solo Huidas), no hay alianza.
 
 ```cartas
 loot-1 parrot-6! parrot-2 | Quien jugó el **Botín** y quien ganó con el 6 quedan aliados: +20 a cada uno si los dos aciertan su apuesta.

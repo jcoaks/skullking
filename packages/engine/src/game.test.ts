@@ -184,10 +184,10 @@ describe('a full round', () => {
 });
 
 describe('Loot alliance', () => {
-  it('pays +20 to the winner when both partners meet their bid', () => {
+  /** One-card round: p1 opens with a Loot, p2 wins with a Parrot, p3 escapes. */
+  function playLootRound(bids: { p1: number; p2: number }) {
     const rnd = seededRandom(41);
     let state = createGame(makePlayers(3), { modules: ['loot'] }, rnd);
-    // p1 opens with a Loot, p2 wins with a Parrot, p3 escapes.
     state.dealerIndex = 2;
     state.leaderIndex = 0;
     state.turnIndex = 0;
@@ -196,8 +196,8 @@ describe('Loot alliance', () => {
       p2: [{ id: 'parrot-4', kind: 'suit', suit: 'parrot', rank: 4 }],
       p3: [{ id: 'escape-1', kind: 'escape' }],
     };
-    state = must(state, { type: 'bid', playerId: 'p1', amount: 0 }, rnd);
-    state = must(state, { type: 'bid', playerId: 'p2', amount: 1 }, rnd);
+    state = must(state, { type: 'bid', playerId: 'p1', amount: bids.p1 }, rnd);
+    state = must(state, { type: 'bid', playerId: 'p2', amount: bids.p2 }, rnd);
     state = must(state, { type: 'bid', playerId: 'p3', amount: 0 }, rnd);
     state = must(state, { type: 'advance' }, rnd);
     state = must(state, { type: 'play_card', playerId: 'p1', cardId: 'loot-1' }, rnd);
@@ -205,10 +205,22 @@ describe('Loot alliance', () => {
     state = must(state, { type: 'play_card', playerId: 'p3', cardId: 'escape-1' }, rnd);
     expect(state.alliances).toEqual([{ lootPlayerId: 'p1', winnerId: 'p2' }]);
     state = must(state, { type: 'advance' }, rnd);
+    return (id: string) => state.history[0]?.rows.find((r) => r.playerId === id);
+  }
 
-    const rows = state.history[0]?.rows;
-    expect(rows?.find((r) => r.playerId === 'p2')).toMatchObject({ allianceBonus: 20, delta: 40 });
-    // The Loot player bid 0: a zero bid pays 10 × round only, so the sheet shows no alliance bonus.
-    expect(rows?.find((r) => r.playerId === 'p1')).toMatchObject({ allianceBonus: 0, delta: 10 });
+  it('pays +20 to both partners when both meet their bid, also with a zero bid', () => {
+    const row = playLootRound({ p1: 0, p2: 1 });
+    expect(row('p2')).toMatchObject({ allianceBonus: 20, delta: 40 });
+    expect(row('p1')).toMatchObject({ allianceBonus: 20, delta: 30 });
+    expect(row('p3')).toMatchObject({ allianceBonus: 0, delta: 10 });
+  });
+
+  it('pays nobody when either partner misses the bid', () => {
+    const winnerMissed = playLootRound({ p1: 0, p2: 0 });
+    expect(winnerMissed('p1')).toMatchObject({ allianceBonus: 0, delta: 10 });
+    expect(winnerMissed('p2')).toMatchObject({ allianceBonus: 0, delta: -10 });
+    const lootMissed = playLootRound({ p1: 1, p2: 1 });
+    expect(lootMissed('p1')).toMatchObject({ allianceBonus: 0, delta: -10 });
+    expect(lootMissed('p2')).toMatchObject({ allianceBonus: 0, delta: 20 });
   });
 });

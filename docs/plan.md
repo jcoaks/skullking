@@ -35,7 +35,7 @@ El despliegue se puede adelantar a después de M3 (con una página mínima) para
 | I-02 | Una Tigresa jugada como Pirata no tiene poder individual. Bendt y Juanita no están disponibles cuando no sobran cartas sin repartir (p. ej. 7 jugadores en la ronda 10).                                                        |
 | I-03 | Quien abandona una partida en curso se convierte en bot; el anfitrión pasa a otro humano. Con una desconexión la partida se pausa y el anfitrión puede terminarla a los 120 s.                                                  |
 | I-04 | El token de asiento se guarda tal cual en el almacenamiento del Durable Object (no es accesible desde fuera). No se guarda su hash.                                                                                             |
-| I-05 | Con apuesta 0 los bonos no se suman, aunque haya alianza de Botín: las reglas no lo aclaran.                                                                                                                                    |
+| I-05 | La alianza de Botín paga +20 a cada socio si ambos cumplen, también con apuesta 0 (cambiado el 2026-12-19; antes no se pagaba con 0).                                                                                           |
 | I-06 | La CI no ejecuta `pnpm e2e` (necesita Chromium y varios minutos); se lanza a mano antes de desplegar.                                                                                                                           |
 
 ## Decisiones abiertas

@@ -360,18 +360,14 @@ function scoreCurrentRound(state: GameState): void {
     const bidValue = state.bids[p.id] ?? 0;
     const won = state.tricksWon[p.id] ?? 0;
     const bonus = state.roundBonus[p.id] ?? 0;
-    // A zero bid pays 10 × round and nothing else (plan.md, I-05): its alliance share is not paid,
-    // so the row shows 0 instead of a bonus the player never got. The partner still collects.
+    // Paid to both partners when both met their bid, also to one who bid 0 (plan.md, I-05).
     const allianceBonus =
-      bidValue === 0
-        ? 0
-        : state.alliances
-            .filter((a) => a.lootPlayerId === p.id || a.winnerId === p.id)
-            .filter((a) => met(a.lootPlayerId) && met(a.winnerId)).length *
-          CAPTURE_BONUS.lootAlliance;
+      state.alliances
+        .filter((a) => a.lootPlayerId === p.id || a.winnerId === p.id)
+        .filter((a) => met(a.lootPlayerId) && met(a.winnerId)).length * CAPTURE_BONUS.lootAlliance;
     const wager = state.wagers[p.id] ?? 0;
     const signedWager = wager === 0 ? 0 : met(p.id) ? wager : -wager;
-    const delta = scoreRound(state.round, bidValue, won, bonus + allianceBonus) + signedWager;
+    const delta = scoreRound(state.round, bidValue, won, bonus) + allianceBonus + signedWager;
     state.scores[p.id] = (state.scores[p.id] ?? 0) + delta;
     return {
       playerId: p.id,

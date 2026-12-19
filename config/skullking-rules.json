@@ -93,7 +93,7 @@
             "name": "Botín",
             "copies": 2,
             "kind": "escape",
-            "text": "Funciona como Huida. Quien gana la baza con un Botín dentro forma alianza con quien lo jugó: si ambos aciertan su apuesta, cada uno gana +20."
+            "text": "Funciona como Huida. Quien gana la baza con un Botín dentro forma alianza con quien lo jugó: si ambos aciertan su apuesta, cada uno gana +20, también quien apostó 0."
           }
         ]
       },

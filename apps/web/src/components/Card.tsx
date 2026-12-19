@@ -51,7 +51,10 @@ function portraitOf(card: CardData): string | undefined {
 const art = (path: string) => `/art/${path}`;
 
 /** The bonus printed in the corner of a card: what it is worth when its trick is won and the bid met. */
-function bonusBadge(card: CardData): { text: string; title: string } | null {
+function bonusBadge(
+  card: CardData,
+  tigressAs?: TigressChoice,
+): { text: string; title: string; white?: boolean } | null {
   if (card.kind === 'suit' && card.rank === 14) {
     const points = card.suit === 'jolly' ? 20 : 10;
     return { text: `+${points}`, title: `Bono de ${points} para quien gane la baza (si cumple)` };
@@ -63,6 +66,12 @@ function bonusBadge(card: CardData): { text: string; title: string } | null {
       return { text: '+30', title: '+30 por cada Pirata que capture (si cumple)' };
     case 'mermaid':
       return { text: '+40', title: '+40 si captura al Skull King (si cumple)' };
+    case 'tigress':
+      // Played as a Pirate she earns its bonus; as an Escape she carries a blank white flag.
+      if (tigressAs === 'pirate')
+        return { text: '+20', title: 'Como Pirata: +20 por cada Sirena que capture (si cumple)' };
+      if (tigressAs === 'escape') return { text: '', title: 'Como Huida', white: true };
+      return null;
     case 'loot':
       return { text: '+20', title: 'Alianza: +20 a cada uno si ambos cumplen' };
     default:
@@ -105,7 +114,7 @@ export function Card({
   // A missing or broken image falls back to the stroke icon, so the card always reads.
   const [broken, setBroken] = useState(false);
   const portrait = broken ? undefined : portraitOf(card);
-  const badge = bonusBadge(card);
+  const badge = bonusBadge(card, tigressAs);
   const glyph = (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d={iconPath(card)} />
@@ -143,7 +152,11 @@ export function Card({
         )
       )}
       {badge && (
-        <span className="bono" title={badge.title} aria-hidden="true">
+        <span
+          className={`bono${badge.white ? ' blanco' : ''}`}
+          title={badge.title}
+          aria-hidden="true"
+        >
           {badge.text}
         </span>
       )}

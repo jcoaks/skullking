@@ -1421,6 +1421,13 @@ details.plegable > summary::-webkit-details-marker {
   letter-spacing: -0.01em;
   text-shadow: 0 1px 0 rgba(255, 246, 214, 0.6);
 }
+.carta .bono.blanco {
+  /* Tigress as Escape: the same pennant in plain white, with no figure. */
+  background: linear-gradient(160deg, #ffffff 0%, #f1ece0 55%, #cfc6b2 100%);
+}
+.carta .bono.blanco::before {
+  content: "\00a0";
+}
 /* Who opens the trick: a brass tag next to the name, and on the felt. */
 .abre {
   margin-left: 6px;

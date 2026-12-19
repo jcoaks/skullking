@@ -45,7 +45,7 @@ function breakdown(row: RoundRow, game: PlayerView): Line[] {
     lines.push({ label: `Falló por ${off}: −10 × ${off}`, points: -10 * off });
     for (const b of bonusLines) lines.push({ ...b, lost: true });
   }
-  if (row.wager !== 0) lines.push({ label: 'Apuesta lateral de Rascal', points: row.wager });
+  if (row.wager !== 0) lines.push({ label: 'Apuesta lateral de Bribón', points: row.wager });
   return lines;
 }
 

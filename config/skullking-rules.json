@@ -116,7 +116,7 @@
           },
           {
             "id": "rascal",
-            "name": "Rascal de Roatán",
+            "name": "Bribón de Roatán",
             "effect": "Apuesta lateral de 0, 10 o 20 puntos: si aciertas tu apuesta ganas esos puntos, si fallas los pierdes."
           },
           {
@@ -248,7 +248,7 @@
       },
       {
         "id": "rascal_wager",
-        "text": "Apuesta lateral de Rascal: + si aciertas, - si fallas (sí se aplica al fallar)",
+        "text": "Apuesta lateral de Bribón: + si aciertas, - si fallas (sí se aplica al fallar)",
         "points": "0 | 10 | 20",
         "module": "pirate_powers"
       }

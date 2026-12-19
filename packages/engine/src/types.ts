@@ -145,7 +145,7 @@ export interface GameState {
   tricksWon: Record<PlayerId, number>;
   roundBonus: Record<PlayerId, number>;
   alliances: LootAlliance[];
-  /** Side bets of Rascal de Roatán this round (0, 10 or 20). */
+  /** Side bets of Bribón de Roatán this round (0, 10 or 20). */
   wagers: Record<PlayerId, number>;
   /** What Juanita Jade saw this round. Private to that player. */
   peeked: Record<PlayerId, Card[]>;

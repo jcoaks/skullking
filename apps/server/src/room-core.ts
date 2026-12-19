@@ -123,7 +123,7 @@ function failure(code: RoomErrorCode, message: string): { ok: false } & RoomFail
 const POWER_NAMES = {
   rosie: 'Rosie D’Laney',
   bendt: 'Bendt el Bandido',
-  rascal: 'Rascal de Roatán',
+  rascal: 'Bribón de Roatán',
   juanita: 'Juanita Jade',
   harry: 'Harry el Gigante',
 } as const;

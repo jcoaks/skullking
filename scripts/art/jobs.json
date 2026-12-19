@@ -31,7 +31,7 @@
   },
   {
     "cat": "cartas",
-    "name": "Pirata · Rascal de Roatán",
+    "name": "Pirata · Bribón de Roatán",
     "file": "cartas/pirata-rascal.webp",
     "size": "1200×1600 (3:4)",
     "use": "Carta Pirata (poder: apuesta lateral)",
@@ -731,13 +731,13 @@
   },
   {
     "cat": "cartas-pintadas",
-    "name": "Pintada · Pirata · Rascal de Roatán",
+    "name": "Pintada · Pirata · Bribón de Roatán",
     "file": "cartas-pintadas/pirata-rascal.webp",
     "size": "1200×1600 (3:4)",
     "use": "Carta Pirata (poder: apuesta lateral) (estilo pintado)",
     "must": true,
     "aspect": "3:4",
-    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Half-length portrait of a cheerful, roguish pirate with a feathered tricorn hat, a neat moustache and a confident wink, flipping a single gold doubloon into the air with his thumb, a green parrot on his shoulder. Rich burgundy coat with gold trim, lantern-lit tavern of a harbour behind him. Charming, lucky, a little mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image."
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, gloved hand with raised thumb, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing. The only change: remove the golden trail under the coin. The single gold doubloon hangs in the air above his thumb, same place, size and tilt, as a plain solid coin with nothing between it and the hand: no trail, no streak, no motion lines, no sparks, no glow, no magic. Behind it only the dark tavern window and wall are visible. Anatomically correct hands."
   },
   {
     "cat": "cartas-pintadas",

@@ -100,6 +100,8 @@
       <li>Los <strong>bots</strong> ya no llevan «Bot» en el nombre: un distintivo con un robot va al lado. Tampoco repiten el nombre de una persona de la mesa.</li>
       <li>El banderín blanco de la <strong>Tigresa</strong> como Huida es ahora una tela con pliegues y ribete dorado.</li>
       <li><strong>Juanita</strong>: la bola es ahora de cristal transparente, sin niebla ni resplandor azul; el resto de la imagen no cambia.</li>
+      <li>El pirata <strong>Rascal de Roatán</strong> pasa a llamarse <strong>Bribón de Roatán</strong> en las cartas, el panel de poder, la hoja de puntos y el manual.</li>
+      <li><strong>Bribón</strong>: la misma imagen, sin la estela dorada bajo la moneda.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -262,10 +264,16 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">82 peticiones a Gemini (81 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">83 peticiones a Gemini (82 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 19:23:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, gloved hand with raised thumb, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing. The only change: remove the golden trail under the coin. The single gold doubloon hangs in the air above his thumb, same place, size and tilt, as a plain solid coin with nothing between it and the hand: no trail, no streak, no motion lines, no sparks, no glow, no magic. Behind it only the dark tavern window and wall are visible. Anatomically correct hands.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Pirata · Juanita Jade</b><br><code>cartas-pintadas/pirata-juanita.webp</code><br><span class="uso">Carta Pirata (poder: ve cartas sin repartir) (estilo pintado)</span></td>
@@ -371,7 +379,7 @@
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Pirata · Rascal de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-18 22:08:24 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-18 22:08:24 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>Half-length portrait of a cheerful, roguish pirate with a feathered tricorn hat, a neat moustache and a confident wink, flipping a single gold doubloon into the air with his thumb, a green parrot on his shoulder. Rich burgundy coat with gold trim, lantern-lit tavern of a harbour behind him. Charming, lucky, a little mischievous. Centered vertical composition, the main figure in the upper two thirds, calm and simple at the bottom of the image.</pre></details></td>
 </tr>
 <tr>

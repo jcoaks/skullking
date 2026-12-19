@@ -151,7 +151,7 @@ pirate-rosie pirate-bendt pirate-rascal pirate-juanita pirate-harry
 | ---------------- | ------------------------------------------------------------------------------------------- |
 | Rosie D'Laney    | Eliges quién abre la siguiente baza (tú incluido).                                          |
 | Bendt el Bandido | Robas 2 cartas del mazo sobrante y descartas 2 de tu mano.                                  |
-| Rascal de Roatán | Apuesta lateral de 0, 10 o 20 puntos: ganas esos puntos si aciertas, los pierdes si fallas. |
+| Bribón de Roatán | Apuesta lateral de 0, 10 o 20 puntos: ganas esos puntos si aciertas, los pierdes si fallas. |
 | Juanita Jade     | Ves en privado las cartas que no se repartieron.                                            |
 | Harry el Gigante | Subes o bajas tu apuesta en 1. También puede usarse tras la última baza.                    |
 

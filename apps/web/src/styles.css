@@ -590,6 +590,15 @@ summary:focus-visible {
   font-size: 17px;
   box-shadow: none;
 }
+.dob.bot svg {
+  width: 68%;
+  height: 68%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .ajuste {
   display: flex;
   flex-direction: column;
@@ -1486,27 +1495,6 @@ details.plegable > summary::-webkit-details-marker {
   background: linear-gradient(to bottom, rgba(70, 58, 38, 0.35), transparent 22%), var(--tela);
   clip-path: var(--corte);
 }
-.es-bot {
-  /* Outline chip with a robot head: follows the text colour, so it also works on dark seats. */
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 18px;
-  margin-left: 6px;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-  opacity: 0.75;
-  vertical-align: middle;
-}
-.es-bot svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 /* Who opens the trick: a brass tag next to the name, and on the felt. */
 .abre {
   margin-left: 6px;
@@ -2347,13 +2335,29 @@ fieldset {
     display: none;
   }
   /* Narrow seats: the number and the score say enough; names wrap between words only. */
-  .asiento-ruta .dob {
+  .asiento-ruta .dob:not(.bot) {
     display: none;
+  }
+  /* No room for faces, but the robot is what tells a bot apart. */
+  .asiento-ruta .dob.bot {
+    width: 22px;
+    height: 22px;
+    border-width: 1.5px;
   }
   .asiento-ruta .nom {
     font-size: 15px;
     overflow-wrap: normal;
-    hyphens: auto;
+    hyphens: manual;
+  }
+  /* A long name stays whole and the tag drops under it. */
+  .asiento-ruta .nom .nom-txt {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    margin-right: 6px;
+  }
+  .asiento-ruta .nom .abre {
+    margin-left: 0;
   }
   .ruta-juego ol {
     gap: 6px;

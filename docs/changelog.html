@@ -106,6 +106,9 @@
       <li>Nuevo <strong>logo</strong>: un sello de lacre con una calavera coronada, legible en pequeño y con los colores de la interfaz. Es también el icono de la pestaña.</li>
       <li>La <strong>Tigresa</strong> jugada como Huida pasa de roja a blanca, igual que las cartas de Huida; como Pirata sigue roja.</li>
       <li>Regla del <strong>Botín</strong>: la alianza paga +20 a los dos también si uno apostó 0 y lo cumplió; antes ese jugador no la cobraba.</li>
+      <li>El robot que distingue a los <strong>bots</strong> pasa a ser su foto: ocupa el círculo donde estaba la inicial, también en la sala de espera, y deja de ir junto al nombre.</li>
+      <li><strong>Bribón</strong> lanza ahora dos dados en vez de una moneda, como su poder de apostar.</li>
+      <li>En el móvil, los nombres de los asientos ya no se parten con guion cuando llevan «Abre» al lado.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -268,10 +271,28 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">85 peticiones a Gemini (84 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">88 peticiones a Gemini (87 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 20:40:46 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing. Keep the raised hand exactly as it is in the reference: the same closed fist in the brown leather glove with the thumb up, unchanged. The only change: replace the gold coin in the air with two old ivory board-game dice, tossed up above the thumb, close together, tilted at different angles, each a solid cube with slightly rounded worn edges and simple round dark pips, clearly readable, each a little larger than the coin was, with correct perspective. No coin, no gold, no trail, no motion lines, no sparks, no glow. Exactly two dice.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-19 20:40:25 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing, and the same two ivory dice with dark pips in the air, same place, size and tilt. The only change: correct the raised hand in the brown leather glove, which is missing a finger in the reference. Draw a complete, natural human hand, open with the palm facing up and towards the viewer just after tossing the dice: FOUR separate fingers (index, middle, ring and little finger) side by side, slightly spread, plus ONE thumb, five digits in total, all clearly visible and in natural proportion. Same glove, same cuff, same position. Exactly two dice. No coin, no trail, no motion lines, no glow.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-19 20:39:54 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, brown leather glove, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing. The only change: there is no coin. Instead he has just tossed two old ivory board-game dice up from his raised gloved hand, now open with the palm up and fingers relaxed. The two dice are in the air just above the palm, close together, tilted at different angles, each a solid cube with slightly rounded worn edges and simple round dark pips, clearly readable and a little large, with correct perspective. No coin, no gold, no trail, no streak, no motion lines, no sparks, no glow. Exactly two dice. Anatomically correct hand with five fingers.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><img src="../apps/web/public/art/inicio/logo.png" alt="" loading="lazy"></td>
   <td><b>Emblema / logo</b><br><code>inicio/logo.png</code><br><span class="uso">Cabecera, favicon y pantalla de carga</span></td>
@@ -289,7 +310,7 @@ IMPORTANT: draw ONLY the seal as a cut-out sticker on a flat solid magenta #FF00
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Pirata · Bribón de Roatán</b><br><code>cartas-pintadas/pirata-rascal.webp</code><br><span class="uso">Carta Pirata (poder: apuesta lateral) (estilo pintado)</span></td>
-  <td><span class="tag ok">Generada</span><br><span class="eti">2026-12-19 19:23:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-19 19:23:48 UTC</span><br><code>gemini-3.1-flash-image</code> · 3:4<br>con referencia de estilo</td>
   <td><details><summary>Ver prompt</summary><pre>Reproduce the reference image exactly: the same winking pirate with moustache, same face, pose, feathered tricorn hat, burgundy coat, gloved hand with raised thumb, green parrot, tavern, people, lanterns, ships in bottles, colours, lighting and framing. The only change: remove the golden trail under the coin. The single gold doubloon hangs in the air above his thumb, same place, size and tilt, as a plain solid coin with nothing between it and the hand: no trail, no streak, no motion lines, no sparks, no glow, no magic. Behind it only the dark tavern window and wall are visible. Anatomically correct hands.</pre></details></td>
 </tr>
 <tr>

@@ -19,10 +19,10 @@ export function avatarColor(index: number): string {
 const PORTRAITS = 8;
 
 /** Portrait of a human seat. Keyed by the seat id (p1, p2…), which never changes, so a player keeps
- *  the same face in the lobby and at the shuffled table. Bots keep their initial. */
-function portraitFor(playerId: string | undefined, bot: boolean | undefined): string | null {
+ *  the same face in the lobby and at the shuffled table. Bots show a robot instead. */
+function portraitFor(playerId: string | undefined): string | null {
   const n = Number(playerId?.replace(/^p/, ''));
-  if (bot || !Number.isInteger(n) || n < 1) return null;
+  if (!Number.isInteger(n) || n < 1) return null;
   return `/art/avatares/humano-${((n - 1) % PORTRAITS) + 1}.webp`;
 }
 
@@ -40,7 +40,20 @@ export function Avatar({
   bot?: boolean;
 }) {
   const [broken, setBroken] = useState(false);
-  const portrait = broken ? null : portraitFor(playerId, bot);
+  if (bot) {
+    return (
+      <span
+        className={`dob bot${small ? ' chico' : ''}`}
+        style={{ background: avatarColor(index) }}
+        role="img"
+        aria-label="Bot"
+        title="Bot"
+      >
+        <Robot />
+      </span>
+    );
+  }
+  const portrait = broken ? null : portraitFor(playerId);
   return (
     <span
       className={`dob${small ? ' chico' : ''}${portrait ? ' foto' : ''}`}
@@ -56,16 +69,14 @@ export function Avatar({
   );
 }
 
-/** Marks a seat played by the computer, next to its name. */
-export function BotTag() {
+/** The face of every bot: a robot head drawn in ink on the colour of its seat. */
+function Robot() {
   return (
-    <span className="es-bot" role="img" aria-label="Bot" title="Bot">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3.5V8 M5 8h14v11H5z M2.5 12v3.5 M21.5 12v3.5 M9.5 16h5" />
-        <path d="M9 12.2v.1 M15 12.2v.1" strokeWidth="3" />
-        <circle cx="12" cy="3.2" r="1.2" />
-      </svg>
-    </span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3.5V8 M5 8h14v11H5z M2.5 12v3.5 M21.5 12v3.5 M9.5 16h5" />
+      <path d="M9 12.2v.1 M15 12.2v.1" strokeWidth="3" />
+      <circle cx="12" cy="3.2" r="1.2" />
+    </svg>
   );
 }
 

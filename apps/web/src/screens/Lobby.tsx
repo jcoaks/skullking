@@ -96,7 +96,7 @@ export function Lobby({ view }: { view: RoomView }) {
             {Array.from({ length: view.config.bots }, (_, i) => (
               // Bots only get a seat when the game starts; here they are a counter.
               <div className="asiento" key={`bot-${i + 1}`}>
-                <Avatar name="B" index={humans.length + i} />
+                <Avatar name="Bot" index={humans.length + i} bot />
                 <div className="nom">Bot</div>
                 <span className="tag">Listo</span>
               </div>

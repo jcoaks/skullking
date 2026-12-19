@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { CardFlight, type Flight } from '../components/Flight';
 import { GATHER_LEAD_MS, type Lying, TrickGather } from '../components/Gather';
-import { Avatar, BotTag, clock, Dialog, Rosa } from '../components/ui';
+import { Avatar, clock, Dialog, Rosa } from '../components/ui';
 import {
   bonusLabel,
   illegalReason,
@@ -193,7 +193,6 @@ function Route({
               <span className="inf">
                 <span className="nom">
                   <span className="nom-txt">{me ? 'Tú' : p.name}</span>
-                  {p.bot && <BotTag />}
                   {leads(game, p.id) && (
                     <span className="abre" title="Abre la baza">
                       Abre
@@ -436,10 +435,7 @@ function BidsReveal({ view, game }: { view: RoomView; game: PlayerView }) {
           <li key={p.id} className={p.id === game.me ? 'yo' : undefined}>
             <OrderBadge game={game} id={p.id} />
             <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} small />
-            <span className="n">
-              {p.id === game.me ? 'Tú' : seatName(view, p.id)}
-              {p.bot && <BotTag />}
-            </span>
+            <span className="n">{p.id === game.me ? 'Tú' : seatName(view, p.id)}</span>
             <b>{p.bid ?? 0}</b>
           </li>
         ))}
@@ -799,10 +795,7 @@ export function Scoreboard({ view, game }: { view: RoomView; game: PlayerView })
           <li key={p.id}>
             <span className="p">{i + 1}</span>
             <Avatar name={p.name} index={seatIndex(game, p.id)} playerId={p.id} bot={p.bot} small />
-            <span className="n">
-              {p.id === game.me ? 'Tú' : seatName(view, p.id)}
-              {p.bot && <BotTag />}
-            </span>
+            <span className="n">{p.id === game.me ? 'Tú' : seatName(view, p.id)}</span>
             <span className="s">{p.score}</span>
           </li>
         ))}

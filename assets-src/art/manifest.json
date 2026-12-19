@@ -2754,5 +2754,40 @@
       ],
       "serviceTier": "standard"
     }
+  },
+  {
+    "file": "cartas-pintadas/pirata-juanita.webp",
+    "name": "Pintada · Pirata · Juanita Jade",
+    "use": "Carta Pirata (poder: ve cartas sin repartir) (estilo pintado)",
+    "model": "gemini-3.1-flash-image",
+    "aspect": "3:4",
+    "prompt": "Original painted illustration, semi-realistic digital oil painting with visible brushwork, rich saturated colour, warm cinematic lighting with strong rim light, expressive face with personality and a hint of humour, detailed costume and props, atmospheric background with depth. Adventure storybook feel. Full-bleed artwork only: no card frame, no border, no corner ornaments, no banner, no ribbon, no lettering of any kind. Original character design, not based on any existing card game, franchise or artwork. No text, no letters, no numbers, no watermark, no signature.\n\nSubject: Reproduce the reference image: the same woman pirate fortune-teller, same pose, face, hat, coat, cutlass, ship deck, sea, sky and framing. The only change is the ball in her hands: replace it with a smaller, plain, simple ball of clear colourless glass, about two thirds of the size, held snugly between her two hands with the fingers touching it. The glass is transparent and understated: the dark coat shows through it, slightly darkened, with one small soft warm highlight from the sunset and a thin subtle rim. The ball does NOT glow and emits no light: no blue, no turquoise, no mist, no swirl, no smoke, no sparkles, nothing inside. No coloured light on her hands, face or coat; they are lit only by the warm sunset. Anatomically correct hands, exactly two, five fingers each.",
+    "ref": "../../../../private/tmp/claude-501/s/192089776743/scratchpad/juanita-bola-azul.jpg",
+    "at": "2026-12-19T19:19:05+00:00",
+    "status": "ok",
+    "raw": "assets-src/art/raw/cartas-pintadas/pirata-juanita.jpg",
+    "seconds": 9.0,
+    "usage": {
+      "promptTokenCount": 573,
+      "candidatesTokenCount": 1541,
+      "totalTokenCount": 2114,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 315
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 258
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "serviceTier": "standard"
+    }
   }
 ]

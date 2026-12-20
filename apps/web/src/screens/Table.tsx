@@ -743,7 +743,7 @@ function Hand({
 
 const HIERARCHY: [string, string, string][] = [
   ['#3F8796', 'Sirena', 'captura al Skull King.'],
-  ['#9A4316', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
+  ['#86683A', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
   ['#761818', 'Pirata', 'vence a Sirenas y a todos los palos.'],
   ['#761818', 'Tigresa', 'se juega como Pirata o como Huida.'],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],
@@ -769,7 +769,7 @@ function moduleLines(modules: string[]): [string, string, string][] {
   }
   if (modules.includes('loot')) {
     lines.push([
-      '#E3B84F',
+      '#5E3D24',
       'Botín',
       'cuenta como Huida. Quien gane la baza se alía con quien lo jugó: +20 a cada uno si ambos aciertan.',
     ]);

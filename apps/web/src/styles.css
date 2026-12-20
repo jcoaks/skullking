@@ -1224,8 +1224,8 @@ summary:focus-visible {
   --fg: #f4e9cc;
 }
 .k-skullking {
-  /* Orange: no other card uses it (black is the trump suit, red the Pirates, yellow the Chests). */
-  --bg: #9a4316;
+  /* Bronze: darker and browner than the Chests' yellow. */
+  --bg: #86683a;
   --fg: #fff3d6;
 }
 .k-mermaid {
@@ -1238,8 +1238,8 @@ summary:focus-visible {
   --et: #5c4a33;
 }
 .k-loot {
-  /* Dusty pink: gold looked like the Chests. Lighter than the Pirates' red, to tell them apart when small. */
-  --bg: #a85c6a;
+  /* Leather brown: gold looked like the Chests. */
+  --bg: #5e3d24;
   --fg: #f4e9cc;
 }
 .k-kraken {

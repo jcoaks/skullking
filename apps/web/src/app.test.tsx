@@ -9,7 +9,7 @@ import { renderMarkdown } from './lib/markdown';
 import { clearSeat, loadSeat, saveSeat } from './lib/session';
 import { Home } from './screens/Home';
 import { Lobby } from './screens/Lobby';
-import { PowerPanel } from './screens/Power';
+import { HandPowers, PowerPanel } from './screens/Power';
 import { Final, ScoreSheet } from './screens/Scores';
 import { LogList, Table } from './screens/Table';
 import { reduceServerMessage, useRoom } from './store/room';
@@ -367,6 +367,44 @@ describe('PowerPanel', () => {
     expect(screen.getByRole('button', { name: 'Apuesta 0' })).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Apuesta 1' }));
     expect(send).toHaveBeenCalledWith({ type: 'action', action: { type: 'use_power', delta: 1 } });
+  });
+});
+
+describe('HandPowers', () => {
+  function handView(hand: string[], fields: Partial<{ trickNumber: number; modules: [] }> = {}) {
+    const gv = makeView(makeGame('playing')).game;
+    if (!gv) throw new Error('no game');
+    return Object.assign(gv, {
+      modules: ['pirate_powers'],
+      cardsInRound: 3,
+      trickNumber: 1,
+      hand: hand.map(parseCard),
+      ...fields,
+    });
+  }
+
+  it('explains the power of each pirate in hand', () => {
+    render(<HandPowers game={handView(['pirate-rosie', 'parrot-2', 'pirate-harry'])} />);
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent('Elige quién abre la siguiente baza');
+    expect(items[1]).toHaveTextContent('Sube o baja tu apuesta en 1');
+    expect(screen.queryByText(/No se activa/)).toBeNull();
+  });
+
+  it('warns in the last trick, except for Harry', () => {
+    const game = handView(['pirate-rosie', 'pirate-harry'], { trickNumber: 3 });
+    render(<HandPowers game={game} />);
+    const [rosie, harry] = screen.getAllByRole('listitem');
+    expect(rosie).toHaveTextContent('No se activa en la última baza');
+    expect(harry).not.toHaveTextContent('No se activa');
+  });
+
+  it('shows nothing without pirates or without the module', () => {
+    const { container, rerender } = render(<HandPowers game={handView(['parrot-2', 'tigress'])} />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<HandPowers game={handView(['pirate-rosie'], { modules: [] })} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

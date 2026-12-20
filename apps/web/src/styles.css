@@ -1042,6 +1042,28 @@ summary:focus-visible {
 .cartas .slot.ver {
   cursor: default;
 }
+.poderes-mano {
+  padding: 8px 12px;
+  border-left: 4px solid #761818;
+  background: var(--papel-claro);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.poderes-mano p {
+  margin: 0 0 4px;
+  font-style: italic;
+  color: var(--apagado);
+}
+.poderes-mano ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.poderes-mano li i {
+  color: var(--lacre);
+}
 .razon {
   min-height: 24px;
   font-size: 15px;

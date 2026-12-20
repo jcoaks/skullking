@@ -16,10 +16,37 @@ export const POWER_NAMES: Record<PirateId, string> = {
 const POWER_TEXT: Record<PirateId, string> = {
   rosie: 'Elige quién abre la siguiente baza (tú también puedes).',
   bendt: 'Roba 2 cartas del mazo sin repartir y luego descarta 2 de tu mano.',
-  rascal: 'Apuesta lateral: si cumples tu apuesta ganas esos puntos; si fallas, los pierdes.',
+  rascal:
+    'Apuesta lateral de 0, 10 o 20 puntos: si cumples tu apuesta los ganas; si fallas, los pierdes.',
   juanita: 'Mira en privado las cartas que no se repartieron esta ronda.',
   harry: 'Sube o baja tu apuesta en 1.',
 };
+
+/** What the Pirates in your hand can do, from the bidding on: it counts for the bid and for when to play them. */
+export function HandPowers({ game }: { game: PlayerView }) {
+  if (!game.modules.includes('pirate_powers')) return null;
+  const pirates = game.hand.flatMap((c) => (c.kind === 'pirate' ? [c.pirate] : []));
+  if (pirates.length === 0) return null;
+  // Only Harry's power works in the last trick of the round (engine: `pendingPowerFor`).
+  const lastTrick =
+    game.cardsInRound === 1 || (game.phase === 'playing' && game.trickNumber >= game.cardsInRound);
+  return (
+    <section className="poderes-mano" aria-label="Poderes de tus piratas">
+      <p>
+        {pirates.length === 1 ? 'El poder de tu pirata' : 'Los poderes de tus piratas'}, si ganas la
+        baza con {pirates.length === 1 ? 'él' : 'ellos'}:
+      </p>
+      <ul>
+        {pirates.map((id) => (
+          <li key={id}>
+            <b>{POWER_NAMES[id]}.</b> {POWER_TEXT[id]}
+            {lastTrick && id !== 'harry' && <i> No se activa en la última baza de la ronda.</i>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** The pirate power of the trick winner. Everybody else sees who is deciding. */
 export function PowerPanel({ view, game }: { view: RoomView; game: PlayerView }) {

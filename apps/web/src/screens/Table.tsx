@@ -24,7 +24,7 @@ import {
 } from '../lib/game';
 import { useServerNow } from '../lib/useNow';
 import { serverNow, useRoom } from '../store/room';
-import { PowerPanel } from './Power';
+import { HandPowers, PowerPanel } from './Power';
 
 const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
@@ -690,6 +690,7 @@ function Hand({
           );
         })}
       </div>
+      <HandPowers game={game} />
       <div className="razon" role="status">
         {reason || (picked ? `Toca otra vez ${cardLabel(picked)} para jugarla.` : '')}
       </div>

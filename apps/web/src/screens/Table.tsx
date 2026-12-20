@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Card } from '../components/Card';
 import { CardFlight, type Flight } from '../components/Flight';
 import { GATHER_LEAD_MS, type Lying, TrickGather } from '../components/Gather';
+import { preloadArms, SINK_LEAD_MS, TrickSink } from '../components/Sink';
 import { Avatar, clock, Dialog, Rosa } from '../components/ui';
 import {
   bonusLabel,
@@ -31,6 +32,10 @@ const coarse = () => typeof matchMedia === 'function' && matchMedia('(pointer: c
 export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
   const [flight, setFlight] = useState<Flight | null>(null);
   const landed = useCallback(() => setFlight(null), []);
+  const kraken = game.modules.includes('kraken_whale');
+  useEffect(() => {
+    if (kraken) preloadArms();
+  }, [kraken]);
 
   // The closed trick is carried off to its winner just before the next one starts.
   const closed = game.phase === 'trick_done' ? game.lastTrick : null;
@@ -44,13 +49,17 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
     cards: Lying[];
     target: DOMRect | null;
     pile: DOMRect;
+    /** Only for a destroyed trick: the sea that swallows it. */
+    sea: { table: DOMRect; centre: { x: number; y: number }; arms: boolean } | null;
   } | null>(null);
   const closedRef = useRef(closed);
   closedRef.current = closed;
   useEffect(() => {
     if (!closedKey || !at || arrived === closedKey) return;
-    const wait = at - serverNow() - GATHER_LEAD_MS;
-    if (wait < 400 - GATHER_LEAD_MS) {
+    const lead = closedRef.current?.destroyed ? SINK_LEAD_MS : GATHER_LEAD_MS;
+    const wait = at - serverNow() - lead;
+    // The sinking is longer, so it needs most of its time; the sweep can start late.
+    if (wait < (closedRef.current?.destroyed ? -300 : 400 - lead)) {
       setArrived(closedKey); // Too late to show it: just count the trick.
       return;
     }
@@ -75,8 +84,27 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
             : winner
               ? document.querySelector(`[data-testid="rival-${winner}"] .cuenta`)
               : null;
+        const table = felt.closest('.tapete')?.getBoundingClientRect();
+        const giant = trick.plays.findLast(
+          (p) => p.card.kind === 'kraken' || p.card.kind === 'whale',
+        );
+        const mid = (from: number, to: number) => (from + to) / 2;
         setGather({
           key: closedKey,
+          sea:
+            trick.destroyed && table
+              ? {
+                  table,
+                  centre: {
+                    x: mid(table.left, table.right),
+                    y: mid(
+                      Math.min(...cards.map((c) => c.rect.top)),
+                      Math.max(...cards.map((c) => c.rect.top + c.rect.height)),
+                    ),
+                  },
+                  arms: giant?.card.kind === 'kraken',
+                }
+              : null,
           cards,
           target: spot?.getBoundingClientRect() ?? null,
           pile: felt.getBoundingClientRect(),
@@ -123,7 +151,10 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
       </div>
       <Side view={view} game={game} />
       {flight && <CardFlight key={flight.card.id} flight={flight} onDone={landed} />}
-      {gather && (
+      {gather?.sea && (
+        <TrickSink key={gather.key} cards={gather.cards} {...gather.sea} onDone={gathered} />
+      )}
+      {gather && !gather.sea && (
         <TrickGather
           key={gather.key}
           cards={gather.cards}

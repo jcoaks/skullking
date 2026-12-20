@@ -114,6 +114,7 @@
       <li>El color de las cartas de <strong>Botín</strong> pasa de dorado a marrón cuero (<code>#5e3d24</code>), para no parecerse al amarillo de Cofres. Antes se probó un rosado sucio.</li>
       <li>El <strong>Skull King</strong> se queda en óxido (<code>#9a4316</code>), tras probar un bronce.</li>
       <li>Con los <strong>poderes de los piratas</strong> activados, debajo de tu mano se explica el poder de cada Pirata que tienes, desde la apuesta; en la última baza avisa de que no se activa (salvo Harry).</li>
+      <li>Nuevo efecto del <strong>Kraken</strong>, visto desde arriba: la mesa se vuelve mar, seis tentáculos como los de su carta agarran las cartas y las hunden. Si la baza la destruye la Ballena Blanca, se hunden sin tentáculos. Dura 3,4 s y no se muestra a quien pide menos movimiento.</li>
       <li>La X que cierra la Tabla de puntos y la Bitácora queda centrada en su botón.</li>
       <li>En las <strong>reglas</strong>, al pulsar una carta de los ejemplos se muestra en grande; se cierra con un clic o con Escape.</li>
       <li>Los colores de cada tipo de carta no cambian (el amarillo de Cofres y el turquesa de Sirena, un poco más profundos, como en la maqueta aprobada).</li>
@@ -276,10 +277,22 @@
     <h3><span class="tag ui">Arte</span> Ilustraciones generadas con Gemini</h3>
     <p>Primera tanda: las piezas <b>imprescindibles</b> de <code>docs/assets-necesarios.html</code>, con el estilo base de esa guía. Las cartas y avatares usan la carta del Skull King como referencia de estilo. Las piezas con fondo transparente se piden sobre magenta y se recortan. Originales en <code>assets-src/art/raw/</code>; versiones web en <code>apps/web/public/art/</code>. En las cartas el color del tipo se mantiene como marco (pirata rojo, Skull King dorado, sirena turquesa…).</p>
     <!-- art:start -->
-<p class="nota">93 peticiones a Gemini (91 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
+<p class="nota">95 peticiones a Gemini (93 con imagen). Se regenera con <code>node scripts/art/changelog.mjs</code>.</p>
 <div class="tabla"><table>
 <thead><tr><th>Imagen</th><th>Pieza</th><th>Estado</th><th>Prompt</th></tr></thead>
 <tbody>
+<tr>
+  <td class="mini"><img src="../apps/web/public/art/efectos/tentaculo.webp" alt="" loading="lazy"></td>
+  <td><b>Efecto · Tentáculos del Kraken (lámina)</b><br><code>efectos/tentaculo.webp</code><br><span class="uso">Animación del Kraken al hundir la baza</span></td>
+  <td><span class="tag ok">En uso</span><br><span class="eti">2026-12-20 16:19:22 UTC</span><br><code>gemini-3.1-flash-image</code> · 9:16<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>three arms of the very same sea monster shown in the attached image, with the same skin as its tentacles: dark slate purple and plum skin, wet and smooth, with cool blue-grey painted highlights along the back, subtle darker mottling, and a thin warm orange rim light along the left edge. The three arms are laid out side by side as three perfectly straight vertical columns, seen from the side: most of the width is the smooth rounded back of the arm, and only along the right edge there is one single row of small, round, dusty pink suckers, that get smaller and smaller towards the tip. Each arm is very long and slender, about twelve times longer than it is wide at its base, tapering evenly and gracefully from the base at the bottom edge of the image to a very fine pointed tip near the top edge. Perfectly straight, no bends, no curls. The three are nearly the same, as limbs of one animal, with only small natural differences in the mottling and highlights. They never touch, with a wide clear gap between them. Only the three separate arms: no head, no eye, no body, no ship, no sea. Background: one single perfectly flat solid pure green colour #00FF00 everywhere, no gradient, no shadow, no floor.</pre></details></td>
+</tr>
+<tr>
+  <td class="mini"><span class="sin">—</span></td>
+  <td><b>Efecto · Tentáculos del Kraken (lámina)</b><br><code>efectos/tentaculo.webp</code><br><span class="uso">Animación del Kraken al hundir la baza</span></td>
+  <td><span class="tag">Reemplazada</span><br><span class="eti">2026-12-20 16:10:08 UTC</span><br><code>gemini-3.1-flash-image</code> · 4:3<br>con referencia de estilo</td>
+  <td><details><summary>Ver prompt</summary><pre>exactly six separate sea-monster tentacles laid out side by side as six perfectly straight vertical columns, each one stretched out straight from its thick cut base at the bottom edge of the image to its tip near the top edge, like specimens on a table, seen from directly above. They never touch or overlap and there is a clear gap between them. The six are strikingly different from each other in silhouette, thickness, colour and texture, as if from six different creatures. From left to right: 1) a huge, very thick, muscular dark purple tentacle with two rows of big pale round suckers. 2) a thin, whip-like, smooth crimson one ending in a wide leaf-shaped club covered with small suckers. 3) a thick, old, grey-green one seen from its back, rough warty skin, scars, crusted with white barnacles, no suckers. 4) a medium, bright orange-red octopus arm with a single dense row of cream suckers and wavy frilly edges of skin. 5) a slim black-blue one with a row of sharp curved bone hooks along one side and glowing teal spots. 6) a medium, pale pinkish-beige one with dark brown leopard rings seen from its back, tapering into a very fine tip. Background: one single perfectly flat solid pure magenta colour #FF00FF everywhere, no gradient, no shadow, no water, no floor.</pre></details></td>
+</tr>
 <tr>
   <td class="mini"><span class="sin">—</span></td>
   <td><b>Pintada · Botín (variante B)</b><br><code>cartas-pintadas/botin-b.webp</code><br><span class="uso">Segunda carta de Botín (estilo pintado)</span></td>

@@ -23,7 +23,7 @@ const centre = (r: { left: number; top: number; width: number; height: number })
 
 /**
  * The closed trick is swept into a pile in the middle of the table and carried off to the winner's
- * count (their seat on the route, or your «Ganadas»). A destroyed trick (Kraken) sinks instead.
+ * count (their seat on the route, or your «Ganadas»). A destroyed trick sinks instead: Sink.tsx.
  * Calls `onDone` when the cards have arrived, so the count can go up then.
  */
 export function TrickGather({

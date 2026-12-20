@@ -30,6 +30,8 @@ SIZES = {
     'inicio/logo': (128, 128),
     'estados/trofeo': (320, 320),
 }
+# One arm of `efectos/tentaculo`.
+ARM_CELL = (148, 800)
 KEYED = ('palos/', 'mesa/rosa', 'inicio/logo', 'estados/')
 
 
@@ -69,6 +71,69 @@ def cut_to_outline(img: Image.Image) -> Image.Image:
     alpha = mask.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(5))
     img.putalpha(alpha)
     return img
+
+
+def key_green(img: Image.Image) -> Image.Image:
+    """Like `key_magenta`, for art with purple in it, painted on green (#00FF00)."""
+    img = img.convert('RGBA')
+    px = img.load()
+    w, h = img.size
+    for y in range(h):
+        for x in range(w):
+            r, g, b, _ = px[x, y]
+            m = g - max(r, b)
+            if m > 110:
+                px[x, y] = (0, 0, 0, 0)
+            elif m > 12:
+                # Despill: no greener than its other colours.
+                a = 255 if m <= 40 else int(255 * (110 - m) / 70)
+                px[x, y] = (r, max(r, b), b, a)
+    return img
+
+
+def arm_strips(img: Image.Image) -> Image.Image:
+    """The Kraken's arm as a straight strip, tip up (components/Sink.tsx bends it).
+
+    The sheet has three nearly equal ones; the game uses the first for all its arms.
+    """
+    img = key_green(img)
+    w, h = img.size
+    solid = img.getchannel('A').point(lambda v: 255 if v > 128 else 0)
+    # Runs of columns with paint: one per arm.
+    used = [solid.crop((x, 0, x + 1, h)).getbbox() is not None for x in range(w)]
+    runs, start = [], None
+    for x, on in enumerate(used + [False]):
+        if on and start is None:
+            start = x
+        elif not on and start is not None:
+            if x - start > 30:
+                runs.append((start, x))
+            start = None
+    runs = runs[:1]
+    cell_w, cell_h = ARM_CELL
+    out = Image.new('RGBA', (cell_w * len(runs), cell_h), (0, 0, 0, 0))
+    for n, (x0, x1) in enumerate(runs):
+        arm, mask = img.crop((x0, 0, x1, h)), solid.crop((x0, 0, x1, h))
+        _, top, _, bottom = mask.getbbox()
+        rows = [mask.crop((0, y, x1 - x0, y + 1)).getbbox() for y in range(top, bottom)]
+        mids, last = [], (x1 - x0) / 2
+        for box in rows:
+            last = (box[0] + box[2]) / 2 if box else last
+            mids.append(last)
+        # Every row slides so that the smoothed middle line becomes straight.
+        straight = Image.new('RGBA', (x1 - x0 + 200, bottom - top), (0, 0, 0, 0))
+        for i in range(len(mids)):
+            near = mids[max(0, i - 25) : i + 26]
+            shift = round(straight.width / 2 - sum(near) / len(near))
+            straight.paste(arm.crop((0, top + i, x1 - x0, top + i + 1)), (shift, i))
+        k = cell_h / straight.height
+        straight = straight.resize((round(straight.width * k), cell_h), Image.LANCZOS)
+        cut = (straight.width - cell_w) // 2
+        out.paste(straight.crop((cut, 0, cut + cell_w, cell_h)), (n * cell_w, 0))
+    # A touch more purple: it lies on blue-green water.
+    r, g, b, a = out.split()
+    r, g, b = (c.point(lambda v, k=k: min(255, round(v * k))) for c, k in ((r, 1.12), (g, 0.9), (b, 1.1)))
+    return Image.merge('RGBA', (r, g, b, a))
 
 
 def paper_to_alpha(img: Image.Image) -> Image.Image:
@@ -116,6 +181,12 @@ def process(file: str) -> None:
         print('missing raw', file)
         return
     img = Image.open(src)
+    if file.startswith('efectos/tentaculo'):
+        out = os.path.join(OUT, file)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        arm_strips(img).save(out, 'WEBP', quality=86, method=6)
+        print(f'{file}: {os.path.getsize(out) // 1024} KB')
+        return
     keyed = file.startswith(KEYED)
     if keyed:
         img = cut_to_outline(img) if file.startswith('inicio/logo') else key_magenta(img)

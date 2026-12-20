@@ -18,66 +18,40 @@ const span = (t: number, from: number, to: number) => {
   return p * p * (3 - 2 * p);
 };
 
-/** The sea seen from above: deep in the middle, with foam turning around the whirlpool. */
-function drawWater(ctx: CanvasRenderingContext2D, w: number, h: number, c: Point, t: number) {
-  const open = span(t, 0, 0.75);
-  const close = span(t, 2.85, TOTAL_S);
-  const reach = Math.hypot(Math.max(c.x, w - c.x), Math.max(c.y, h - c.y)) * 1.12;
-  const radius = reach * open * (1 - close);
+/** Ink of the ripples, and the tone things take as they go down (rgb). */
+const INK = '74, 52, 30';
+const DEEP = '96, 70, 42';
+
+/** The parchment rippling: ink waves, as on a chart, turning into a shadowy hollow. */
+function drawTable(ctx: CanvasRenderingContext2D, w: number, h: number, c: Point, t: number) {
+  const on = span(t, 0.05, 0.8) * (1 - span(t, 2.75, 3.3));
   ctx.clearRect(0, 0, w, h);
-  if (radius < 1) return;
-  const edge = (extra: number) => {
-    ctx.beginPath();
-    for (let i = 0; i <= 72; i++) {
-      const a = (i / 72) * TAU;
-      const wave = 1 + 0.035 * Math.sin(a * 5 + t * 3) + 0.025 * Math.sin(a * 9 - t * 4);
-      const r = Math.max(0, radius * wave + extra);
-      ctx.lineTo(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r);
-    }
-    ctx.closePath();
-  };
-  // Wet rim on the paper, then foam, then the water itself.
-  edge(9);
-  ctx.fillStyle = 'rgba(28, 43, 54, 0.25)';
-  ctx.fill();
-  edge(4);
-  ctx.fillStyle = '#e9f1ea';
-  ctx.fill();
-  ctx.save();
-  edge(0);
-  ctx.clip();
-  const sea = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, reach);
-  sea.addColorStop(0, '#04161f');
-  sea.addColorStop(0.22, '#0a3340');
-  sea.addColorStop(0.55, '#17596a');
-  sea.addColorStop(1, '#2f7f8c');
-  ctx.fillStyle = sea;
+  if (on <= 0) return;
+  const reach = Math.min(Math.hypot(w, h) / 2, h * 0.95);
+  // The paper sags towards the middle.
+  const sag = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, reach);
+  sag.addColorStop(0, `rgba(58, 38, 20, ${0.62 * on})`);
+  sag.addColorStop(0.3, `rgba(92, 66, 38, ${0.36 * on})`);
+  sag.addColorStop(0.7, `rgba(140, 108, 66, ${0.14 * on})`);
+  sag.addColorStop(1, 'rgba(140, 108, 66, 0)');
+  ctx.fillStyle = sag;
   ctx.fillRect(0, 0, w, h);
-  // Spiral streaks: each one drifts inwards as it turns.
+  // Rings of broken ink lines travelling out, each with a lit edge, like folds in the paper.
   ctx.lineCap = 'round';
-  for (let i = 0; i < 84; i++) {
-    const seed = (i * 0.754878) % 1;
-    const drift = (seed + t * 0.16) % 1;
-    const r = reach * (1 - drift) + 14;
-    const a = i * 2.39996 + t * (0.5 + 70 / (r + 40));
-    const sweep = 0.16 + 0.3 * ((i * 0.37) % 1);
-    ctx.beginPath();
-    for (let k = 0; k <= 10; k++) {
-      const q = k / 10;
-      const rr = r * (1 - q * sweep * 0.22);
-      ctx.lineTo(c.x + Math.cos(a + q * sweep) * rr, c.y + Math.sin(a + q * sweep) * rr);
-    }
-    const light = Math.sin(drift * Math.PI);
-    ctx.strokeStyle =
-      i % 3 === 0 ? `rgba(4, 22, 31, ${0.3 * light})` : `rgba(214, 238, 232, ${0.34 * light})`;
-    ctx.lineWidth = 1 + 2.4 * ((i * 0.71) % 1);
-    ctx.stroke();
+  for (let n = 0; n < 9; n++) {
+    const p = (n / 9 + t * 0.22) % 1;
+    const radius = 20 + reach * p;
+    const fade = Math.sin(p * Math.PI) * on;
+    ctx.lineWidth = 2.6 * (1 - p) + 0.8;
+    ctx.strokeStyle = `rgba(255, 250, 232, ${0.7 * fade})`;
+    ripple(ctx, { x: c.x + 1.5, y: c.y + 2.5 }, radius, n * 1.37 + t * 0.12);
+    ctx.strokeStyle = `rgba(${INK}, ${0.5 * fade})`;
+    ripple(ctx, c, radius, n * 1.37 + t * 0.12);
   }
-  ctx.restore();
 }
 
-/** A broken, uneven line of foam around a point. */
-function foam(ctx: CanvasRenderingContext2D, c: Point, r: number, seed: number) {
+/** A broken, uneven ripple around a point. */
+function ripple(ctx: CanvasRenderingContext2D, c: Point, r: number, seed: number) {
   for (let k = 0; k < 5; k++) {
     const from = seed * 2.3 + (k / 5) * TAU;
     const sweep = 0.55 + 0.5 * ((seed * 3.7 + k * 0.618) % 1);
@@ -226,7 +200,7 @@ const ARMS: Arm[] = [
   },
 ];
 
-/** One arm, sliding out of the water at its base and bent along its curve, slice by slice. */
+/** One arm, sliding out of the table at its base and bent along its curve, slice by slice. */
 function drawArm(
   ctx: CanvasRenderingContext2D,
   art: HTMLImageElement,
@@ -284,7 +258,7 @@ function drawArm(
   }
   ctx.setTransform(k, 0, 0, k, e, f);
 
-  // The base is still under water: it dissolves into the sea, with foam where it breaks the surface.
+  // The base is still under the table: it dissolves into the paper, with ripples where it comes out.
   const thick = width * 0.5;
   ctx.globalCompositeOperation = 'destination-out';
   const deep = ctx.createRadialGradient(base.x, base.y, 0, base.x, base.y, thick * 2.4);
@@ -298,24 +272,24 @@ function drawArm(
   ctx.lineCap = 'round';
   for (let n = 0; n < 2; n++) {
     const q = (t * 0.9 + n * 0.5 + arm.angle) % 1;
-    ctx.strokeStyle = `rgba(226, 243, 237, ${0.6 * (1 - q) * grown})`;
+    ctx.strokeStyle = `rgba(${INK}, ${0.6 * (1 - q) * grown})`;
     ctx.lineWidth = 2.4 * (1 - q) + 0.4;
-    foam(ctx, out, thick * (0.95 + q), arm.angle + n);
+    ripple(ctx, out, thick * (0.95 + q), arm.angle + n);
   }
 }
 
-/** Rings, bubbles and the last splash, over the cards. */
+/** The shadow and the rings that close over the cards. */
 function drawSurface(ctx: CanvasRenderingContext2D, c: Point, size: number, t: number) {
   const under = span(t, 1.6, 2.6);
   const gone = span(t, 2.75, 3.2);
   if (under <= 0 || gone >= 1) return;
   ctx.globalAlpha = 1 - gone;
-  // The water closing over the cards.
+  // The paper closing over the cards.
   const r = size * 1.15;
   const dark = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
-  dark.addColorStop(0, `rgba(5, 32, 42, ${0.85 * under})`);
-  dark.addColorStop(0.6, `rgba(8, 44, 56, ${0.6 * under})`);
-  dark.addColorStop(1, 'rgba(8, 44, 56, 0)');
+  dark.addColorStop(0, `rgba(58, 38, 20, ${0.5 * under})`);
+  dark.addColorStop(0.6, `rgba(${DEEP}, ${0.3 * under})`);
+  dark.addColorStop(1, `rgba(${DEEP}, 0)`);
   ctx.fillStyle = dark;
   ctx.beginPath();
   ctx.arc(c.x, c.y, r, 0, TAU);
@@ -324,28 +298,17 @@ function drawSurface(ctx: CanvasRenderingContext2D, c: Point, size: number, t: n
     const p = clamp((t - 1.75 - i * 0.24) / 0.95);
     if (p <= 0 || p >= 1) continue;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = `rgba(226, 243, 237, ${0.6 * Math.min(1, p * 5) * (1 - p)})`;
+    ctx.strokeStyle = `rgba(${INK}, ${0.6 * Math.min(1, p * 5) * (1 - p)})`;
     ctx.lineWidth = 3.2 * (1 - p) + 0.5;
-    foam(ctx, c, size * (0.25 + p * 1.15), i * 1.3 + 0.4);
-  }
-  for (let i = 0; i < 26; i++) {
-    const p = clamp((t - 1.8 - ((i * 0.618) % 1) * 0.8) / 0.6);
-    if (p <= 0 || p >= 1) continue;
-    const a = i * 2.4;
-    const d = size * (0.08 + 0.5 * ((i * 0.37) % 1)) * (0.6 + p * 0.5);
-    ctx.strokeStyle = `rgba(232, 247, 242, ${0.9 * Math.sin(p * Math.PI)})`;
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    ctx.arc(c.x + Math.cos(a) * d, c.y + Math.sin(a) * d, 1.5 + 4 * ((i * 0.71) % 1) * p, 0, TAU);
-    ctx.stroke();
+    ripple(ctx, c, size * (0.25 + p * 1.15), i * 1.3 + 0.4);
   }
   ctx.globalAlpha = 1;
 }
 
 /**
- * A destroyed trick, seen from above: the table turns into sea, the cards whirl together and the
+ * A destroyed trick, seen from above: the table itself behaves like water, the cards whirl together and the
  * Kraken's arms close over them and drag them under. Without the Kraken (a White Whale that only
- * had special cards to eat) the sea swallows them on its own. Calls `onDone` when it is over.
+ * had special cards to eat) the table swallows them on its own. Calls `onDone` when it is over.
  */
 export function TrickSink({
   cards,
@@ -355,7 +318,7 @@ export function TrickSink({
   onDone,
 }: {
   cards: Lying[];
-  /** The felt the sea covers. */
+  /** The felt that ripples. */
   table: Box;
   /** The middle of the cards on the table. */
   centre: Point;
@@ -370,9 +333,9 @@ export function TrickSink({
   useEffect(() => {
     const root = scope.current;
     const [back, front] = root?.querySelectorAll('canvas') ?? [];
-    const water = back?.getContext('2d');
+    const paper = back?.getContext('2d');
     const above = front?.getContext('2d');
-    if (reduce || !root || !back || !front || !water || !above) {
+    if (reduce || !root || !back || !front || !paper || !above) {
       done.current();
       return;
     }
@@ -411,14 +374,14 @@ export function TrickSink({
       // Everything here is fixed to the window: follow the table if the page scrolls.
       const shift = `${scroll.x - window.scrollX}px ${scroll.y - window.scrollY}px`;
       for (const el of [back, front, ...nodes]) el.style.translate = shift;
-      water.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawWater(water, table.width, table.height, c, t);
+      paper.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawTable(paper, table.width, table.height, c, t);
 
       above.setTransform(dpr, 0, 0, dpr, 0, 0);
       above.clearRect(0, 0, table.width, table.height);
       if (arms && art.complete && art.naturalWidth > 0 && depth < 1) {
         above.save();
-        // Arms and cards go down together: smaller, turning, bluer and dimmer.
+        // Arms and cards go down together: smaller, turning, browner and dimmer.
         above.translate(c.x, c.y);
         above.rotate(depth * 0.5);
         above.scale(1 - depth * 0.55, 1 - depth * 0.55);
@@ -435,7 +398,7 @@ export function TrickSink({
         }
         above.restore();
         above.globalCompositeOperation = 'source-atop';
-        above.fillStyle = `rgba(8, 44, 56, ${0.8 * depth})`;
+        above.fillStyle = `rgba(${DEEP}, ${0.55 * depth})`;
         above.fillRect(0, 0, table.width, table.height);
         above.globalCompositeOperation = 'destination-out';
         above.fillStyle = `rgba(0, 0, 0, ${depth ** 2.2})`;

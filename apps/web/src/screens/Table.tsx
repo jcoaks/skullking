@@ -49,7 +49,7 @@ export function Table({ view, game }: { view: RoomView; game: PlayerView }) {
     cards: Lying[];
     target: DOMRect | null;
     pile: DOMRect;
-    /** Only for a destroyed trick: the sea that swallows it. */
+    /** Only for a destroyed trick: the table that swallows it. */
     sea: { table: DOMRect; centre: { x: number; y: number }; arms: boolean } | null;
   } | null>(null);
   const closedRef = useRef(closed);

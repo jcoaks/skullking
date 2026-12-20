@@ -2476,7 +2476,7 @@ body::before {
     0 0.6em 1.4em rgba(28, 43, 54, 0.45);
 }
 
-/* The sea over the felt when the trick is destroyed (components/Sink.tsx). */
+/* The ripples over the felt when the trick is destroyed (components/Sink.tsx). */
 .vuelo.mar {
   border-radius: 4px;
 }

@@ -72,7 +72,7 @@ export function TrickGather({
       if (cancelled) return;
       await new Promise((r) => setTimeout(r, REST_MS));
       if (cancelled) return;
-      // 2. Off to the winner, shrinking as they go; or down into the sea.
+      // 2. Off to the winner, shrinking as they go; or down into the table.
       await Promise.all(
         nodes.map((el, i) => {
           const c = centre(cards[i]?.rect ?? pile);

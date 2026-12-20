@@ -743,7 +743,7 @@ function Hand({
 
 const HIERARCHY: [string, string, string][] = [
   ['#3F8796', 'Sirena', 'captura al Skull King.'],
-  ['#86683A', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
+  ['#9A4316', 'Skull King', 'vence a Piratas y a todo lo demás, salvo a la Sirena.'],
   ['#761818', 'Pirata', 'vence a Sirenas y a todos los palos.'],
   ['#761818', 'Tigresa', 'se juega como Pirata o como Huida.'],
   ['#17130F', 'Jolly Roger', 'es el triunfo: vence a los otros palos.'],

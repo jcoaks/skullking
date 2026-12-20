@@ -1224,8 +1224,8 @@ summary:focus-visible {
   --fg: #f4e9cc;
 }
 .k-skullking {
-  /* Bronze: darker and browner than the Chests' yellow. */
-  --bg: #86683a;
+  /* Rust orange: no other card uses it (black is the trump suit, red the Pirates, yellow the Chests). */
+  --bg: #9a4316;
   --fg: #fff3d6;
 }
 .k-mermaid {

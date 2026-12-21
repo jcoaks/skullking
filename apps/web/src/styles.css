@@ -2095,6 +2095,19 @@ fieldset {
     animation: none;
   }
 }
+/* The link to the full deck, and the deck page itself. */
+.reglas .ver-mazo {
+  margin: 6px 0 18px;
+}
+.reglas.mazo h2 {
+  margin-top: 22px;
+}
+.mazo-cartas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 3px;
+}
 @media (max-width: 700px) {
   .reglas .carta.chica {
     font-size: 14px;

@@ -10,6 +10,7 @@ import { clearSeat, loadSeat, saveSeat } from './lib/session';
 import { Home } from './screens/Home';
 import { Lobby } from './screens/Lobby';
 import { HandPowers, PowerPanel } from './screens/Power';
+import { Deck } from './screens/Rules';
 import { Final, ScoreSheet } from './screens/Scores';
 import { LogList, Table } from './screens/Table';
 import { reduceServerMessage, useRoom } from './store/room';
@@ -113,6 +114,21 @@ describe('Home', () => {
     await userEvent.type(input, 'k0o1i7mq4xz');
     // 0, O, 1 and I are ambiguous and never part of a code.
     expect(input).toHaveValue('K7MQ4X');
+  });
+});
+
+describe('Deck', () => {
+  it('shows all 74 cards plus the two ways to play the Tigress, and opens one big', async () => {
+    const { container } = render(
+      <MemoryRouter>
+        <Deck />
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll('.mazo-cartas .carta')).toHaveLength(76);
+    await userEvent.click(
+      screen.getAllByRole('button', { name: 'Ver la carta en grande' })[0] as HTMLElement,
+    );
+    expect(container.querySelector('.zoom-carta .carta')).not.toBeNull();
   });
 });
 

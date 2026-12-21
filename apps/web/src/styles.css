@@ -1739,8 +1739,9 @@ tfoot th {
   padding: 4px;
 }
 @media (max-width: 700px) {
+  /* Four in a row on a phone (the usual small card is 10.67px). */
   .cartas-vistas .carta.chica {
-    font-size: 12px;
+    font-size: 9.5px;
   }
 }
 .aviso-pausa {

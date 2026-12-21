@@ -176,10 +176,13 @@ export function Dialog({
   title,
   children,
   onClose,
+  wide,
 }: {
   title: string;
   children: ReactNode;
   onClose?: () => void;
+  /** Room for a row of cards. */
+  wide?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -199,7 +202,7 @@ export function Dialog({
     <div className="velo">
       <div
         ref={box}
-        className="panel dialogo pila"
+        className={`panel dialogo pila${wide ? ' ancho' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

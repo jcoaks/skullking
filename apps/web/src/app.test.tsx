@@ -190,6 +190,21 @@ describe('Table', () => {
     expect(send).toHaveBeenCalledWith({ type: 'action', action: { type: 'bid', amount: 1 } });
   });
 
+  it('opens the undealt cards at once when Juanita’s power is used', async () => {
+    const game = makeGame('playing');
+    const view = makeView(game);
+    const pv = view.game as NonNullable<typeof view.game>;
+    const { rerender } = render(<Table view={view} game={pv} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const seen = [parseCard('chest-3'), parseCard('parrot-11')];
+    rerender(<Table view={view} game={{ ...pv, seenCards: seen }} />);
+    const dialog = screen.getByRole('dialog', { name: /Juanita te muestra/ });
+    expect(within(dialog).getAllByRole('img')).toHaveLength(2);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Entendido' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByText(/te mostró Juanita \(2\)/)).toBeInTheDocument();
+  });
+
   it('shows who opens and the play order before anyone bids', () => {
     const game = makeGame('bidding');
     const view = makeView(game);

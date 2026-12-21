@@ -3,6 +3,7 @@ import {
   cardLabel,
   leadSuit,
   type PlayerView,
+  sortHand,
   suitLabel,
   type TigressChoice,
 } from '@skullking/engine';
@@ -607,6 +608,14 @@ function Hand({
   const [tigress, setTigress] = useState<CardData | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [reason, setReason] = useState('');
+  // Juanita's power: the undealt cards open at once when you use it (not on a reload).
+  const [showSeen, setShowSeen] = useState(false);
+  const hadSeen = useRef(game.seenCards !== null);
+  useEffect(() => {
+    if (game.seenCards && !hadSeen.current) setShowSeen(true);
+    if (!game.seenCards) setShowSeen(false);
+    hadSeen.current = game.seenCards !== null;
+  }, [game.seenCards]);
   const me = game.players.find((p) => p.id === game.me);
   const myTurn = game.phase === 'playing' && game.turnId === game.me;
 
@@ -731,11 +740,32 @@ function Hand({
             Cartas sin repartir que te mostró Juanita ({game.seenCards.length})
           </summary>
           <div className="fila" style={{ marginTop: 8 }}>
-            {game.seenCards.map((card) => (
+            {sortHand(game.seenCards).map((card) => (
               <Card key={card.id} card={card} small />
             ))}
           </div>
         </details>
+      )}
+
+      {showSeen && game.seenCards && (
+        <Dialog
+          title={`Juanita te muestra las cartas sin repartir (${game.seenCards.length})`}
+          onClose={() => setShowSeen(false)}
+          wide
+        >
+          <p>
+            Nadie las tiene en la mano esta ronda. Solo las ves tú; puedes volver a mirarlas debajo
+            de tu mano.
+          </p>
+          <div className="fila cartas-vistas">
+            {sortHand(game.seenCards).map((card) => (
+              <Card key={card.id} card={card} small />
+            ))}
+          </div>
+          <button type="button" className="btn" onClick={() => setShowSeen(false)}>
+            Entendido
+          </button>
+        </Dialog>
       )}
 
       {tigress && (
